@@ -14,7 +14,7 @@
 | 第二个模型独立复评 | 通过判定一致 24/30，分项 ±1 一致 94.7% | 同上 |
 | 8 条真实故障回归 | 修好 5 条，严格通过率 **0% → 62.5%** | [`docs/badcase.md`](docs/badcase.md) |
 
-**产品决策与验证过程**（目标用户、范围取舍、验收标准、三条典型 badcase、可用性测试方案）单独写在 [`docs/product-case.md`](docs/product-case.md)。
+**产品决策过程**（目标用户、范围取舍、验收标准、三条典型 badcase）单独写在 [`docs/product-case.md`](docs/product-case.md)。
 
 > 在线演示：本地运行截图见 [docs/screenshots](docs/screenshots)。（演示视频占位，录制后替换此处链接）
 
