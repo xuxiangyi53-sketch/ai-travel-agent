@@ -26,3 +26,5 @@ dist/
 *.bak-*
 templates/*.bak*
 dify-backup-before-traveler-edit/
+# ---- 本地参考资料（第三方设计 brief，不发布）----
+风格.txt
