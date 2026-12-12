@@ -1,0 +1,14 @@
+{
+  "created_at": "2026-12-06T11:55:56.882Z",
+  "base_url": "https://cloud.dify.ai",
+  "include_secret": false,
+  "app_count": 1,
+  "files": [
+    {
+      "app_id": "0482b646-59d3-4757-9c95-cbb0e2e947fc",
+      "name": "城市美食",
+      "mode": "workflow",
+      "file": "app-0482b646-59d3-4757-9c95-cbb0e2e947fc.yml"
+    }
+  ]
+}

@@ -1,0 +1,25 @@
+services:
+  web:
+    build: .
+    ports:
+      - "8080:8080"
+    env_file:
+      - .env
+    environment:
+      PUBLIC_MODE: "1"
+      TRAVEL_CACHE_TTL: "21600"
+      TRAVEL_MAX_CONCURRENT: "2"
+      RATE_LIMIT_PER_HOUR: "8"
+    volumes:
+      - generated:/app/static/generated
+      - cache:/app/static/cache
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "curl", "-fsS", "http://127.0.0.1:8080/healthz"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+
+volumes:
+  generated:
+  cache:

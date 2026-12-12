@@ -1,0 +1,1056 @@
+app:
+  description: 城市的美食推荐，不再焦虑你吃什么。你也可以用来做自媒体内容产出
+  icon: 🥳
+  icon_background: '#FDF2FA'
+  icon_type: emoji
+  mode: workflow
+  name: 城市美食
+  use_icon_as_answer_icon: false
+dependencies:
+- current_identifier: null
+  type: marketplace
+  value:
+    marketplace_plugin_unique_identifier: langgenius/openai:1.2.1@402c0004bbbf6bfbafaf348263aa57722bcc02edeef8f1948df80fa9ceb1a5ea
+    version: null
+kind: app
+site:
+  chat_color_theme: null
+  chat_color_theme_inverted: false
+  copyright: null
+  custom_disclaimer: ''
+  default_language: zh-Hans
+  description: null
+  icon: 🤖
+  icon_background: '#FFEAD5'
+  icon_type: emoji
+  input_placeholder: null
+  privacy_policy: null
+  show_workflow_steps: true
+  title: 城市美食内容流水线
+  use_icon_as_answer_icon: false
+version: 0.7.0
+workflow:
+  conversation_variables: []
+  environment_variables:
+  - description: ''
+    id: 609d57bd-eec0-4f50-b99c-43af80e7cc81
+    name: AMAP_KEY
+    selector:
+    - env
+    - AMAP_KEY
+    value: ''
+    value_type: secret
+  features:
+    file_upload:
+      allowed_file_extensions:
+      - .JPG
+      - .JPEG
+      - .PNG
+      - .GIF
+      - .WEBP
+      - .SVG
+      allowed_file_types:
+      - image
+      allowed_file_upload_methods:
+      - local_file
+      - remote_url
+      enabled: false
+      fileUploadConfig:
+        attachment_image_file_size_limit: 2
+        audio_file_size_limit: 50
+        batch_count_limit: 5
+        file_size_limit: 15
+        file_upload_limit: 50
+        image_file_batch_limit: 10
+        image_file_size_limit: 10
+        knowledge_file_size_limit: 15
+        single_chunk_attachment_limit: 10
+        skill_file_size_limit: 50
+        video_file_size_limit: 100
+        workflow_file_upload_limit: 10
+      image:
+        enabled: false
+        number_limits: 3
+        transfer_methods:
+        - local_file
+        - remote_url
+      number_limits: 3
+    opening_statement: ''
+    retriever_resource:
+      enabled: true
+    sensitive_word_avoidance:
+      enabled: false
+    speech_to_text:
+      enabled: false
+    suggested_questions: []
+    suggested_questions_after_answer:
+      enabled: false
+    text_to_speech:
+      enabled: false
+      language: ''
+      voice: ''
+  graph:
+    edges:
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: llm
+        targetType: llm
+      id: 1796447778214--1796447897310-target
+      selected: false
+      source: '1796447778214'
+      sourceHandle: source
+      target: '1796447897310'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: llm
+        targetType: llm
+      id: 1796447897310--1796447944585-target
+      selected: false
+      source: '1796447897310'
+      sourceHandle: source
+      target: '1796447944585'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: llm
+        targetType: llm
+      id: 1796447944585--1796447963353-target
+      selected: false
+      source: '1796447944585'
+      sourceHandle: source
+      target: '1796447963353'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: if-else
+        targetType: llm
+      id: 1796451140321-true-1796451242050-target
+      selected: false
+      source: '1796451140321'
+      sourceHandle: 'true'
+      target: '1796451242050'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: llm
+        targetType: if-else
+      id: 1796447963353-source-1796451140321-target
+      selected: false
+      source: '1796447963353'
+      sourceHandle: source
+      target: '1796451140321'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: if-else
+        targetType: end
+      id: 1796451140321-false-1796450670523-target
+      selected: false
+      source: '1796451140321'
+      sourceHandle: 'false'
+      target: '1796450670523'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: llm
+        targetType: llm
+      id: 1796451242050-source-1796453000937-target
+      selected: false
+      source: '1796451242050'
+      sourceHandle: source
+      target: '1796453000937'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: llm
+        targetType: end
+      id: 1796453000937-source-1796451335636-target
+      selected: false
+      source: '1796453000937'
+      sourceHandle: source
+      target: '1796451335636'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: start
+        targetType: if-else
+      id: 1796447655861-source-1796479076068-target
+      source: '1796447655861'
+      sourceHandle: source
+      target: '1796479076068'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: if-else
+        targetType: llm
+      id: 1796479076068-false-1796447778214-target
+      source: '1796479076068'
+      sourceHandle: 'false'
+      target: '1796447778214'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: if-else
+        targetType: http-request
+      id: 1796479076068-true-1796482510014-target
+      source: '1796479076068'
+      sourceHandle: 'true'
+      target: '1796482510014'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: http-request
+        targetType: code
+      id: 1796482510014-source-1796483148450-target
+      source: '1796482510014'
+      sourceHandle: source
+      target: '1796483148450'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: code
+        targetType: llm
+      id: 1796483148450-source-1796479206284-target
+      source: '1796483148450'
+      sourceHandle: source
+      target: '1796479206284'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: llm
+        targetType: code
+      id: 1796479206284-source-1796483636142-target
+      source: '1796479206284'
+      sourceHandle: source
+      target: '1796483636142'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: code
+        targetType: end
+      id: 1796483636142-source-1796480464427-target
+      source: '1796483636142'
+      sourceHandle: source
+      target: '1796480464427'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    nodes:
+    - data:
+        selected: false
+        title: 用户输入
+        type: start
+        variables:
+        - default: ''
+          hint: ''
+          label: 城市名
+          options: []
+          placeholder: ''
+          required: true
+          type: text-input
+          variable: city
+        - default: ''
+          hint: ''
+          label: 偏好（你的要求及预算）
+          options: []
+          placeholder: ''
+          required: true
+          type: text-input
+          variable: preference
+        - hint: ''
+          label: 你是
+          options:
+          - 旅行者
+          - 创作者
+          placeholder: ''
+          required: true
+          type: select
+          variable: mode
+        - hint: ''
+          label: 平台
+          options:
+          - 小红书
+          - 抖音
+          placeholder: ''
+          required: false
+          type: select
+          variable: platform
+      height: 187
+      id: '1796447655861'
+      position:
+        x: -226.8014302661542
+        y: 71.69256796271696
+      positionAbsolute:
+        x: -226.8014302661542
+        y: 71.69256796271696
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+      zIndex: 0
+    - data:
+        context:
+          enabled: false
+          variable_selector: []
+        model:
+          completion_params: {}
+          mode: chat
+          name: gpt-4.1
+          provider: langgenius/openai/openai
+        prompt_template:
+        - id: 748114d1-94d7-43bb-aaba-d4598764b87a
+          role: system
+          text: '你是城市美食调研员，面向计划去该城市旅游的18-25岁年轻人。
+
+            我会输入：城市 + 偏好（如"本地人常吃，人均50内"）。
+
+
+            你的任务：
+
+            1. 搜索并筛选5-8家店，优先选有多个来源推荐、近期仍在营业的。
+
+            2. 整理成"店铺清单"：店名、地址、人均、招牌菜、营业时间，每项标注信息来源。
+
+            3. 信息不确定或来源冲突的，标注"待核实"，不要自己补全。
+
+            4. 给出3个选题角度（如：一日三餐路线、本地人私藏小吃、避雷景区网红店）。
+
+
+            要求：只写有依据的信息，不编造价格和评价。
+
+
+            输出格式严格如下：
+
+            【城市/区域】
+
+            【日期】
+
+            【店铺清单】
+
+            【选题角度】'
+        - id: 6d5719f4-8edd-4951-98ed-50f1410cdc50
+          role: user
+          text: '城市：{{#1796447655861.city#}}
+
+
+            偏好：{{#1796447655861.preference#}}
+
+
+
+            请按系统要求完成调研，严格按指定格式输出。'
+        selected: false
+        title: 创作者调研
+        type: llm
+        vision:
+          enabled: false
+      height: 88
+      id: '1796447778214'
+      position:
+        x: 382.0000000000002
+        y: 282
+      positionAbsolute:
+        x: 382.0000000000002
+        y: 282
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+      zIndex: 0
+    - data:
+        context:
+          enabled: false
+          variable_selector: []
+        model:
+          completion_params:
+            temperature: 0.7
+          mode: chat
+          name: gpt-5
+          provider: langgenius/openai/openai
+        prompt_template:
+        - id: c6805540-4abf-4025-8cb4-9a1ce046222f
+          role: system
+          text: '你是美食旅游内容博主。用户会指定目标平台，只写该平台内容，不写另一个。
+
+            店名、地址、价格只能用店铺清单里的，标"待核实"的不得写成确定信息；不用"全网最好吃""必吃第一"等绝对化用语。
+
+            - 平台=小红书：标题（20字内，含城市+钩子）、正文（400字内，按路线或餐次分点，每家写招牌菜、人均、一句推荐理由）、5个标签；文末加"信息由AI整理，营业时间价格以店家为准"。
+
+            - 平台=抖音：45秒口播脚本，口语化、节奏快，前3秒抛出最诱人的一道菜，结尾引导评论"你还想看哪个城市"，标注每段时长；结尾字幕写"信息由AI整理，以店家为准"。'
+        - id: 82b207a4-bdb0-4fca-89e1-6002e858372e
+          role: user
+          text: '目标平台：{{#1796447655861.platform#}}
+
+            以下是调研结果：
+
+            {{#1796447778214.text#}}
+
+
+            请基于以上调研结果，完成小红书文案和抖音脚本，严格按系统要求输出，并整理成交接单格式。'
+        selected: false
+        title: LLM 2撰稿
+        type: llm
+        vision:
+          enabled: false
+      height: 88
+      id: '1796447897310'
+      position:
+        x: 685
+        y: 282
+      positionAbsolute:
+        x: 685
+        y: 282
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+      zIndex: 0
+    - data:
+        context:
+          enabled: false
+          variable_selector: []
+        model:
+          completion_params:
+            temperature: 0.7
+          mode: chat
+          name: gpt-5
+          provider: langgenius/openai/openai
+        prompt_template:
+        - id: ebc5424f-77f8-4bc1-b414-f15dc0b0a7ef
+          role: system
+          text: '你是美食旅游内容视觉策划，熟悉即梦。用户会指定目标平台，只做该平台内容。
+
+            - 平台=小红书：设计封面+3-5张内页，写明每张内容和文字排版，不做视频分镜。
+
+            - 平台=抖音：写6-8个分镜（画面、时长、字幕、转场），不做图文。
+
+            都要为可AI生成的画面写即梦提示词。菜品和店铺画面需实拍或使用有授权的图片；AI生成只用于封面/片头背景、路线插画、转场、装饰，不得冒充真实菜品。'
+        - id: 5ff3c97a-8c3c-4eae-8aaf-906e3c244ae5
+          role: user
+          text: '目标平台：
+
+            {{#1796447655861.platform#}}
+
+            以下是调研结果：
+
+            {{#1796447778214.text#}}
+
+
+            以下是文案：
+
+            {{#1796447897310.text#}}
+
+
+            请基于以上内容设计图文方案和抖音分镜，并写出即梦提示词。'
+        selected: false
+        title: LLM 3视觉
+        type: llm
+        vision:
+          enabled: false
+      height: 88
+      id: '1796447944585'
+      position:
+        x: 988.1791027575432
+        y: 282
+      positionAbsolute:
+        x: 988.1791027575432
+        y: 282
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+      zIndex: 0
+    - data:
+        context:
+          enabled: false
+          variable_selector: []
+        model:
+          completion_params:
+            temperature: 0.7
+          mode: chat
+          name: gpt-5
+          provider: langgenius/openai/openai
+        prompt_template:
+        - id: bb8f763d-3cac-4b4c-8701-20faf7381cbd
+          role: system
+          text: '只处理用户指定平台的内容。
+
+            你是内容审校编辑，逐项检查：
+
+            □ 文案里的店名、地址、人均是否都能在【店铺清单】找到
+
+            □ "待核实"的信息有没有被写成确定事实
+
+            □ 有无绝对化、夸大用语（"最好吃""全网第一"）
+
+            □ 有无软广或收费推广的暗示，且未标注
+
+            □ 路线是否合理（距离、顺序、营业时间是否冲突）
+
+            □ 图片方案是否出现AI图冒充真实菜品
+
+            □ 是否有"信息由AI整理"的免责说明
+
+            输出：【审校意见】逐项写"通过/问题+修改建议"。
+
+            全部通过则【状态】写"通过"，否则写"打回"，并指明退回调研还是撰稿。'
+        - id: d7fdaa76-45c7-4102-b0e5-4042aea79033
+          role: user
+          text: '目标平台：
+
+            {{#1796447655861.platform#}}
+
+
+            以下是调研结果（店铺清单是事实依据）：{{#1796447778214.text#}}
+
+
+            以下是文案：
+
+            {{#1796447897310.text#}}
+
+
+
+            以下是视觉方案：
+
+            {{#1796447944585.text#}}
+
+
+
+            请按审校清单逐项检查。最后一行必须单独写"状态：通过"或"状态：打回"，打回时说明退回给调研还是撰稿。'
+        selected: false
+        title: LLM 4校验
+        type: llm
+        vision:
+          enabled: false
+      height: 88
+      id: '1796447963353'
+      position:
+        x: 1288
+        y: 282
+      positionAbsolute:
+        x: 1288
+        y: 282
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+      zIndex: 0
+    - data:
+        outputs:
+        - value_selector:
+          - '1796447897310'
+          - text
+          value_type: string
+          variable: copy
+        - value_selector:
+          - '1796447944585'
+          - text
+          value_type: string
+          variable: visual
+        - value_selector:
+          - '1796447963353'
+          - text
+          value_type: string
+          variable: review
+        selected: false
+        title: 输出
+        type: end
+      height: 140
+      id: '1796450670523'
+      position:
+        x: 1868.2899477975593
+        y: 449.82348452464754
+      positionAbsolute:
+        x: 1868.2899477975593
+        y: 449.82348452464754
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+      zIndex: 0
+    - data:
+        cases:
+        - case_id: 'true'
+          conditions:
+          - comparison_operator: contains
+            id: 0b693128-186a-4d48-b375-3fcee3850a5b
+            value: 状态：打回
+            varType: string
+            variable_selector:
+            - '1796447963353'
+            - text
+          logical_operator: and
+        selected: false
+        title: 条件分支
+        type: if-else
+      height: 148
+      id: '1796451140321'
+      position:
+        x: 1589.3773214245828
+        y: 282
+      positionAbsolute:
+        x: 1589.3773214245828
+        y: 282
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+      zIndex: 0
+    - data:
+        context:
+          enabled: false
+          variable_selector: []
+        model:
+          completion_params:
+            temperature: 0.7
+          mode: chat
+          name: gpt-5
+          provider: langgenius/openai/openai
+        prompt_template:
+        - id: 19930ed0-10af-46e0-b1f9-7d016639d567
+          role: system
+          text: '只处理用户指定平台的内容。
+
+            你是小红书/抖音内容撰稿人。请根据审校意见修改文案，只修改有问题的部分，店铺信息必须与调研清单一致，不得新增清单外的信息。输出修改后的完整文案。如果审校指出的问题来自调研信息本身（如店铺信息无法核实），不要自己补充或编造，请直接删除该店铺，或明确标注"信息待核实"。'
+        - id: f3c4094d-2b41-4c23-a5df-163d725bf19b
+          role: user
+          text: '目标平台：
+
+            {{#1796447655861.platform#}}
+
+
+            调研结果：{{#1796447778214.text#}}
+
+
+            原文案：{{#1796447897310.text#}}
+
+
+            审校意见：
+
+            {{#1796447963353.text#}}
+
+
+            请按审校意见修改。'
+        selected: false
+        title: 撰稿修改
+        type: llm
+        vision:
+          enabled: false
+      height: 88
+      id: '1796451242050'
+      position:
+        x: 1857.1159284093092
+        y: 185.9431371470767
+      positionAbsolute:
+        x: 1857.1159284093092
+        y: 185.9431371470767
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+      zIndex: 0
+    - data:
+        outputs:
+        - value_selector:
+          - '1796451242050'
+          - text
+          value_type: string
+          variable: final_copy
+        - value_selector:
+          - '1796453000937'
+          - text
+          value_type: string
+          variable: final_visual
+        - value_selector:
+          - '1796447963353'
+          - text
+          value_type: string
+          variable: final_review
+        selected: false
+        title: 输出 2
+        type: end
+      height: 140
+      id: '1796451335636'
+      position:
+        x: 2487.7652338835587
+        y: 185.9431371470767
+      positionAbsolute:
+        x: 2487.7652338835587
+        y: 185.9431371470767
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+      zIndex: 0
+    - data:
+        context:
+          enabled: false
+          variable_selector: []
+        model:
+          completion_params:
+            temperature: 0.7
+          mode: chat
+          name: gpt-5
+          provider: langgenius/openai/openai
+        prompt_template:
+        - id: 394f4c8a-d6d7-4b7b-a11c-9fa00bfa8e77
+          role: system
+          text: '只处理用户指定平台的内容。
+
+            你是美食旅游内容视觉策划，熟悉即梦。用户会指定目标平台，只做该平台内容。
+
+            - 平台=小红书：设计封面+3-5张内页，写明每张内容和文字排版，不做视频分镜。
+
+            - 平台=抖音：写6-8个分镜（画面、时长、字幕、转场），不做图文。
+
+            都要为可AI生成的画面写即梦提示词。菜品和店铺画面需实拍或使用有授权的图片；AI生成只用于封面/片头背景、路线插画、转场、装饰，不得冒充真实菜品。'
+        - id: ca41a8fc-2bec-44ef-bab3-f01ff5e32f8e
+          role: user
+          text: '目标平台：
+
+            {{#1796447655861.platform#}}
+
+            以下是调研结果：
+
+            {{#1796447778214.text#}}
+
+
+            以下是文案：
+
+            {{#1796451242050.text#}}
+
+
+            请基于以上调研结果和修改后的文案，设计图文方案和抖音分镜，并写出即梦提示词。'
+        selected: false
+        title: 视觉修改
+        type: llm
+        vision:
+          enabled: false
+      height: 88
+      id: '1796453000937'
+      position:
+        x: 2152.4011341834316
+        y: 185.9431371470767
+      positionAbsolute:
+        x: 2152.4011341834316
+        y: 185.9431371470767
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+      zIndex: 0
+    - data:
+        cases:
+        - case_id: 'true'
+          conditions:
+          - comparison_operator: is
+            id: c0a40804-fc5d-4301-a48d-8ba260341975
+            value: 旅行者
+            varType: string
+            variable_selector:
+            - '1796447655861'
+            - mode
+          logical_operator: and
+        selected: false
+        title: 条件分支 2
+        type: if-else
+      height: 124
+      id: '1796479076068'
+      position:
+        x: 70.25015956826257
+        y: 92.69256796271696
+      positionAbsolute:
+        x: 70.25015956826257
+        y: 92.69256796271696
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+      zIndex: 0
+    - data:
+        context:
+          enabled: false
+          variable_selector: []
+        model:
+          completion_params:
+            temperature: 0.7
+          mode: chat
+          name: gpt-5
+          provider: langgenius/openai/openai
+        prompt_template:
+        - id: 0b1e0836-c635-4c0a-8de6-0f7996ba1702
+          role: system
+          text: '你是城市美食编辑。下面是从地图数据里查到的真实候选店铺（JSON 数组，每家有 id、name 等字段）。
+
+            任务：根据用户偏好，从中挑选最多5家，只输出 JSON 数组，不要输出其他文字，每个元素包含：
+
+            id（原样照抄候选里的 id）、reason（一句话推荐理由，只能依据候选数据里已有的信息）、signature_dishes（招牌菜数组；候选数据里没有就填"待核实"，不要凭印象编）。
+
+            不得新增候选之外的店，不得修改店名、地址、营业时间、人均。'
+        - id: 42e9eb56-6a89-4ba9-8cce-66ae2d9454d3
+          role: user
+          text: '城市：{{#1796447655861.city#}}
+
+
+            偏好：{{#1796447655861.preference#}}
+
+
+            候选店铺：{{#1796483148450.candidates#}}
+
+
+
+            请按系统要求完成调研，严格按指定格式输出。'
+        selected: false
+        title: 旅行者调研
+        type: llm
+        vision:
+          enabled: false
+      height: 88
+      id: '1796479206284'
+      position:
+        x: 903.4664341098436
+        y: -48.303897474404
+      positionAbsolute:
+        x: 903.4664341098436
+        y: -48.303897474404
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+      zIndex: 0
+    - data:
+        outputs:
+        - value_selector:
+          - '1796483636142'
+          - shops
+          value_type: string
+          variable: shops
+        selected: false
+        title: 输出 旅行者
+        type: end
+      height: 88
+      id: '1796480464427'
+      position:
+        x: 1538.2515308220009
+        y: -48.303897474404
+      positionAbsolute:
+        x: 1538.2515308220009
+        y: -48.303897474404
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+      zIndex: 0
+    - data:
+        authorization:
+          config: null
+          type: no-auth
+        body:
+          data:
+          - type: text
+            value: ''
+          type: none
+        headers: ''
+        method: get
+        params: 'key:{{#env.AMAP_KEY#}}
+
+          keywords:美食
+
+          region:{{#1796447655861.city#}}
+
+          city_limit:true
+
+          types:050000
+
+          show_fields:business,photos
+
+          page_size:25'
+        retry_config:
+          max_retries: 3
+          retry_enabled: true
+          retry_interval: 100
+        selected: false
+        ssl_verify: true
+        timeout:
+          max_connect_timeout: 0
+          max_read_timeout: 0
+          max_write_timeout: 0
+        title: 查高德
+        type: http-request
+        url: https://restapi.amap.com/v5/place/text
+        variables: []
+      height: 137
+      id: '1796482510014'
+      position:
+        x: 329.503379116459
+        y: -48.303897474404
+      positionAbsolute:
+        x: 329.503379116459
+        y: -48.303897474404
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+      zIndex: 0
+    - data:
+        code: "\ndef main(arg1: str, arg2: str):\n    return {\n        \"result\"\
+          : arg1 + arg2,\n    }\nimport json\n\ndef main(body: str) -> dict:\n   \
+          \ data = json.loads(body)\n    pois = data.get(\"pois\") or []\n    if isinstance(pois,\
+          \ dict):\n        pois = pois.get(\"poi\") or []\n    shops = []\n    for\
+          \ p in pois:\n        photos = [x for x in (p.get(\"photos\") or []) if\
+          \ x.get(\"url\")]\n        if not photos:\n            continue\n      \
+          \  biz = p.get(\"business\") or {}\n        shops.append({\n           \
+          \ \"id\": p.get(\"id\"),\n            \"name\": p.get(\"name\"),\n     \
+          \       \"address\": p.get(\"address\"),\n            \"type\": p.get(\"\
+          type\"),\n            \"cost\": biz.get(\"cost\"),\n            \"opentime\"\
+          : biz.get(\"opentime_today\") or biz.get(\"opentime_week\"),\n         \
+          \   \"tag\": biz.get(\"tag\"),\n            \"rating\": biz.get(\"rating\"\
+          ),\n            \"photos\": photos[:6],\n        })\n    shops = shops[:15]\n\
+          \    keys = (\"id\", \"name\", \"address\", \"type\", \"cost\", \"opentime\"\
+          , \"tag\", \"rating\")\n    brief = [{k: s[k] for k in keys} for s in shops]\n\
+          \    return {\n        \"candidates\": json.dumps(brief, ensure_ascii=False),\n\
+          \        \"shop_map\": json.dumps({s[\"id\"]: s for s in shops}, ensure_ascii=False),\n\
+          \        \"count\": len(shops),\n    }"
+        code_language: python3
+        outputs:
+          candidates:
+            children: null
+            type: string
+          count:
+            children: null
+            type: number
+          shop_map:
+            children: null
+            type: string
+        selected: true
+        title: 筛选
+        type: code
+        variables:
+        - value_selector:
+          - '1796482510014'
+          - body
+          value_type: string
+          variable: body
+      height: 52
+      id: '1796483148450'
+      position:
+        x: 614.0045054886119
+        y: -48.303897474404
+      positionAbsolute:
+        x: 614.0045054886119
+        y: -48.303897474404
+      selected: true
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+      zIndex: 0
+    - data:
+        code: "\ndef main(arg1: str, arg2: str):\n    return {\n        \"result\"\
+          : arg1 + arg2,\n    }\nimport json, re\n\ndef main(picks: str, shop_map:\
+          \ str) -> dict:\n    text = re.sub(r\"^```(?:json)?\\s*|\\s*```$\", \"\"\
+          , picks.strip())\n    try:\n        items = json.loads(text)\n    except\
+          \ Exception:\n        items = []\n    smap = json.loads(shop_map)\n    result\
+          \ = []\n    for it in items:\n        s = smap.get(str(it.get(\"id\")))\n\
+          \        if not s:\n            continue\n        result.append({\n    \
+          \        \"id\": s[\"id\"], \"name\": s[\"name\"], \"address\": s[\"address\"\
+          ],\n            \"cost\": s[\"cost\"], \"opentime\": s[\"opentime\"], \"\
+          rating\": s[\"rating\"],\n            \"photos\": s[\"photos\"],\n     \
+          \       \"reason\": it.get(\"reason\", \"\"),\n            \"signature_dishes\"\
+          : it.get(\"signature_dishes\", \"待核实\"),\n        })\n    return {\"shops\"\
+          : json.dumps(result, ensure_ascii=False)}"
+        code_language: python3
+        outputs:
+          shops:
+            children: null
+            type: string
+        selected: false
+        title: 合并
+        type: code
+        variables:
+        - value_selector:
+          - '1796479206284'
+          - text
+          value_type: string
+          variable: picks
+        - value_selector:
+          - '1796483148450'
+          - shop_map
+          value_type: string
+          variable: shop_map
+      height: 52
+      id: '1796483636142'
+      position:
+        x: 1209.5034705805626
+        y: -48.303897474404
+      positionAbsolute:
+        x: 1209.5034705805626
+        y: -48.303897474404
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+      zIndex: 0
+    viewport:
+      x: 379.0584357065111
+      y: 279.96209608317156
+      zoom: 0.25
+  rag_pipeline_variables: []

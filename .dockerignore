@@ -1,0 +1,11 @@
+.venv/
+.git/
+__pycache__/
+*.py[cod]
+*.bak-*
+*.bak
+dify-backup-before-traveler-edit/
+static/cache/
+static/generated/
+.env
+.DS_Store

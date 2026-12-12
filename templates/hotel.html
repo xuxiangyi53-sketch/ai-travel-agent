@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>酒店详情 · 巷味旅行</title>
+<style>
+  :root{color-scheme:dark;
+    --ink:#1F2430; --blue:#35495E; --paper:#F1ECEA; --muted:#8C8792;
+    --line:#282c34; --card:#101216; --accent:#7197ff}
+  *{box-sizing:border-box}
+  html,body{margin:0;background:#08090b;color:#f4f5f7;
+    font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB",sans-serif;
+    -webkit-font-smoothing:antialiased}
+  a{color:inherit;text-decoration:none}
+  .top{position:fixed;inset:0 0 auto 0;z-index:30;display:flex;align-items:center;justify-content:space-between;
+    padding:16px 22px;background:linear-gradient(180deg,rgba(8,9,11,.82),rgba(8,9,11,0));backdrop-filter:blur(6px)}
+  .brand{font-size:15px;letter-spacing:.02em}
+  .brand span{font-size:10px;letter-spacing:.24em;color:rgba(255,255,255,.45);margin-left:8px}
+  .top a.back{border:1px solid rgba(255,255,255,.16);border-radius:999px;padding:7px 14px;font-size:12.5px}
+  .top a.back:hover{border-color:rgba(255,255,255,.4)}
+
+  /* 头图 */
+  .hero{position:relative;height:min(62vh,560px);overflow:hidden}
+  .hero img{width:100%;height:100%;object-fit:cover;transform:scale(1.02)}
+  .hero::after{content:"";position:absolute;inset:0;
+    background:linear-gradient(180deg,rgba(8,9,11,.55) 0%,rgba(8,9,11,.1) 34%,rgba(8,9,11,.92) 96%)}
+  .hero-txt{position:absolute;left:0;right:0;bottom:0;z-index:2;padding:0 26px 26px;max-width:1180px;margin:0 auto}
+  .hero-txt .stars{font-size:12px;color:#E8D9C4;letter-spacing:.14em}
+  .hero-txt h1{margin:8px 0 6px;font-size:clamp(26px,4vw,44px);line-height:1.14;letter-spacing:-.02em;font-weight:600}
+  .hero-txt .meta{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+  .chip{font-size:11.5px;padding:5px 10px;border-radius:999px;border:1px solid rgba(255,255,255,.18);
+    color:rgba(255,255,255,.78)}
+  .chip.blue{background:rgba(53,73,94,.85);border-color:transparent;color:#EDE7DF}
+
+  /* 主体 */
+  .wrap{max-width:1180px;margin:0 auto;padding:8px 26px 90px;display:grid;
+    grid-template-columns:minmax(0,1fr) 330px;gap:34px}
+  .sec{margin-top:30px}
+  .sec h2{margin:0 0 12px;font-size:12px;letter-spacing:.2em;color:rgba(255,255,255,.42);font-weight:500}
+  .gallery{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+  .gallery.one{grid-template-columns:1fr}
+  .gallery.one figure{aspect-ratio:16/9}
+  .gallery figure{margin:0;position:relative;aspect-ratio:4/3;border-radius:12px;overflow:hidden;background:#171a20}
+  .gallery img{width:100%;height:100%;object-fit:cover;display:block}
+  .desc{font-size:14px;line-height:1.9;color:#bfc4cc;margin:0;white-space:pre-wrap}
+  .amen{display:flex;flex-wrap:wrap;gap:8px}
+  .amen span{font-size:12px;padding:7px 11px;border-radius:9px;background:#12151a;border:1px solid #23262e;color:#c9ced8}
+  .addr{font-size:13.5px;line-height:1.8;color:#c9ced8}
+  .addr .muted{color:var(--muted);font-size:12px;display:block;margin-top:4px}
+  .links{display:flex;gap:10px;margin-top:12px;flex-wrap:wrap}
+  .links a{font-size:12.5px;border:1px solid #2c313a;border-radius:9px;padding:8px 12px;color:#c9ced8}
+  .links a:hover{border-color:#4b5568;color:#fff}
+
+  /* 预订卡 */
+  .book{position:sticky;top:78px;align-self:start;background:var(--card);border:1px solid #23262e;
+    border-radius:16px;padding:20px}
+  .book .price{font-size:30px;font-weight:600;letter-spacing:-.02em}
+  .book .price small{font-size:12.5px;color:var(--muted);font-weight:400;margin-left:6px}
+  .book .note{font-size:11.5px;color:var(--muted);margin-top:6px;line-height:1.6}
+  .book .cta{display:block;text-align:center;margin-top:16px;background:#EDE7DF;color:#12151a;
+    border-radius:11px;padding:13px;font-weight:600;font-size:14px}
+  .book .cta:hover{background:#fff}
+  .book .sub{margin-top:10px;font-size:11.5px;color:var(--muted);line-height:1.7}
+  .book dl{margin:18px 0 0;padding-top:14px;border-top:1px solid #23262e;font-size:12.5px}
+  .book dl div{display:flex;justify-content:space-between;padding:5px 0;color:#a9b0bb}
+  .book dl b{color:#e8ebf0;font-weight:500}
+
+  .empty{padding:120px 26px;text-align:center;color:var(--muted);font-size:14px;line-height:2}
+
+  @media (max-width:900px){
+    .wrap{grid-template-columns:1fr;gap:18px;padding:0 16px 70px}
+    .hero{height:46vh}
+    .hero-txt{padding:0 16px 18px}
+    .gallery{grid-template-columns:repeat(2,1fr)}
+    .book{position:static;order:-1}
+  }
+</style>
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="/">巷味旅行<span>LILAC ARBOR</span></a>
+  <a class="back" href="/travel#planner">← 回到行程</a>
+</header>
+<main id="app"><div class="empty">正在读取这家酒店…</div></main>
+
+<script>
+const HID = {{ hotel_id|tojson }};
+const esc = v => String(v ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const plain = v => String(v || '').replace(/<br\s*\/?>/gi, '\n').replace(/<[^>]+>/g, '').replace(/[ \t]+\n/g, '\n').trim();
+const money = v => (v === null || v === undefined || v === '' || Number(v) <= 0) ? '' : '¥' + Math.round(Number(v));
+const photo = u => u ? '/api/photo?url=' + encodeURIComponent(u) : '';
+
+fetch('/api/hotel/' + encodeURIComponent(HID)).then(r => r.json()).then(h => {
+  if (h.error) { document.getElementById('app').innerHTML = '<div class="empty">' + esc(h.error) + '<br><a href="/travel#planner" style="color:#7197ff">去生成一份行程 →</a></div>'; return; }
+  render(h);
+}).catch(() => {
+  document.getElementById('app').innerHTML = '<div class="empty">读取失败，请刷新重试。</div>';
+});
+
+function render(h) {
+  document.title = (h.name || '酒店') + ' · 巷味旅行';
+  const imgs = (Array.isArray(h.images) && h.images.length ? h.images : [h.image]).filter(Boolean).slice(0, 6);
+  const stars = Number(h.stars) || 0;
+  const price = money(h.price);
+
+  const gallery = imgs.length ? '<div class="gallery' + (imgs.length === 1 ? ' one' : '') + '">' + imgs.map((u, i) =>
+    '<figure><img src="' + esc(photo(u)) + '" alt="' + esc(h.name) + ' 实拍 " loading="' + (i > 2 ? 'lazy' : 'eager') + '"></figure>').join('') + '</div>'
+    : '<p class="desc">这家酒店没有返回实拍图。</p>';
+
+  const amenList = Array.isArray(h.amenities) ? h.amenities
+    : String(h.amenities || '').split(/[、,，\/\|;；]+/);
+  const amen = amenList.filter(Boolean).length
+    ? '<div class="amen">' + amenList.slice(0, 14).map(a => '<span>' + esc(typeof a === 'string' ? a.trim() : (a && a.name) || '') + '</span>').join('') + '</div>'
+    : '<p class="desc">暂无设施信息。</p>';
+
+  const nav = (Number.isFinite(Number(h.lng)) && Number.isFinite(Number(h.lat)) && h.lng && h.lat)
+    ? '<a href="https://uri.amap.com/marker?position=' + encodeURIComponent(h.lng + ',' + h.lat) + '&name=' + encodeURIComponent(h.name || '') + '" target="_blank" rel="noopener">在高德地图打开</a>'
+    : '';
+
+  const bookUrl = h.bookingUrl || '';
+  const cta = bookUrl
+    ? '<a class="cta" href="' + esc(bookUrl) + '" target="_blank" rel="noopener">去 RollingGo 预订</a>'
+    : '<a class="cta" href="/travel#planner">回到行程里再查价</a>';
+
+  document.getElementById('app').innerHTML = `
+    <section class="hero">
+      ${imgs[0] ? '<img src="' + esc(photo(imgs[0])) + '" alt="' + esc(h.name) + '">' : ''}
+      <div class="hero-txt">
+        ${stars ? '<div class="stars">' + '★'.repeat(Math.min(5, stars)) + ' · ' + stars + ' 星级</div>' : ''}
+        <h1>${esc(h.name || '酒店')}</h1>
+        <div class="meta">
+          ${h.brand ? '<span class="chip">' + esc(h.brand) + '</span>' : ''}
+          ${h.distance ? '<span class="chip">距中心 ' + esc(h.distance) + '</span>' : ''}
+          ${h.priceNote ? '<span class="chip">' + esc(h.priceNote) + '</span>' : ''}
+          <span class="chip blue">RollingGo 实时报价</span>
+        </div>
+      </div>
+    </section>
+    <div class="wrap">
+      <div>
+        <section class="sec"><h2>图集</h2>${gallery}</section>
+        <section class="sec"><h2>关于这家</h2><p class="desc">${esc(plain(h.desc || h.description) || '暂无简介。')}</p></section>
+        <section class="sec"><h2>设施</h2>${amen}</section>
+        <section class="sec"><h2>位置</h2>
+          <div class="addr">${esc(h.address || '暂无地址')}
+            <span class="muted">${h.lng && h.lat ? '坐标 ' + esc(h.lng) + ', ' + esc(h.lat) : ''}</span>
+          </div>
+          <div class="links">${nav}<a href="/travel#planner">回到行程</a></div>
+        </section>
+      </div>
+      <aside class="book">
+        ${price ? '<div class="price">' + esc(price) + '<small>起 / 晚</small></div>' : '<div class="price">价格待查<small></small></div>'}
+        <p class="note">${esc(h.priceNote || '价格为 RollingGo 实时报价，可能不含税费与早餐，以下单页为准。')}</p>
+        ${cta}
+        <p class="sub">点开会在新标签页打开 RollingGo 的酒店页，房型与取消政策以对方页面为准。</p>
+        <dl>
+          ${h.brand ? '<div><span>品牌</span><b>' + esc(h.brand) + '</b></div>' : ''}
+          ${stars ? '<div><span>星级</span><b>' + stars + ' 星</b></div>' : ''}
+          ${h.distance ? '<div><span>距市中心</span><b>' + esc(h.distance) + '</b></div>' : ''}
+          <div><span>数据来源</span><b>RollingGo</b></div>
+        </dl>
+      </aside>
+    </div>`;
+}
+</script>
+</body>
+</html>
