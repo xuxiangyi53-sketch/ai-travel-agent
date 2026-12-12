@@ -89,9 +89,11 @@ sequenceDiagram
 
 导入方式：Dify → 工作室 → 导入 DSL 文件 → 在 `.env` 填该应用的 `TRAVEL_DIFY_API_KEY`。
 
-![Dify 工作流画布](docs/screenshots/workflow-canvas.png)
+<!-- 工作流画布截图：把 Dify 里「旅行行程规划」的画布全屏截图存为 docs/screenshots/workflow-canvas.png，
+     然后把下面这行的注释去掉即可显示 -->
+<!-- ![Dify 工作流画布](docs/screenshots/workflow-canvas.png) -->
 
-> 上面这张图需要你自己截：打开 Dify 里「旅行行程规划」的画布，全屏截图存为 `docs/screenshots/workflow-canvas.png`，README 里就会显示（`docs/screenshots/` 已建好）。
+> 待补一张图：Dify 里「旅行行程规划」的画布截屏，存成 `docs/screenshots/workflow-canvas.png` 后取消上面那行注释。
 
 ---
 
