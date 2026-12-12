@@ -114,6 +114,11 @@ def _cors(response):
             response.headers["Access-Control-Allow-Methods"] = "GET,POST,OPTIONS"
     if request.method == "OPTIONS" and ALLOWED_ORIGINS:
         response.status_code = 204
+    # 页面本身不做缓存，避免改了模板、浏览器还拿旧页面
+    ctype = (response.headers.get("Content-Type") or "")
+    if "text/html" in ctype:
+        response.headers["Cache-Control"] = "no-store, must-revalidate"
+        response.headers["Pragma"] = "no-cache"
     return response
 
 
@@ -132,6 +137,10 @@ app.config["TEMPLATES_AUTO_RELOAD"] = True
 PHOTO_HOSTS = {
     "store.is.autonavi.com",
     "aos-comment.amap.com",
+    "aos-cdn-image.amap.com",
+    "aos-cdn-video.amap.com",
+    "webapi.amap.com",
+    "restapi.amap.com",
     # RollingGo（酒店 MCP）图片 CDN
     "image-cdn.rollinggo.cn",
     "img-cdn.rollinggo.cn",
@@ -1175,10 +1184,10 @@ def _dp_parse_markdown(md, outputs, origin="", destination="", start_date="", tr
     lines = str(md or "").replace("\r", "").split("\n")
     day_starts = []
     for i, line in enumerate(lines):
-        m = re.match(r"^#{2,4}\s*(?:Day\s*(\d+)|D\s*(\d+))\b(.*)$", line, re.I)
+        m = re.match(r"^#{2,4}\s*(?:Day\s*(\d+)|D\s*(\d+)|第\s*(\d+)\s*天)(.*)$", line, re.I)
         if m:
-            num = int(m.group(1) or m.group(2))
-            heading = _dp_clean(m.group(3))
+            num = int(m.group(1) or m.group(2) or m.group(3))
+            heading = _dp_clean(m.group(4))
             date = ""
             dm = re.search(r"(\d{1,2}[./-]\d{1,2})", heading)
             if dm:
@@ -1219,18 +1228,45 @@ def _dp_parse_markdown(md, outputs, origin="", destination="", start_date="", tr
                     kind = "景点"
                 stop = _dp_stop(name, kind, _dp_time(time_cell), _dp_extract_address(place_cell), _dp_clean(price_cell), "", _dp_clean(note_cell), "行程")
                 day["stops"].append(stop)
+        cur_slot = ""
         for line in clean_section:
+            hm = re.match(r"^\s*(?:[-*]\s*)?\*\*(上午|中午|下午|傍晚|晚上|夜间|凌晨|早晨)", line)
+            if hm:
+                cur_slot = hm.group(1)
             if not re.match(r"^\s*[-*]\s+|^\s*\d+\.\s+", line):
                 continue
             raw = re.sub(r"^\s*(?:[-*]|\d+\.)\s+", "", line).strip()
             if not raw:
+                continue
+            # 时间区间写法：- 15:30–17:00 人民解放纪念碑、解放碑商圈。
+            tr = re.match(r"^(\d{1,2}[:：]\d{2})\s*[–\-—~至]\s*\d{1,2}[:：]\d{2}\s*(.+)$", raw)
+            if tr:
+                slot0, body = tr.group(1), tr.group(2).strip()
+                nm = re.split(r"[，,。；;、/（(]|\s{2,}", body)[0].strip()
+                nm = re.sub(r"^\*\*|\*\*$", "", nm).strip()
+                nm = re.sub(r"^(?:早餐|午餐|晚餐|宵夜|早饭|午饭|晚饭)\s*[：:]", "", nm).strip()
+                nm = re.split(r"\s*[+＋]\s*|\s+或\s+", nm)[0].strip()
+                nm = re.sub(r"^(?:到达|前往|回到|入住|退房|地铁|打车|步行|从|乘)", "", nm).strip()
+                kd = "交通" if re.search(r"航班|高铁|动车|机场|站|→", body) else _dp_type(body)
+                if nm and len(nm) >= 2 and not any(_dp_norm(nm) == _dp_norm(x.get("name")) for x in day["stops"]):
+                    day["stops"].append(_dp_stop(nm, kd, slot0, "", "", "", _dp_clean(body)[:240], "行程"))
+                continue
+            # 餐次写法：- 晚餐：北步园火锅村（总店），建议提前排号。
+            mr = re.match(r"^(早餐|午餐|晚餐|宵夜|早饭|午饭|晚饭)\s*[：:]\s*(.+)$", raw)
+            if mr:
+                body = mr.group(2).strip()
+                nm = re.split(r"[，,。；;（(]", body)[0].strip()
+                nm = re.sub(r"^\*\*|\*\*$", "", nm).strip()
+                nm = re.split(r"\s*[+＋]\s*|\s+或\s+", nm)[0].strip()
+                if nm and len(nm) >= 2 and not any(_dp_norm(nm) == _dp_norm(x.get("name")) for x in day["stops"]):
+                    day["stops"].append(_dp_stop(nm, "美食", mr.group(1), "", "", "", _dp_clean(body)[:240], "行程"))
                 continue
             name = _dp_extract_name(raw)
             if not name:
                 continue
             raw_norm = _dp_norm(raw)
             # this bullet describes an already-added stop: append as detail, don't duplicate
-            existing = next((x for x in day["stops"] if _dp_norm(x.get("name")) and _dp_norm(x.get("name")) in raw_norm), None)
+            existing = next((x for x in day["stops"] if _dp_norm(x.get("name")) and _dp_norm(name) and _dp_norm(x.get("name")) == _dp_norm(name)), None)
             if existing:
                 detail = _dp_clean(raw)
                 if detail and detail not in existing.get("description", ""):
@@ -1254,11 +1290,29 @@ def _dp_parse_markdown(md, outputs, origin="", destination="", start_date="", tr
                         if not any(_dp_norm(x["name"]) == _dp_norm(part["name"]) for x in day["stops"]):
                             day["stops"].append(part)
                     continue
-            stop = _dp_stop(name, kind, _dp_time(raw), _dp_extract_address(raw), "", "", _dp_clean(raw)[:240], "行程")
+            stop = _dp_stop(name, kind, _dp_time(raw) or cur_slot, _dp_extract_address(raw), "", "", _dp_clean(raw)[:240], "行程")
             # avoid duplicate stop names within a day
             if any(_dp_norm(x["name"]) == _dp_norm(stop["name"]) or _dp_norm(stop["name"]) in _dp_norm(x["name"]) for x in day["stops"]):
                 continue
             day["stops"].append(stop)
+        # 地点有时写在加粗小标题里：**下午 · 人民公园 → 宽窄巷子景区（…）**
+        # 这类行不会进上面的 bullet 分支，再扫一遍，否则当天会被读成空的
+        slot_re = re.compile(r"^\*\*\s*(上午|中午|下午|傍晚|晚上|夜间|凌晨|早晨)\s*[·:：\-]?\s*(.+?)\s*\*\*\s*$")
+        for line in clean_section:
+            hm = slot_re.match(line.strip())
+            if not hm:
+                continue
+            slot, rest = hm.group(1), hm.group(2)
+            rest = re.sub(r"[（(][^）)]*[）)]", "", rest).strip()
+            for part in re.split(r"[→\-—+＋]|，|,", rest):
+                name = (part or "").strip()
+                if not name or len(name) < 2:
+                    continue
+                if any(w in name for w in ("用餐", "抵达", "安顿", "返程", "自由活动", "休息", "入住", "退房")):
+                    continue
+                if any(_dp_norm(name) == _dp_norm(x.get("name")) or _dp_norm(name) in _dp_norm(x.get("name")) for x in day["stops"]):
+                    continue
+                day["stops"].append(_dp_stop(name, _dp_type(name), slot, "", "", "", "", "行程"))
         if day["stops"] or day["notes"]:
             days.append(day)
 
@@ -1573,7 +1627,7 @@ def compact_weather(weather):
 def build_display_plan(outputs, plan, origin="", destination="", start_date="", travel_days="", companions=""):
     index = _dp_poi_index(outputs)
     if not isinstance(plan, dict):
-        data = _dp_parse_markdown(outputs.get("itinerary_json") or outputs.get("itinerary_json_raw") or "", outputs, origin, destination, start_date, travel_days, companions)
+        data = _dp_parse_markdown(outputs.get("itinerary_json") or outputs.get("itinerary_json_raw") or outputs.get("itinerary_text") or "", outputs, origin, destination, start_date, travel_days, companions)
     else:
         summary = plan.get("trip_summary") or {}
         days = []
@@ -1659,6 +1713,25 @@ def build_display_plan(outputs, plan, origin="", destination="", start_date="", 
         }
 
     for day in data.get("days", []):
+        slot_order = {"凌晨": 0, "早晨": 1, "上午": 1.5, "中午": 2, "下午": 3, "傍晚": 4, "晚上": 5, "夜间": 6}
+        try:
+            day["stops"].sort(key=lambda s: slot_order.get(str(s.get("time_slot") or ""), 3.5))
+        except Exception:
+            pass
+        # 一条里写了多个地点（A → B、A + B、A 或 B）时拆开
+        expanded, seen_names = [], set()
+        for st in day.get("stops", []):
+            nm = re.sub(r"^\*\*|\*\*$", "", str(st.get("name") or "")).strip()
+            parts = [p.strip() for p in re.split(r"→|\s*[+＋]\s*|或", nm) if p.strip()]
+            for part in (parts or [nm]):
+                key = _dp_norm(part)
+                if not key or key in seen_names:
+                    continue
+                seen_names.add(key)
+                clone = dict(st)
+                clone["name"] = part
+                expanded.append(clone)
+        day["stops"] = expanded
         for stop in day.get("stops", []):
             _dp_enrich(stop, index)
             # clean empty transport names
@@ -2067,6 +2140,47 @@ def travel_plan_start():
                      args=(jid, origin, destination, start_date, form, cache_key),
                      daemon=True).start()
     return jsonify({"state": "running", "job_id": jid}), 202
+
+
+@app.get("/api/travel-plan/last")
+def travel_plan_last():
+    """最近一次生成过的行程（读磁盘缓存）；老结果缺 days 时按新解析器现建一遍。"""
+    try:
+        names = [f for f in os.listdir(_CACHE_DIR) if f.endswith(".json") and not f.startswith("_")]
+    except OSError:
+        names = []
+    names.sort(key=lambda f: os.path.getmtime(os.path.join(_CACHE_DIR, f)), reverse=True)
+    for name in names[:6]:
+        path = os.path.join(_CACHE_DIR, name)
+        try:
+            with open(path, "r", encoding="utf-8") as handle:
+                data = json.load(handle)
+        except (OSError, ValueError):
+            continue
+        outputs = data.get("outputs") if isinstance(data, dict) else None
+        if not isinstance(outputs, dict):
+            continue
+        plan = outputs.get("display_plan") or {}
+        days = plan.get("days") if isinstance(plan, dict) else None
+        total_stops = sum(len((d or {}).get("stops") or []) for d in (days or []))
+        if not days or total_stops < len(days):
+            summary = (plan.get("trip_summary") or {}) if isinstance(plan, dict) else {}
+            try:
+                rebuilt = build_display_plan(
+                    outputs, None,
+                    str(summary.get("origin_city") or ""),
+                    str(summary.get("destination_city") or ""),
+                    "", str(summary.get("days") or ""), str(summary.get("companions") or ""),
+                )
+            except Exception:
+                rebuilt = None
+            if rebuilt and rebuilt.get("days"):
+                if summary.get("date_range"):
+                    rebuilt.setdefault("trip_summary", {})["date_range"] = summary.get("date_range")
+                outputs["display_plan"] = rebuilt
+                cache_write(name[:-5], data)
+        return jsonify({"result": data, "cached_at": int(os.path.getmtime(path))})
+    return jsonify({"error": "还没有可恢复的行程"}), 404
 
 
 @app.get("/api/travel-plan/status/<job_id>")

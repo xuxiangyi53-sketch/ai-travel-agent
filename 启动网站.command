@@ -1,5 +1,5 @@
 #!/bin/zsh
-cd "/Users/xiang/Documents/ChatGPT/food_web" || exit 1
+cd "/Users/xiang/dev/food_web" || exit 1
 if [[ ! -d ".venv" ]]; then
   echo "找不到项目的 Python 环境文件夹 .venv。请联系我帮你修复。"
   read -k 1 "?按任意键关闭窗口…"

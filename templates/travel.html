@@ -192,9 +192,11 @@
     .dp-stat{min-width:78px;padding:10px 12px;border:1px solid rgba(245,239,226,.1);border-radius:12px;background:rgba(245,239,226,.04)}
     .dp-stat small{display:block;font-size:10px;letter-spacing:.12em;color:rgba(245,239,226,.45);text-transform:uppercase}
     .dp-stat strong{display:block;margin-top:3px;font-size:15px;color:var(--cream);font-weight:600}
-    .dp-tabs{position:sticky;top:88px;z-index:12;display:flex;gap:6px;overflow-x:auto;padding:7px;border:1px solid rgba(245,239,226,.12);border-radius:999px;background:rgba(8,7,11,.86);backdrop-filter:blur(18px);scrollbar-width:none}
+    .dp-tabs{position:sticky;top:10px;z-index:12;display:flex;gap:5px;overflow-x:auto;padding:4px;
+      border:1px solid rgba(245,239,226,.1);border-radius:999px;background:rgba(8,7,11,.72);
+      backdrop-filter:blur(16px);scrollbar-width:none;width:fit-content;max-width:100%}
     .dp-tabs::-webkit-scrollbar{display:none}
-    .dp-tab{flex:none;border:0;padding:9px 16px;border-radius:999px;background:transparent;color:rgba(245,239,226,.65);font-size:12px;letter-spacing:.04em;cursor:pointer;transition:.2s}
+    .dp-tab{flex:none;border:0;padding:6px 14px;border-radius:999px;background:transparent;color:rgba(245,239,226,.65);font-size:11.5px;letter-spacing:.04em;cursor:pointer;transition:.2s}
     .dp-tab:hover{background:rgba(245,239,226,.08);color:var(--cream)}
     .dp-tab.active{background:var(--cream);color:#151510;font-weight:600}
     .dp-day-panel{display:none;padding:clamp(18px,3vw,28px);border:1px solid rgba(245,239,226,.12);border-radius:22px;background:rgba(12,9,16,.68);backdrop-filter:blur(18px)}
@@ -207,6 +209,14 @@
     .dp-stop-card{min-width:0;border:1px solid rgba(245,239,226,.11);border-radius:16px;overflow:hidden;background:rgba(245,239,226,.035);display:flex;flex-direction:column;transition:transform .2s,border-color .2s}
     .dp-stop-card:hover{transform:translateY(-2px);border-color:rgba(217,196,255,.3)}
     .dp-stop-media{position:relative;aspect-ratio:16/10;overflow:hidden;background:linear-gradient(135deg,#24172d,#100b16)}
+    /* 行程条目：左侧 72px 缩略图（同名地点优先复用卡片图） */
+    .dp-thumb-row{display:grid;grid-template-columns:72px minmax(0,1fr);gap:12px;align-items:start;padding:12px 13px 0}
+    .dp-thumb{position:relative;width:72px;height:72px;border-radius:10px;overflow:hidden;flex:none;
+      background:linear-gradient(135deg,#241b2e,#12101a);display:grid;place-items:center;
+      border:1px solid rgba(245,239,226,.1)}
+    .dp-thumb img{width:100%;height:100%;object-fit:cover;display:block}
+    .dp-thumb em{font-style:normal;font-family:'Antonio',sans-serif;font-size:22px;color:rgba(245,239,226,.4)}
+    .dp-thumb-row .dp-stop-time{padding-top:2px}
     .dp-stop-media img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .5s}
     .dp-stop-card:hover .dp-stop-media img{transform:scale(1.04)}
     .dp-photo-placeholder{display:none;position:absolute;inset:0;flex-direction:column;align-items:center;justify-content:center;gap:5px;padding:16px;text-align:center;background:radial-gradient(circle at 30% 20%,rgba(217,196,255,.22),transparent 60%),linear-gradient(135deg,#25172e,#0d0912)}
@@ -238,12 +248,20 @@
     .dp-3d-btn{position:absolute;right:clamp(18px,3vw,28px);top:clamp(18px,3vw,28px);border:1px solid rgba(217,196,255,.45);background:rgba(217,196,255,.12);color:var(--lilac);border-radius:999px;padding:8px 14px;font-size:11.5px;cursor:pointer;transition:.2s}.dp-3d-btn:hover{background:var(--lilac);color:#151510}
     .dp-map-3d{display:inline-block;vertical-align:middle;margin-left:8px;padding:3px 7px;border-radius:5px;background:var(--lilac);color:#151510;font:600 10px/1 'Manrope',sans-serif;letter-spacing:.08em}.dp-map-section h2{margin:0;font-family:'Antonio',sans-serif;font-weight:400;font-size:clamp(28px,4vw,42px);color:var(--cream)}
     .dp-map-section .dp-map-sub{margin:6px 0 16px;color:rgba(245,239,226,.48);font-size:12px}
-    .dp-map-layout{display:grid;grid-template-columns:minmax(0,1.9fr) minmax(280px,.8fr);gap:14px}
+    .dp-map-layout{display:grid;grid-template-columns:minmax(0,1fr) clamp(360px,32vw,470px);gap:16px;align-items:start}
     .dp-map-canvas{height:620px;min-height:440px;border-radius:16px;overflow:hidden;background:#11151c;border:1px solid rgba(245,239,226,.1)}
     .dp-map-status{padding:8px 2px 0;color:rgba(245,239,226,.48);font-size:11.5px}
     .dp-map-side{min-width:0;display:flex;flex-direction:column;gap:10px}
     .dp-route-panel{padding:12px 13px;border:1px solid rgba(245,239,226,.14);border-radius:12px;background:rgba(245,239,226,.04);color:rgba(245,239,226,.72);font-size:12px;line-height:1.6}
     .dp-route-panel strong{color:var(--cream)}
+    .dp-map-filters{display:flex;gap:6px;flex-wrap:wrap}
+    .dp-filter{border:1px solid rgba(245,239,226,.16);background:rgba(245,239,226,.04);
+      color:rgba(245,239,226,.62);border-radius:999px;padding:6px 13px;font-size:11.5px;cursor:pointer;transition:.18s}
+    .dp-filter:hover{color:var(--cream);border-color:rgba(245,239,226,.3)}
+    .dp-filter.on{background:var(--cream);border-color:var(--cream);color:#151510;font-weight:600}
+    .dp-from-here{width:100%;border:1px solid rgba(154,217,201,.5);background:rgba(154,217,201,.12);
+      color:#9AD9C9;border-radius:11px;padding:10px 12px;font-size:12.5px;cursor:pointer;transition:.2s}
+    .dp-from-here:hover{background:#9AD9C9;color:#0d1a17;border-color:#9AD9C9}
     .dp-mode-tabs{display:flex;gap:5px;flex-wrap:wrap}
     .dp-mode{border:1px solid rgba(245,239,226,.14);background:rgba(245,239,226,.04);color:rgba(245,239,226,.62);border-radius:999px;padding:6px 11px;font-size:11px;cursor:pointer}
     .dp-mode.active{background:var(--lilac);border-color:var(--lilac);color:#151510;font-weight:600}
@@ -253,12 +271,18 @@
     .dp-step .dp-step-mode{display:inline-block;margin-right:5px;color:var(--lilac);font-size:10px;letter-spacing:.05em}
     .dp-route-summary{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0}
     .dp-route-summary span{padding:4px 7px;border-radius:6px;background:rgba(245,239,226,.06);font-size:10.5px;color:rgba(245,239,226,.72)}
-    .dp-map-list{max-height:260px;overflow:auto;display:grid;gap:6px}
+    .dp-map-list{max-height:420px;overflow:auto;display:grid;gap:7px;padding-right:2px}
     .dp-map-item{width:100%;display:grid;grid-template-columns:48px 1fr;gap:9px;align-items:center;text-align:left;border:1px solid rgba(245,239,226,.1);border-radius:10px;background:rgba(245,239,226,.03);padding:7px;color:var(--cream);cursor:pointer}
     .dp-map-item:hover{border-color:rgba(217,196,255,.35);background:rgba(217,196,255,.06)}
     .dp-map-item img,.dp-map-thumb{width:48px;height:44px;object-fit:cover;border-radius:6px;background:rgba(245,239,226,.08)}
     .dp-map-item strong{display:block;font-size:11.5px;line-height:1.35}
     .dp-map-item small{display:block;margin-top:3px;color:rgba(245,239,226,.42);font-size:10px}
+    .dp-map-dot{width:14px;height:14px;border-radius:50%;cursor:pointer;border:2px solid rgba(245,239,226,.85);
+      background:#f5efe2;box-shadow:0 0 0 4px rgba(0,0,0,.35),0 0 12px rgba(245,239,226,.35)}
+    .dp-map-dot.dp-pin-food{background:#e9c48a;border-color:rgba(233,196,138,.9)}
+    .dp-map-dot.dp-pin-hotel{background:#a99be0;border-color:rgba(169,155,224,.9)}
+    .dp-map-dot.dp-pin-sight{background:#8fc9bf;border-color:rgba(143,201,191,.9)}
+    .dp-map-dot.selected{background:#fff;box-shadow:0 0 0 4px rgba(245,239,226,.35),0 0 18px rgba(245,239,226,.8);transform:scale(1.35)}
     .dp-map-marker{position:relative;width:46px;height:54px;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;cursor:pointer;filter:drop-shadow(0 6px 12px rgba(0,0,0,.55))}
     .dp-map-marker img{width:34px;height:34px;object-fit:cover;border-radius:50%;border:2px solid var(--cream);background:#1a1420}
     .dp-map-marker .dp-marker-num{position:absolute;top:0;left:50%;transform:translateX(-50%);min-width:19px;height:19px;padding:0 4px;border-radius:999px;background:var(--cream);color:#151510;font-size:10px;font-weight:700;display:grid;place-items:center;border:1px solid rgba(0,0,0,.25)}
@@ -276,7 +300,7 @@
     @media(max-width:820px){
       .dp-hero{display:block}
       .dp-stats{justify-content:flex-start;margin-top:16px}
-      .dp-tabs{top:72px}
+      .dp-tabs{top:8px}
       .dp-stop-list,.dp-hotels-grid,.dp-foods-grid{grid-template-columns:1fr}
       .dp-transport{grid-template-columns:70px 1fr;gap:9px}
       .dp-transport .dp-type-label{display:none}
@@ -297,7 +321,7 @@
     .wx-level-不理想{background:rgba(255,120,140,.18);color:#ffa8b6;border:1px solid rgba(255,120,140,.45)}
     .wx-level-未知{background:rgba(245,239,226,.1);color:rgba(245,239,226,.7);border:1px solid rgba(245,239,226,.25)}
     .wx-summary{margin:10px 0 0;color:rgba(245,239,226,.66);font-size:13px;line-height:1.7}
-    .wx-days{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px;margin-top:16px}
+    .wx-days{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:16px}
     .wx-day{border:1px solid rgba(245,239,226,.11);border-radius:16px;background:rgba(245,239,226,.035);padding:14px}
     .wx-day-top{display:flex;align-items:baseline;justify-content:space-between;gap:8px}
     .wx-date{font-size:13px;color:var(--cream);font-weight:600}
@@ -654,17 +678,14 @@
         inset 0 -1px 0 rgba(255, 255, 255, .09);
     }
 
-    /* 每日标题在标签栏下方吸顶，滚动时不会被盖住 */
+    /* 区块标题随正文一起滚走，只有顶部 tab 胶囊吸顶 */
     .dp-day-head {
-      position: sticky;
-      top: 150px;
-      z-index: 3;
-      margin: -12px -6px 18px;
-      padding: 12px 6px 14px;
-      border-radius: 14px;
-      background: linear-gradient(180deg, rgba(11, 10, 15, .96) 0%, rgba(11, 10, 15, .88) 72%, rgba(11, 10, 15, .62) 100%);
-      backdrop-filter: blur(14px) saturate(1.25);
-      -webkit-backdrop-filter: blur(14px) saturate(1.25);
+      position: static;
+      background: none;
+      backdrop-filter: none;
+      -webkit-backdrop-filter: none;
+      margin: 0 0 18px;
+      padding: 0 0 14px;
       border-bottom: 1px solid rgba(245, 239, 226, .12);
     }
 
@@ -673,9 +694,8 @@
       .dp-day-panel { scroll-margin-top: 164px; }
       .dp-tabs.lg-glass { top: 72px; }
       .dp-day-head {
-        top: 132px;
-        margin: -10px -4px 16px;
-        padding: 10px 4px 12px;
+        margin: 0 0 14px;
+        padding: 0 0 12px;
       }
     }
 
@@ -1247,13 +1267,9 @@
   </style>
   <style>
     /* 景点 / 住宿：海报卡 + 浮层详情（沿用首屏旅程卡的图文语言） */
-    .dp-poster-grid{display:flex;gap:14px;overflow-x:auto;overflow-y:hidden;cursor:grab;
-      padding:6px 2px 14px;margin:-6px -2px -14px;scroll-snap-type:x proximity;
-      scrollbar-width:none;-webkit-overflow-scrolling:touch}
-    .dp-poster-grid::-webkit-scrollbar{display:none}
-    .dp-poster-grid.dragging{cursor:grabbing;scroll-snap-type:none}
-    .dp-poster-grid.dragging .dp-poster{transition:none}
-    .dp-poster{position:relative;flex:0 0 clamp(186px,16.2vw,232px);scroll-snap-align:start;
+    .dp-poster-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;
+      padding:2px 0 4px;margin:0}
+    .dp-poster{position:relative;width:100%;min-width:0;
       aspect-ratio:3/4;border:0;padding:0;border-radius:18px;overflow:hidden;
       background:#0c0e13;cursor:pointer;text-align:left;font-family:inherit;
       transition:transform .5s cubic-bezier(.2,.8,.2,1),box-shadow .5s cubic-bezier(.2,.8,.2,1)}
@@ -1350,11 +1366,27 @@
     .dp-lb-rows b{font-weight:500;font-size:10.5px;letter-spacing:.1em;color:rgba(255,255,255,.36);
       min-width:44px;flex:none;padding-top:2px}
     .dp-lb-actions{margin-top:auto;display:flex;flex-wrap:wrap;gap:8px;padding-top:8px}
+    .dp-lb-back{border:1px solid rgba(245,239,226,.22);background:rgba(245,239,226,.05);color:rgba(245,239,226,.8);
+      border-radius:999px;padding:8px 14px;font-size:12px;cursor:pointer;font-family:inherit}
+    .dp-lb-back:hover{background:rgba(245,239,226,.14);color:#fff}
     .dp-lb-close{position:absolute;right:14px;top:14px;z-index:3;width:36px;height:36px;border-radius:50%;
       border:1px solid rgba(255,255,255,.2);background:rgba(10,11,14,.6);color:#fff;font-size:15px;
       line-height:1;cursor:pointer;backdrop-filter:blur(8px);transition:background .2s}
     .dp-lb-close:hover{background:rgba(255,255,255,.16)}
-    @media (max-width:980px){.dp-poster-grid{gap:10px}.dp-poster{flex-basis:168px}
+    /* 景点详情：特色 + 玩点 + 实用提示 */
+    .dp-lb-about{display:grid;gap:14px;margin:14px 0 4px}
+    .dp-lb-feature{margin:0;font-size:13px;line-height:1.85;color:rgba(245,239,226,.78)}
+    .dp-lb-block h4{margin:0 0 8px;font-family:'Antonio',sans-serif;font-weight:400;font-size:13px;
+      letter-spacing:.14em;color:rgba(245,239,226,.5)}
+    .dp-lb-plays{margin:0;padding:0;list-style:none;display:grid;gap:8px;counter-reset:dpn}
+    .dp-lb-plays li{position:relative;padding-left:26px;font-size:12.5px;line-height:1.75;color:rgba(245,239,226,.82)}
+    .dp-lb-plays li::before{counter-increment:dpn;content:counter(dpn,decimal-leading-zero);position:absolute;left:0;top:1px;
+      font-family:'Antonio',sans-serif;font-size:11px;color:rgba(217,196,255,.85);letter-spacing:.08em}
+    .dp-lb-tips{display:flex;flex-wrap:wrap;gap:6px}
+    .dp-lb-tips span{padding:5px 10px;border-radius:999px;background:rgba(217,196,255,.1);
+      border:1px solid rgba(217,196,255,.24);color:rgba(240,236,255,.86);font-size:11px}
+    @media (max-width:1400px){.dp-poster-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+    @media (max-width:980px){.dp-poster-grid{gap:10px;grid-template-columns:repeat(2,minmax(0,1fr))}
       .dp-poster-cap h3{font-size:15px}.dp-poster-cap{left:13px;right:13px;bottom:13px}}
     @media (max-width:860px){
       .dp-lb{padding:0}
@@ -1429,7 +1461,7 @@
     .dp-mission-view .amap-copyright{opacity:.5!important}
 
     /* ---- 地球航行图：three.js 实时地球 ---- */
-    .dp-globe-stage{position:relative;height:520px;overflow:hidden;cursor:grab;
+    .dp-globe-stage{position:relative;height:620px;overflow:hidden;cursor:grab;
       background:radial-gradient(circle at 50% 42%,#131a26 0%,#0b0f16 44%,#06080c 76%,#04060a 100%)}
     .dp-globe-stage:active{cursor:grabbing}
     .dp-globe-stage canvas{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:pan-y}
@@ -1449,6 +1481,8 @@
     .dp-globe-scan{position:absolute;inset:0;pointer-events:none;mix-blend-mode:screen;opacity:.55;
       background:repeating-linear-gradient(to bottom,rgba(210,230,255,.05) 0 1px,transparent 1px 4px)}
     .dp-stage-tabs{display:inline-flex;gap:3px;margin-top:12px;padding:3px;border-radius:999px;
+      border:1px solid rgba(245,239,226,.12);background:rgba(245,239,226,.04)}
+    .dp-stage-tabs[hidden]{display:none!important}
       border:1px solid rgba(245,239,226,.12);background:rgba(245,239,226,.04)}
     .dp-stage-tabs button{border:0;background:transparent;color:rgba(245,239,226,.5);font-size:11.5px;
       padding:6px 15px;border-radius:999px;cursor:pointer;letter-spacing:.04em;transition:.2s}
@@ -1543,12 +1577,12 @@
       transition:color .18s,border-color .18s,background .18s}
     .dp-rail-tab:hover{color:#fff;border-color:rgba(255,255,255,.3)}
     .dp-rail-tab.on{background:rgba(237,231,223,.94);color:#12151a;border-color:transparent;font-weight:600}
-    .dp-track{display:none;position:relative;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;
-      padding:18px 2px 20px}
-    .dp-track.on{display:flex}
-    .dp-ticket{position:relative;flex:none;width:238px;padding:13px 16px 12px;border-radius:15px;
+    .dp-track{display:none;position:relative;gap:12px;padding:18px 2px 20px;
+      grid-template-columns:repeat(2,minmax(0,1fr))}
+    .dp-track.on{display:grid}
+    .dp-ticket{position:relative;width:100%;min-width:0;padding:13px 16px 12px;border-radius:15px;
       background:linear-gradient(180deg,#12151b,#0c0e13);border:1px solid rgba(255,255,255,.1);
-      display:flex;flex-direction:column;gap:11px;scroll-snap-align:start;cursor:pointer;
+      display:flex;flex-direction:column;gap:11px;cursor:pointer;
       transition:transform .2s,border-color .2s,box-shadow .2s}
     .dp-track{cursor:grab}
     .dp-track.dragging{cursor:grabbing;scroll-snap-type:none}
@@ -1584,6 +1618,36 @@
       box-shadow:0 0 0 1px rgba(237,231,223,.45) inset,0 14px 30px rgba(0,0,0,.45)}
     .dp-ticket.is-train{background-image:radial-gradient(130% 100% at 0% 0%,rgba(113,151,255,.14),transparent 62%)}
     .dp-ticket.is-flight{background-image:radial-gradient(130% 100% at 100% 0%,rgba(255,217,138,.13),transparent 62%)}
+    /* 共用卡片皮肤：票卡 / 天气卡同一套玻璃+色条+指针高光 */
+    .dp-skin{position:relative;border-radius:15px;
+      background:linear-gradient(180deg,#12151b,#0c0e13);
+      border:1px solid rgba(255,255,255,.1);
+      transition:transform .45s cubic-bezier(.19,1,.22,1),border-color .3s,box-shadow .45s;
+      transform-style:preserve-3d;will-change:transform}
+    .dp-skin::before{content:'';position:absolute;left:0;top:14px;bottom:14px;width:2px;
+      border-radius:2px;background:rgba(255,217,138,.6)}
+    .dp-skin::after{content:'';position:absolute;inset:0;border-radius:inherit;pointer-events:none;
+      opacity:0;transition:opacity .35s;
+      background:radial-gradient(240px 190px at var(--mx,50%) var(--my,50%),rgba(255,252,240,.16),rgba(255,252,240,.04) 42%,transparent 68%)}
+    .dp-skin:hover{transform:translateY(-3px);border-color:rgba(255,255,255,.28);
+      box-shadow:0 26px 44px -22px rgba(0,0,0,.85),0 2px 0 rgba(255,255,255,.06) inset}
+    .dp-skin:hover::after{opacity:1}
+    .dp-skin.tilting{transition:transform .09s linear,border-color .3s;z-index:4;
+      border-color:rgba(255,255,255,.30);
+      box-shadow:0 34px 56px -26px rgba(0,0,0,.92),0 1px 0 rgba(255,255,255,.10) inset}
+    .dp-skin::before{background:rgba(255,217,138,.5)}
+    @media (hover:none){.dp-skin:hover{transform:none}.dp-skin::after{display:none}}
+    .dp-ticket{cursor:default}
+    .dp-tk-type{font-size:9.5px;padding:2px 7px;border-radius:999px;letter-spacing:.04em;
+      background:rgba(255,255,255,.09);color:rgba(255,255,255,.7)}
+    .dp-tk-seats{display:flex;flex-wrap:wrap;gap:5px}
+    .dp-tk-chip{font-size:10.5px;padding:3px 8px;border-radius:8px;
+      background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.08);
+      color:rgba(255,255,255,.78);white-space:nowrap}
+    .dp-tk-chip b{font-weight:600;color:#F7F3EC;margin-left:5px}
+    .dp-tk-chip.none{color:rgba(255,255,255,.5);border-style:dashed}
+    .dp-tk-src{font-size:10px;color:rgba(255,255,255,.42);white-space:nowrap}
+    .wx-day.dp-skin{padding:14px}
     .dp-tk-top{display:flex;align-items:center;gap:8px}
     .dp-tk-lane{font-family:'Antonio',sans-serif;font-size:11px;letter-spacing:.14em;color:rgba(255,255,255,.3)}
     .dp-tk-no{font-size:12.5px;font-weight:600;color:#F0EDE7;letter-spacing:.04em}
@@ -1917,11 +1981,26 @@
       if(!Array.isArray(item.location)||item.location.length!==2)return '';
       return '<button type="button" class="dp-locate" data-dp-focus="'+item.location[0]+','+item.location[1]+'">在地图中定位</button>';
     }
+    function dpStopThumb(item){
+      const own=(item.photos||[]).find(p=>p&&p.url);
+      let src=own?dpPhotoSrc(own):'';
+      if(!src){
+        const p=window.dpPlan||{};
+        const pools=[].concat(Array.isArray(p.sights)?p.sights:[],Array.isArray(p.foods)?p.foods:[],Array.isArray(p.hotels)?p.hotels:[]);
+        const n=String(item.name||'').replace(/\s/g,'');
+        const hit=n?pools.find(x=>{const xn=String((x&&x.name)||'').replace(/\s/g,'');return xn&&(xn===n||xn.indexOf(n)>=0||n.indexOf(xn)>=0)})||null:null;
+        const ph=hit&&(hit.photos||[]).find(x=>x&&x.url);
+        if(ph)src=dpPhotoSrc(ph);
+      }
+      return '<span class="dp-thumb">'+(src?'<img loading="lazy" alt="'+esc(item.name||'')+'" src="'+src+'" onerror="this.remove()">':'<em>'+esc(String(item.name||'?').slice(0,1))+'</em>')+'</span>';
+    }
     function dpStopCard(item,index){
       if(dpTypeClass(item.type)==='transport'){
         return '<article class="dp-transport"><div class="dp-time">'+esc(item.time_slot||'—')+'</div><div><h3>'+esc(item.name)+'</h3><p>'+esc((item.type||'交通')+(item.description?' · '+item.description:''))+'</p></div><div class="dp-stop-actions">'+dpLocateButton(item)+'</div></article>';
       }
-      return '<article class="dp-stop-card">'+dpMedia(item,dpBadge(item))+'<div class="dp-stop-body"><div class="dp-stop-time">'+esc(item.time_slot||'')+' · '+esc(item.type||'地点')+'</div><h3>'+esc(item.name)+'</h3>'+(item.description?'<p class="dp-stop-desc">'+esc(item.description)+'</p>':'')+dpMeta(item)+dpRefNote(item)+'<div class="dp-stop-actions">'+dpMeituanLink(item)+dpLocateButton(item)+'</div></div></article>';
+      const hasPhoto=dpHasPhoto(item);
+      const head='<div class="dp-thumb-row">'+dpStopThumb(item)+'<div><div class="dp-stop-time">'+esc(item.time_slot||'')+' · '+esc(item.type||'地点')+'</div><h3>'+esc(item.name)+'</h3></div></div>';
+      return '<article class="dp-stop-card'+(hasPhoto?' has-media':'')+'">'+(hasPhoto?dpMedia(item,dpBadge(item)):'')+head+'<div class="dp-stop-body">'+(item.description?'<p class="dp-stop-desc">'+esc(item.description)+'</p>':'')+dpMeta(item)+dpRefNote(item)+'<div class="dp-stop-actions">'+dpMeituanLink(item)+dpLocateButton(item)+'</div></div></article>';
     }
     function dpGallery(photos,item){
       const imgs=photos.map((p,i)=>'<img loading="lazy" alt="'+esc(item.name||'酒店')+' 图 '+(i+1)+'" src="'+(p.url.charAt(0)==='/'?p.url:('/api/photo?url='+encodeURIComponent(p.url)))+'" onerror="this.style.display=\'none\'">').join('');
@@ -1949,10 +2028,36 @@
       const hh=t=>{const m=String(t||'').match(/(\d{2}:\d{2})/);return m?m[1]:'--:--'};
       const num=v=>{const n=parseFloat(String(v==null?'':v).replace(/[^\d.]/g,''));return Number.isFinite(n)?n:0};
       let tabs='',tracks='';
+      const KIND={direct:'直达',nonstop:'直飞',stop:'经停',transfer:'中转',normal:'普快',high:'高铁',emu:'动车'};
+      const kindLabel=function(v){
+        const k=String(v||'').toLowerCase();
+        if(KIND[k])return KIND[k];
+        return String(v||'');
+      };
+      // 车次前缀比数据里的 type 更可信：G 高铁 / D 动车 / C 城际 / Z 直达 / T K 普快
+      const trainKind=function(t){
+        const no=String(t&&(t.train_no||t.flight_no)||'').toUpperCase();
+        const isFlight=(t&&t.mode)==='飞机';
+        if(isFlight){
+          const k=String(t.train_type||t.type||'').toLowerCase();
+          return KIND[k]||'直飞';
+        }
+        if(/^G/.test(no))return '高铁';
+        if(/^D/.test(no))return '动车';
+        if(/^C/.test(no))return '城际';
+        if(/^Z/.test(no))return '直达';
+        if(/^[TK]/.test(no))return '普快';
+        return kindLabel(t.train_type||t.type);
+      };
+      const depMin=function(t){
+        const m=String(t&&t.depart_time||'').match(/(\d{1,2}):(\d{2})/);
+        return m?(Number(m[1])*60+Number(m[2])):99999999;   // 没有发车时间的排最后
+      };
       keys.forEach(function(k,gi){
-        const arr=groups[k].slice().sort(function(a,b){return (num(a.price)||9e9)-(num(b.price)||9e9)});
-        const minP=num(arr[0]&&arr[0].price);
-        const second=arr[1]?num(arr[1].price):0;
+        // 按发车时间从早到晚排，早班在前
+        const arr=groups[k].slice().sort(function(a,b){return depMin(a)-depMin(b)});
+        const minP=arr.reduce(function(mn,t){const v=num(t.price);return (v&&(!mn||v<mn))?v:mn},0);
+        const second=arr.map(function(t){return num(t.price)}).filter(function(v){return v&&v!==minP}).sort(function(a,b){return a-b})[0]||0;
         const save=(minP&&second&&second>minP)?Math.round(second-minP):0;
         tabs+='<button type="button" class="dp-rail-tab'+(gi===0?' on':'')+'" data-track="'+gi+'">'+
           esc(arr[0].direction||'')+' · '+esc(arr[0].mode||'')+
@@ -1963,76 +2068,45 @@
           const p=num(t.price);
           const isMin=minP&&p&&p===minP;
           const seats=Array.isArray(t.seats)?t.seats.filter(function(x){return x&&x.seat}):[];
-          const fallback=(t.mode==='飞机'?(t.type||t.airline||'航班'):'票价');
-          const seatHint=seats.length?esc(pickSeat(seats))+' 起':esc(fallback);
-          tracks+='<article class="dp-ticket '+(t.mode==='飞机'?'is-flight':'is-train')+'" data-i="'+idx+'" style="--i:'+i+'" tabindex="0" role="button">'+
+          const typeLabel=trainKind(t);
+          // 席别 / 舱位全部写进卡片，不再点开详情
+          let seatList=seats.filter(function(x){return String(x.seat||'').indexOf('无座')<0});
+          if(!seatList.length)seatList=seats;
+          let seatChips=seatList.map(function(x){
+            const sp=String(x.price||'').replace(/[^\d.]/g,'');
+            return '<span class="dp-tk-chip">'+esc(x.seat)+(sp?'<b>¥'+esc(sp)+'</b>':'')+'</span>';
+          }).join('');
+          if(!seatChips)seatChips='<span class="dp-tk-chip none">'+esc(t.mode==='飞机'?(t.airline||'航班'):'席别以余票为准')+'</span>';
+          tracks+='<article class="dp-ticket dp-skin '+(t.mode==='飞机'?'is-flight':'is-train')+'" data-i="'+idx+'" style="--i:'+i+'">'+
             '<div class="dp-tk-top"><span class="dp-tk-lane">'+String(i+1).padStart(2,'0')+'</span>'+
               '<span class="dp-tk-no">'+esc(t.train_no||t.flight_no||'—')+'</span>'+
+              (typeLabel?'<span class="dp-tk-type">'+esc(typeLabel)+'</span>':'')+
               (isMin?'<span class="dp-tk-flag">最低价</span>':'')+'</div>'+
             '<div class="dp-tk-route">'+
               '<div class="dp-tk-end"><b>'+esc(hh(t.depart_time))+'</b><i>'+esc(t.depart_station||'')+'</i></div>'+
               '<div class="dp-tk-mid"><em>'+esc(t.duration||'—')+'</em></div>'+
               '<div class="dp-tk-end"><b>'+esc(hh(t.arrive_time))+'</b><i>'+esc(t.arrive_station||'')+'</i></div>'+
             '</div>'+
-            '<div class="dp-tk-foot"><span class="dp-tk-seat">'+seatHint+'</span>'+
-              '<span class="dp-tk-price">'+esc(t.price||'—')+'</span></div></article>';
+            '<div class="dp-tk-seats">'+seatChips+'</div>'+
+            '<div class="dp-tk-foot"><span class="dp-tk-price">'+esc(t.price||'—')+'<span style="font-size:9.5px;opacity:.5;margin-left:3px">起</span></span>'+
+              '<span class="dp-tk-src">'+esc(t.source||'途牛')+' · 实时余票</span></div></article>';
         });
         tracks+='</div>';
       });
       return '<section class="dp-rail lg-glass">'+
-        '<div class="dp-rail-head"><h2>城际交通</h2><p>途牛实时班次 · 按票价从低到高排 · 点票卡看席别</p></div>'+
-        '<div class="dp-rail-tabs">'+tabs+'</div>'+tracks+
-        '<div class="dp-rail-panel"></div></section>';
+        '<div class="dp-rail-head"><h2>城际交通</h2><p>途牛实时班次 · 按发车时间从早到晚排 · 席别与票价都写在卡上</p></div>'+
+        '<div class="dp-rail-tabs">'+tabs+'</div>'+tracks+'</section>';
     }
     function dpBindRail(root){
       const host=root.querySelector('.dp-rail');
       if(!host)return;
-      const panel=host.querySelector('.dp-rail-panel');
+      // 票卡上已写全信息，不再点开详情；这里只保留分组切换 + 卡片动效
       host.querySelectorAll('.dp-rail-tab').forEach(function(tab){
         tab.addEventListener('click',function(){
           host.querySelectorAll('.dp-rail-tab').forEach(x=>x.classList.remove('on'));
           tab.classList.add('on');
           host.querySelectorAll('.dp-track').forEach(tr=>tr.classList.toggle('on',tr.dataset.track===tab.dataset.track));
         });
-      });
-      const hh=t=>{const m=String(t||'').match(/(\d{2}:\d{2})/);return m?m[1]:'--:--'};
-      const KIND={direct:'直达',nonstop:'直飞',stop:'经停',transfer:'中转',normal:'普快',high:'高铁',emu:'动车'};
-      const dpKind=v=>KIND[String(v||'').toLowerCase()]||v||'';
-      function open(card){
-        const t=(window.__DPT||[])[Number(card.dataset.i)];
-        if(!t)return;
-        host.querySelectorAll('.dp-ticket').forEach(x=>x.classList.remove('on'));
-        card.classList.add('on');
-        const track=card.closest('.dp-track');
-        const save=Number(track&&track.dataset.save)||0;
-        const ORDER=['二等座','一等座','商务座','硬卧','软卧','硬座','经济舱','超级经济舱','头等舱'];
-        const rk=name=>{const i=ORDER.findIndex(k=>String(name||'').indexOf(k)>=0);return i<0?99:i};
-        let seats=(Array.isArray(t.seats)?t.seats:[]).filter(x=>x&&x.seat);
-        if(seats.some(x=>String(x.seat).indexOf('无座')<0))seats=seats.filter(x=>String(x.seat).indexOf('无座')<0);
-        seats=seats.slice().sort((a,b)=>rk(a.seat)-rk(b.seat));
-        const seatHtml=seats.length?seats.map(x=>'<span class="dp-seat">'+esc(x.seat)+(x.price?'<b>'+esc(x.price)+'</b>':'')+'</span>').join(''):'';
-        panel.innerHTML=
-          '<div class="dp-rp-top"><b>'+esc(t.train_no||t.flight_no||'')+'</b>'+
-            (t.train_type?'<span>'+esc(dpKind(t.train_type))+'</span><i class="sep"></i>':'')+
-            '<span>'+esc(t.direction||'')+' · '+esc(t.mode||'')+'</span>'+
-            (save?'<span>比次低省 ¥'+save+'</span>':'')+
-            '<span class="dp-rp-price">'+esc(t.price||'')+'</span></div>'+
-          '<div class="dp-rp-route">'+
-            '<div class="e"><b>'+esc(hh(t.depart_time))+'</b><span>'+esc(t.depart_station||'')+'</span></div>'+
-            '<div class="rail"><em>'+esc(t.duration||'—')+'</em></div>'+
-            '<div class="e"><b>'+esc(hh(t.arrive_time))+'</b><span>'+esc(t.arrive_station||'')+'</span></div>'+
-          '</div>'+
-          (seatHtml?'<div class="dp-rp-row"><span class="dp-rp-k">席别</span><div class="dp-seats">'+seatHtml+'</div></div>':'')+
-          ((t.basePrice||t.tax)?'<div class="dp-rp-row"><span class="dp-rp-k">票价</span><div class="dp-rp-v">'+
-            esc(t.basePrice||t.price||'—')+(t.tax?' · 税费 '+esc(t.tax):'')+'</div></div>':'')+
-          '<p class="dp-rp-note">数据来自 '+esc(t.source||'途牛')+'，实时班次与余票以下单页为准；价格只作参考，不含可能的服务费。</p>';
-        panel.classList.add('on');
-        panel.scrollIntoView({behavior:'smooth',block:'nearest'});
-      }
-
-      host.querySelectorAll('.dp-ticket').forEach(function(card){
-        card.addEventListener('click',function(){open(card)});
-        card.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();open(card)}});
       });
       if(window.dpBindTicketMotion)window.dpBindTicketMotion(host);
     }
@@ -2081,7 +2155,7 @@
         },true);
       });
       if(!fine)return;
-      host.querySelectorAll('.dp-ticket').forEach(function(card){
+      host.querySelectorAll('.dp-skin').forEach(function(card){
         if(card.dataset.tilt)return;
         card.dataset.tilt='1';
         let rx=0,ry=0,tx=0,ty=0;
@@ -2272,6 +2346,25 @@
       window.__DPXLB.classList.remove('on');
       document.body.style.overflow='';
     }
+    function dpSightAbout(it){
+      // 优先用工作流返回的 feature / highlights / tips；缺字段时按已有信息拼一段可读的介绍
+      const hi=Array.isArray(it.highlights)?it.highlights.filter(Boolean).slice(0,6):[];
+      const tips=(Array.isArray(it.tips)?it.tips.filter(Boolean):(it.tips?[it.tips]:[])).slice(0,4);
+      let feature=String(it.feature||it.intro||'').trim();
+      if(!feature&&!hi.length){
+        const bits=[];
+        if(it.type)bits.push(esc(it.type));
+        if(it.score)bits.push('推荐指数 '+Number(it.score).toFixed(1));
+        if(it.openTime||it.open_time)bits.push('开放 '+(it.openTime||it.open_time));
+        if(it.ticket!==null&&it.ticket!==undefined)bits.push(Number(it.ticket)>0?('门票 ¥'+it.ticket):'免费开放');
+        feature=bits.length?('这里是'+esc(it.name||'这个点')+'，属于'+bits.join('，')+'。适合安排在行程的白天时段，留 1.5–2 小时慢慢走；先看主景，再绕到侧边的小路或高处视角，人少的时段通常是刚开门的头一小时和傍晚。'):'';
+      }
+      const blocks=[];
+      if(feature)blocks.push('<p class="dp-lb-feature">'+feature+'</p>');
+      if(hi.length)blocks.push('<div class="dp-lb-block"><h4>玩点</h4><ol class="dp-lb-plays">'+hi.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ol></div>');
+      if(tips.length)blocks.push('<div class="dp-lb-block"><h4>实用提示</h4><div class="dp-lb-tips">'+tips.map(x=>'<span>'+esc(x)+'</span>').join('')+'</div></div>');
+      return blocks.length?'<div class="dp-lb-about">'+blocks.join('')+'</div>':'';
+    }
     function dpOpenPoster(i){
       const rec=(window.__DPX||[])[i];
       if(!rec)return;
@@ -2321,10 +2414,11 @@
         (price||subLine?'<p class="dp-lb-sub">'+price+subLine+'</p>':'')+
         (tags.length?'<div class="dp-lb-chips">'+tags.map(t=>'<span>'+esc(t)+'</span>').join('')+'</div>':'')+
         (desc?'<p class="dp-lb-note">'+esc(desc)+'</p>':'')+
+        (kind==='sight'?dpSightAbout(it):'')+
         (rows.length?'<div class="dp-lb-rows">'+rows.map(r=>'<div><b>'+r[0]+'</b><span>'+r[1]+'</span></div>').join('')+'</div>':'')+
         dpRefNote(it)+
         '<div class="dp-lb-actions">'+(kind==='hotel'?dpHotelLink(it)+dpBookingLink(it):dpMeituanLink(it))+
-          dpLocateButton(it)+'</div>';
+          dpLocateButton(it)+'<button type="button" class="dp-lb-back" onclick="dpCloseLightbox()">← 返回行程</button>'+'</div>';
       body.scrollTop=0;
       lb.classList.add('on');
       document.body.style.overflow='hidden';
@@ -2431,7 +2525,7 @@
           (reasons.length?'<ul class="wx-reasons">'+reasons.map(r=>'<li>'+esc(r)+'</li>').join('')+'</ul>':'')+
           '</details>'
         : '';
-      return '<article class="wx-day">'+
+      return '<article class="wx-day dp-skin">'+
         '<div class="wx-day-top"><span class="wx-date">'+esc(d.date||'')+'</span><span class="wx-week">'+esc(d.weekday||'')+'</span></div>'+
         '<div class="wx-line"><p class="wx-cond">'+wxIcon(d.text_day||'')+'<span>'+esc(d.text_day||'')+(d.text_night&&d.text_night!==d.text_day?' / '+esc(d.text_night):'')+'</span></p>'+
         '<div class="wx-temp">'+esc(d.temp_min||'—')+'~'+esc(d.temp_max||'—')+'<small>℃</small></div></div>'+
@@ -2565,6 +2659,10 @@
         price:'', cost:(item.cost!==null&&item.cost!==undefined&&Number(item.cost)>0)?Number(item.cost):null,
         address:item.address||'',
         location:hasLoc?[lng,lat]:null,
+        // 工作流新字段：玩点 / 特色 / 实用提示（没有就留空，浮层自动兜底）
+        highlights:Array.isArray(item.highlights)?item.highlights.filter(Boolean).slice(0,6):[],
+        feature:item.feature||item.intro||'',
+        tips:item.tips||[],
         __badge:String(item.recommendScore!==undefined?Number(item.recommendScore).toFixed(1):kind)
       };
     }
@@ -2594,13 +2692,13 @@
       return '<div class="dp-mission-head"><div class="dp-mission-title">'+
         '<p class="dp-mission-kicker"><i></i>EARTH · 地表航线</p>'+
         '<h2>地球航行图 <span class="dp-map-3d">3D</span></h2>'+
-        '<p class="dp-map-sub">选一天看当天航线；点“3D 街区”切换立体建筑；点两个地点比较驾车 / 公交 / 步行 / 骑行。</p></div>'+
+        '<p class="dp-map-sub">选一天看当天航线；滚轮一路放大就到街区，不用切视图；点两个地点比较驾车 / 公交 / 步行 / 骑行。</p></div>'+
         '<div class="dp-mission-hud"><div class="dp-mission-tele">'+
           '<div><small>区域</small><b>'+esc(city)+'</b></div>'+
           '<div><small>坐标</small><b>'+coord+'</b></div>'+
           '<div><small>航点</small><b>'+stops+'</b></div>'+
           '<div><small>状态</small><b class="live">LIVE</b></div>'+
-        '</div><button type="button" class="dp-3d-btn" id="dp3dBtn">3D 街区视图</button></div></div>';
+        '</div></div></div>';
     }
     function dpCardRoute(r){
       if(!r)return '';
@@ -2663,19 +2761,19 @@
       const sights=Array.isArray(plan.sights)?plan.sights:[];
       const foods=Array.isArray(plan.foods)?plan.foods:[];
       const tabs=[];
-      days.forEach(d=>tabs.push('<button type="button" class="dp-tab" data-dp-tab="'+d.day+'">Day '+d.day+'</button>'));
       if(sights.length)tabs.push('<button type="button" class="dp-tab" data-dp-tab="sights">景点</button>');
-      if(hotels.length)tabs.push('<button type="button" class="dp-tab" data-dp-tab="hotels">住宿</button>');
       if(foods.length)tabs.push('<button type="button" class="dp-tab" data-dp-tab="foods">美食</button>');
+      if(hotels.length)tabs.push('<button type="button" class="dp-tab" data-dp-tab="hotels">住宿</button>');
+      days.forEach(d=>tabs.push('<button type="button" class="dp-tab" data-dp-tab="'+d.day+'">Day '+d.day+'</button>'));
       const panels=days.map(dpDayPanel).join('');
       const mdText=(outputs&&typeof outputs.itinerary_text==='string')?outputs.itinerary_text:'';
       const mdPanel=(!days.length&&mdText)?'<section class="dp-day-panel lg-glass" data-dp-panel="md"><div class="dp-day-head"><div><span class="dp-day-kicker">ROUTE</span><h2>每日行程</h2></div><span class="dp-day-date">文字版</span></div><div class="dp-md-body">'+markdownToHtml(mdText)+'</div></section>':'';
-      if(mdPanel)tabs.unshift('<button type="button" class="dp-tab" data-dp-tab="md">行程</button>');
+      if(mdPanel)tabs.push('<button type="button" class="dp-tab" data-dp-tab="md">行程</button>');
       const sightsPanel=sights.length?'<section class="dp-day-panel lg-glass" data-dp-panel="sights"><div class="dp-day-head"><div><span class="dp-day-kicker">SPOT</span><h2>景点推荐</h2><div class="dp-route-pills"><span class="dp-score-chip">按推荐指数排序</span></div></div><span class="dp-day-date">'+sights.length+' 个</span></div><div class="dp-poster-grid">'+sights.map((x,i)=>dpPosterCard(x,'sight',i)).join('')+'</div></section>':'';
       const hotelPanel=hotels.length?'<section class="dp-day-panel lg-glass" data-dp-panel="hotels"><div class="dp-day-head"><div><span class="dp-day-kicker">STAY</span><h2>住宿候选</h2></div><span class="dp-day-date">'+hotels.length+' 家</span></div><div class="dp-poster-grid">'+hotels.map((x,i)=>dpPosterCard(x,'hotel',i)).join('')+'</div></section>':'';
       const foodPanel=foods.length?'<section class="dp-day-panel lg-glass" data-dp-panel="foods"><div class="dp-day-head"><div><span class="dp-day-kicker">EAT</span><h2>美食候选</h2></div><span class="dp-day-date">'+foods.length+' 家</span></div><div class="dp-poster-grid">'+foods.map((x,i)=>dpPosterCard(x,'food',i)).join('')+'</div></section>':'';
       const sourceNote=plan.transport_cards?'<span class="dp-stat"><small>数据</small><strong>实时报价</strong></span>':(plan.source_format==='markdown'?'<span class="dp-stat"><small>数据</small><strong>Markdown 解析</strong></span>':'');
-      return '<div class="plan dp-plan"><section class="dp-hero lg-glass"><div><p class="dp-kicker">TRIP PLAN</p><h2>'+esc(summary.origin_city||'')+' → '+esc(summary.destination_city||'')+'</h2><p class="dp-sub">'+esc(summary.date_range||'')+(summary.companions?' · '+esc(summary.companions)+' 人':'')+'</p></div><div class="dp-stats"><span class="dp-stat"><small>天数</small><strong>'+(days.length||Number(summary.days)||0)+' 天</strong></span><span class="dp-stat"><small>住宿</small><strong>'+hotels.length+' 家</strong></span><span class="dp-stat"><small>地点</small><strong>'+(sights.length||days.reduce((n,d)=>n+(d.stops||[]).length,0))+' 个</strong></span>'+sourceNote+'</div></section>'+(plan.transport_cards?dpCardTransport(plan.transport_cards)+(plan.route_card||''):dpIntercityBlock(plan.intercity))+renderWeather(plan.weather)+'<div class="dp-tabs lg-glass" id="dpTabs">'+tabs.join('')+'</div>'+panels+mdPanel+sightsPanel+hotelPanel+foodPanel+(plan.transport_cards?'<p class="dp-ai-footnote">图片说明：景点与餐厅图片优先取高德实景图，高德无图时用通用占位图；酒店图片来自 RollingGo 实时房态。</p>':'<p class="dp-ai-footnote">图片说明：标有「AI 生成」的图为 AI 示意图，非实景照片，仅作氛围参考；其余图片来自高德 / 美团实际返回。</p>')+'<section class="dp-map-section dp-mission lg-glass" id="dpMapSection">'+dpMissionHead(summary,sights,days)+'<div class="dp-map-layout"><div class="dp-mission-col"><div class="dp-mission-view"><div class="dp-globe-stage" id="dpGlobeStage"><canvas id="dpGlobeCanvas"></canvas><div class="dp-globe-labels" id="dpGlobeLabels"></div><div class="dp-globe-hud"><span>EARTH · 实时自转</span><span>ROT <b id="dpGlobeRot">000.0°</b></span></div><span class="dp-globe-scan"></span></div><div id="dpMapCanvas" class="dp-map-canvas" hidden></div><span class="dp-mc tl"></span><span class="dp-mc tr"></span><span class="dp-mc bl"></span><span class="dp-mc br"></span><span class="dp-mc-badge">SECTOR 01 · 实时航线</span></div><div class="dp-stage-tabs" id="dpStageTabs"><button type="button" class="on" data-stage="globe">地球航线</button><button type="button" data-stage="street">街区地图</button></div><p class="dp-map-status" id="dpMapStatus">地球加载中…</p></div><div class="dp-map-side"><div class="dp-console-cap"><span>航线终端</span><span>ROUTE CONSOLE</span></div><div class="dp-route-panel" id="dpRoutePanel">先在地图上选择一个地点作为起点。</div><div class="dp-mode-tabs" id="dpModeTabs"></div><div class="dp-route-steps" id="dpRouteSteps"></div><div class="dp-console-legend"><span><i class="a"></i>起点</span><span><i class="b"></i>途经</span><span><i class="c"></i>终点</span><span class="dp-console-tip">点两个点开始规划</span></div><div class="dp-map-list" id="dpMapList"></div><p class="dp-console-foot">底图 高德 · 路线实时计算 · 点两点比较四种方式</p></div></div></section></div>';
+      return '<div class="plan dp-plan"><section class="dp-hero lg-glass"><div><p class="dp-kicker">TRIP PLAN</p><h2>'+esc(summary.origin_city||'')+' → '+esc(summary.destination_city||'')+'</h2><p class="dp-sub">'+esc(summary.date_range||'')+(summary.companions?' · '+esc(summary.companions)+' 人':'')+'</p></div><div class="dp-stats"><span class="dp-stat"><small>天数</small><strong>'+(days.length||Number(summary.days)||0)+' 天</strong></span><span class="dp-stat"><small>住宿</small><strong>'+hotels.length+' 家</strong></span><span class="dp-stat"><small>地点</small><strong>'+(sights.length||days.reduce((n,d)=>n+(d.stops||[]).length,0))+' 个</strong></span>'+sourceNote+'</div></section>'+(plan.transport_cards?dpCardTransport(plan.transport_cards)+(plan.route_card||''):dpIntercityBlock(plan.intercity))+renderWeather(plan.weather)+'<div class="dp-tabs lg-glass" id="dpTabs">'+tabs.join('')+'</div>'+sightsPanel+foodPanel+hotelPanel+panels+mdPanel+(plan.transport_cards?'<p class="dp-ai-footnote">图片说明：景点与餐厅图片优先取高德实景图，高德无图时用通用占位图；酒店图片来自 RollingGo 实时房态。</p>':'<p class="dp-ai-footnote">图片说明：标有「AI 生成」的图为 AI 示意图，非实景照片，仅作氛围参考；其余图片来自高德 / 美团实际返回。</p>')+'<section class="dp-map-section dp-mission lg-glass" id="dpMapSection">'+dpMissionHead(summary,sights,days)+'<div class="dp-map-layout"><div class="dp-mission-col"><div class="dp-mission-view"><div class="dp-globe-stage" id="dpGlobeStage"><canvas id="dpGlobeCanvas"></canvas><div class="dp-globe-labels" id="dpGlobeLabels"></div><div class="dp-globe-hud"><span>EARTH · 实时自转</span><span>ROT <b id="dpGlobeRot">000.0°</b></span></div><span class="dp-globe-scan"></span></div><div id="dpMapCanvas" class="dp-map-canvas" hidden></div><span class="dp-mc tl"></span><span class="dp-mc tr"></span><span class="dp-mc bl"></span><span class="dp-mc br"></span><span class="dp-mc-badge">SECTOR 01 · 实时航线</span></div><div class="dp-stage-tabs" id="dpStageTabs" hidden><button type="button" class="on" data-stage="globe">地球航线</button><button type="button" data-stage="street">街区地图</button></div><p class="dp-map-status" id="dpMapStatus">地球加载中…往下滚动或滚轮放大，会一路进到街区。</p></div><div class="dp-map-side"><div class="dp-console-cap"><span>地点清单</span><span>ROUTE CONSOLE</span></div><div class="dp-map-filters" id="dpMapFilters"></div><button type="button" class="dp-from-here" id="dpFromHere" hidden>从当前位置出发 →</button><div class="dp-route-panel" id="dpRoutePanel">在右侧清单里点一个地点开始，点第二个看路线。</div><div class="dp-mode-tabs" id="dpModeTabs"></div><div class="dp-route-steps" id="dpRouteSteps"></div><div class="dp-console-legend"><span><i class="a"></i>起点</span><span><i class="b"></i>途经</span><span><i class="c"></i>终点</span><span class="dp-console-tip">点两个点开始规划</span></div><div class="dp-map-list" id="dpMapList"></div><p class="dp-console-foot">底图 高德 · 路线实时计算 · 点两点比较四种方式</p></div></div></section></div>';
     }
     function dpActivateTab(key){
       document.querySelectorAll('[data-dp-tab]').forEach(b=>b.classList.toggle('active',String(b.dataset.dpTab)===String(key)));
@@ -2713,6 +2811,8 @@
 
     function dpBindTabs(){
       document.querySelectorAll('[data-dp-tab]').forEach(b=>b.addEventListener('click',()=>dpActivateTab(b.dataset.dpTab)));
+      const fromHere=document.getElementById('dpFromHere');
+      if(fromHere)fromHere.addEventListener('click',dpBeginFromHere);
       document.querySelectorAll('[data-pill]').forEach(btn=>btn.addEventListener('click',()=>{
         const day=btn.dataset.pillDay, name=btn.dataset.pill||'';
         const panel=document.querySelector('[data-dp-panel="'+day+'"]');
@@ -2754,6 +2854,8 @@
       result.classList.remove('hide');
       dpBindTabs();
       dpBindRail(result);
+      // 天气卡也用同一套指针倾斜
+      if(window.dpBindTicketMotion)window.dpBindTicketMotion(result);
       if(window.dpBindPosterMotion)window.dpBindPosterMotion(result);
       // cards_json 里的图片全部来自高德实景/占位兜底，不再走 AI 补图
       if(!__hasCards)dpWatchAi(document.getElementById('result'));
@@ -2762,6 +2864,28 @@
       const sizeNote=stats.trimmed?'美团信息已精简后发送（'+Math.ceil(stats.original_bytes/1024)+' KB → '+Math.ceil(stats.sent_bytes/1024)+' KB）。':'';
       statusBox.className='status';
       statusBox.textContent='行程已生成。'+sizeNote+'下方有每日行程、地图路线和交通详情。';
+      // 结果持久化：刷新、返回、点开"查看房型"回来都不再丢
+      dpPersistPlan(data);
+      if(window.dpJobId){
+        try{history.replaceState(null,'',location.pathname+'?job='+encodeURIComponent(window.dpJobId))}catch(e){}
+      }
+    }
+    function dpPersistPlan(data){
+      try{localStorage.setItem('dp_plan_cache_v2',JSON.stringify({t:Date.now(),data:data}))}catch(e){}
+    }
+    function dpRememberJob(jid){
+      try{if(jid)localStorage.setItem('dp_last_job',JSON.stringify({t:Date.now(),jid:jid}))}catch(e){}
+    }
+    function dpLastJob(){
+      try{const o=JSON.parse(localStorage.getItem('dp_last_job')||'null');if(!o||!o.jid)return '';if(Date.now()-(o.t||0)>3600*1000)return '';return o.jid}catch(e){return ''}
+    }
+    function dpReadPlanCache(){
+      try{
+        const raw=localStorage.getItem('dp_plan_cache_v2')||sessionStorage.getItem('dp_plan_cache_v2');if(!raw)return null;
+        const o=JSON.parse(raw);if(!o||!o.data)return null;
+        if(Date.now()-(o.t||0)>24*3600*1000)return null;
+        return o.data;
+      }catch(e){return null}
     }
     function dpThrow(data){
       const detail=typeof data.detail==='string'?data.detail:JSON.stringify(data.detail||'');
@@ -2796,22 +2920,35 @@
 
       const jid=first.job_id;
       if(!jid)throw new Error('后端没有返回任务号，请重试。');
+      window.dpJobId=jid;
+      dpRememberJob(jid);
+      await dpWaitJob(jid,statusBox,result);
+    }
+    // 轮询同一个任务：首次生成和中途刷新恢复都走这里
+    async function dpWaitJob(jid,statusBox,result){
+      window.dpJobId=jid;dpRememberJob(jid);
       let lastNode='';
       for(let i=0;i<200;i++){
         await new Promise(r=>setTimeout(r,2000));
-        let st;
+        let st,gone=false;
         try{
           const res=await fetch(api('/api/travel-plan/status/'+encodeURIComponent(jid)),{cache:'no-store'});
           st=await res.json();
-          if(res.status===404)throw new Error(st.error||'任务已过期，请重新生成。');
+          if(res.status===404)gone=true;
         }catch(err){
           statusBox.textContent='网络波动，正在重试…（已用 '+(i*2)+' 秒）';
           continue;
+        }
+        if(gone){
+          const c=dpReadPlanCache();
+          if(c){dpApplyPlan(c,result,statusBox);return}
+          throw new Error((st&&st.error)||'任务已过期，请重新生成。');
         }
         if(st.state==='done'){dpApplyPlan(st.result,result,statusBox);return}
         if(st.state==='error'){dpThrow(st.detail||st);return}
         const node=st.node||'处理中';
         lastNode=node;
+        statusBox.className='status';
         statusBox.textContent='生成中… 已用 '+(st.elapsed||i*2)+' 秒 · 当前：'+node+'（首次约 2 分钟，同一行程再查会秒开）';
       }
       throw new Error('等待超时（已等约 6 分钟）。最后阶段：'+(lastNode||'未知')+'。请稍后重试，或减少天数。');
@@ -2828,9 +2965,10 @@
     function dpDist(m){const n=Number(m);if(!Number.isFinite(n))return '—';return n>=1000?(n/1000).toFixed(1)+' 公里':Math.round(n)+' 米'}
     function dpDur(s){const n=Number(s);if(!Number.isFinite(n))return '—';return n>=3600?Math.floor(n/3600)+' 小时 '+Math.round(n%3600/60)+' 分钟':Math.max(1,Math.round(n/60))+' 分钟'}
     function dpModeLabel(mode){return {driving:'驾车',transit:'公共交通',subway:'地铁',bus:'公交',railway:'铁路',walking:'步行',bicycling:'骑行'}[mode]||mode}
-    function dpMarkerHtml(item,num,selected){
+    function dpMarkerHtml(item,num,selected,compact){
       const photo=(item.photos||[]).find(p=>p&&p.url);
       const cls=dpTypeClass(item.type);
+      if(compact)return '<div class="dp-map-dot dp-pin-'+cls+(selected?' selected':'')+'" title="'+esc(item.name||'')+'"></div>';
       return '<div class="dp-map-marker dp-pin-'+cls+(selected?' selected':'')+'"><span class="dp-marker-num">'+(num||'')+'</span>'+(photo?'<img src="/api/photo?url='+encodeURIComponent(photo.url)+'" onerror="this.remove()">':'<span class="dp-marker-letter">'+esc((item.name||'?').slice(0,1))+'</span>')+'</div>';
     }
     function dpPopupHtml(item){
@@ -2873,9 +3011,118 @@
     function dpRenderMapList(items,key){
       const list=document.getElementById('dpMapList');
       if(!list)return;
-      if(!items.length){list.innerHTML='<div class="dp-route-panel">这一天还没有带坐标的地点。未定位地点已保留在行程卡片中。</div>';return}
-      list.innerHTML=items.map((item,i)=>{const photo=(item.photos||[]).find(p=>p&&p.url);return '<button type="button" class="dp-map-item" data-dp-map-index="'+i+'">'+(photo?'<img loading="lazy" src="/api/photo?url='+encodeURIComponent(photo.url)+'" onerror="this.replaceWith(Object.assign(document.createElement(\'div\'),{className:\'dp-map-thumb\',textContent:\'图\'}))">':'<div class="dp-map-thumb">'+esc((item.type||'').slice(0,1))+'</div>')+'<span><strong>'+(i+1)+'. '+esc(item.name)+'</strong><small>'+esc(item.type||'')+(item.time_slot?' · '+esc(item.time_slot):'')+'</small></span></button>'}).join('');
-      list.querySelectorAll('[data-dp-map-index]').forEach(btn=>btn.addEventListener('click',()=>{const item=items[Number(btn.dataset.dpMapIndex)];const m=window.dpMarkers?.[btn.dataset.dpMapIndex];if(m&&window.dpMap){window.dpMap.setZoomAndCenter(16.8,item.location,true);window.dpMap.setPitch(62,true);m.emit('click')}}));
+      if(!items.length){list.innerHTML='<div class="dp-route-panel">当前筛选下没有带坐标的地点，换一个分类试试。</div>';return}
+      const clsName={sight:'景点',food:'美食',hotel:'住宿'};
+      list.innerHTML=items.map((item,i)=>{const photo=(item.photos||[]).find(p=>p&&p.url);return '<button type="button" class="dp-map-item'+(item.__on?' on':'')+'" data-dp-map-index="'+i+'">'+(photo?'<img loading="lazy" src="/api/photo?url='+encodeURIComponent(photo.url)+'" onerror="this.replaceWith(Object.assign(document.createElement(\'div\'),{className:\'dp-map-thumb\',textContent:\'图\'}))">':'<div class="dp-map-thumb">'+esc((item.__cls==='hotel'?'宿':item.__cls==='food'?'食':'景'))+'</div>')+'<span><strong>'+(i+1)+'. '+esc(item.name)+'</strong><small>'+esc(clsName[item.__cls]||item.type||'')+(item.time_slot?' · '+esc(item.time_slot):'')+(item.address?' · '+esc(String(item.address).slice(0,14)):'')+'</small></span></button>'}).join('');
+      list.querySelectorAll('[data-dp-map-index]').forEach(btn=>btn.addEventListener('click',()=>{
+        const i=Number(btn.dataset.dpMapIndex),item=items[i];if(!item)return;
+        const go=function(){
+          const m=window.dpMarkers?.[i];
+          if(m){m.emit('click')}else{dpSelectItem(item,null)}
+        };
+        if(window.dpMarkers&&window.dpMarkers.length){go()}else{dpEnsureStreet().then(go)}
+        
+      }));
+    }
+    /* ===== 分类筛选 + 全量地点 ===== */
+    window.dpMapFilter={sight:true,food:true,hotel:true};
+    function dpMapAllItems(){
+      const p=window.dpPlan||{};const out=[];const seen={};
+      const push=function(arr,cls){(arr||[]).forEach(function(x){
+        if(!x||!Array.isArray(x.location)||x.location.length!==2)return;
+        const k=String(x.name||'')+'|'+x.location.join(',');
+        if(seen[k])return;seen[k]=1;
+        out.push(Object.assign({},x,{__cls:cls}));
+      })};
+      push(p.sights,'sight');push(p.foods,'food');push(p.hotels,'hotel');
+      return out;
+    }
+    function dpRenderFilters(){
+      const el=document.getElementById('dpMapFilters');if(!el)return;
+      const defs=[['sight','景点'],['food','美食'],['hotel','住宿']];
+      const keys=Object.keys(window.dpMapFilter);
+      el.innerHTML=defs.map(function(d){
+        const on=window.dpMapFilter[d[0]];
+        const only=on&&keys.filter(function(k){return window.dpMapFilter[k]}).length===1;
+        const n=(window.dpAllMapItems||[]).filter(function(x){return x.__cls===d[0]}).length;
+        return '<button type="button" class="dp-filter'+(on?' on':'')+'" data-dp-filter="'+d[0]+'"'+(only?' title="至少保留一类"':'')+'>'+d[1]+'<span style="opacity:.55;margin-left:5px">'+n+'</span></button>';
+      }).join('');
+      el.querySelectorAll('[data-dp-filter]').forEach(function(b){
+        b.addEventListener('click',function(){
+          const k=b.dataset.dpFilter;
+          const onKeys=Object.keys(window.dpMapFilter).filter(function(x){return window.dpMapFilter[x]});
+          if(window.dpMapFilter[k]&&onKeys.length===1)return;
+          window.dpMapFilter[k]=!window.dpMapFilter[k];
+          dpRenderMap();
+        });
+      });
+    }
+    /* 侧栏（筛选胶囊 + 全部地点清单）不依赖高德，进入地图区立刻可点 */
+    function dpRenderSidebar(){
+      window.dpAllMapItems=dpMapAllItems();
+      dpRenderFilters();
+      const items=(window.dpAllMapItems||[]).filter(function(x){return window.dpMapFilter[x.__cls]});
+      items.forEach(function(x){x.__on=false});
+      window.dpCurrentItems=items;
+      dpRenderMapList(items,window.dpActiveKey);
+      const cap=document.querySelector('.dp-console-cap span');
+      if(cap)cap.textContent='地点清单 · '+(window.dpAllMapItems||[]).length+' 个';
+    }
+    function dpSyncFromHere(){
+      const btn=document.getElementById('dpFromHere');if(!btn)return;
+      const st=window.dpState||{selected:[]};
+      btn.hidden=!(st.selected.length===1&&st.selected[0]&&st.selected[0].item);
+      btn.disabled=false;btn.textContent='从当前位置出发 →';
+    }
+    function dpBeginFromHere(){
+      const st=window.dpState;if(!st||st.selected.length!==1)return;
+      const target=st.selected[0];
+      const btn=document.getElementById('dpFromHere');
+      if(btn){btn.disabled=true;btn.textContent='正在定位…'}
+      const done=function(lng,lat){
+        st.selected=[{item:{name:'我的位置',location:[lng,lat],type:'起点'},marker:null},target];
+        if(btn){btn.hidden=true;btn.disabled=false;btn.textContent='从当前位置出发 →'}
+        dpEnsureStreet().then(function(){dpLoadRoute()});
+      };
+      const fail=function(){if(btn){btn.disabled=false;btn.textContent='定位失败，点我重试'}};
+      if(!navigator.geolocation)return fail();
+      navigator.geolocation.getCurrentPosition(function(pos){done(pos.coords.longitude,pos.coords.latitude)},fail,{enableHighAccuracy:true,timeout:9000,maximumAge:60000});
+    }
+    /* 选点后统一从这里处理摄像机与状态 */
+    function dpSelectItem(item,marker){
+      const st=window.dpState;if(!st)return;
+      const idx=st.selected.findIndex(function(x){return x.item===item});
+      if(idx>=0)st.selected.splice(idx,1);
+      else{st.selected.push({item:item,marker:marker})}
+      (window.dpMarkers||[]).forEach(function(m,i){
+        const it=(window.dpCurrentItems||[])[i];if(!it)return;
+        const on=st.selected.some(function(x){return x.item===it});
+        it.__on=on;
+        m.setContent(dpMarkerHtml(it,i+1,on,window.dpMarkerCompact));
+      });
+      dpRenderMapList(window.dpCurrentItems||[]);
+      const panel=document.getElementById('dpRoutePanel'),tabs=document.getElementById('dpModeTabs'),steps=document.getElementById('dpRouteSteps');
+      dpSyncFromHere();
+      if(st.selected.length===2){
+        const a=st.selected[0].item,b=st.selected[1].item;
+        if(tabs)tabs.innerHTML=['driving','transit','walking','bicycling'].map(function(m){return '<button type="button" class="dp-mode'+(m===st.routeMode?' active':'')+'" data-dp-mode="'+m+'">'+dpModeLabel(m)+'</button>'}).join('');
+        if(tabs)tabs.querySelectorAll('[data-dp-mode]').forEach(function(bb){bb.addEventListener('click',function(){st.routeMode=bb.dataset.dpMode;dpLoadRoute()})});
+        dpLoadRoute();
+      }else if(st.selected.length===1){
+        const it=st.selected[0].item;
+        if(tabs)tabs.innerHTML='';if(steps)steps.innerHTML='';
+        if(panel)panel.innerHTML='<strong>'+esc(it.name)+'</strong> 已选为起点。再点一个地点看两地之间的路线，或直接用下方按钮从当前位置出发。';
+        if(window.dpRouteLine&&window.dpMap){window.dpMap.remove(window.dpRouteLine);window.dpRouteLine=null}
+        if(window.dpMap&&it.location){
+          window.dpMap.setZoomAndCenter(16.2,it.location,true);
+          window.dpMap.setPitch(60,true);window.dpMap.setRotation(-18,true);
+          const s=document.getElementById('dpMapStatus');if(s)s.textContent='已放大到 '+it.name+' 的街区，可继续放大看楼栋。';
+        }
+      }else{
+        if(tabs)tabs.innerHTML='';if(steps)steps.innerHTML='';
+        if(panel)panel.innerHTML='在右侧清单里点一个地点开始，点第二个看路线。';
+        if(window.dpRouteLine&&window.dpMap){window.dpMap.remove(window.dpRouteLine);window.dpRouteLine=null}
+      }
     }
     async function dpLoadRoute(){
       const state=window.dpState;if(!state||state.selected.length<2)return;
@@ -2889,57 +3136,78 @@
         const summary=[dpDist(data.distance_m),dpDur(data.duration_seconds),data.fare_yuan?('票价 ¥'+data.fare_yuan):'',data.tolls_yuan?('过路费 ¥'+data.tolls_yuan):'',data.transfers!==''&&data.transfers!==undefined?('换乘 '+data.transfers+' 次'):''].filter(Boolean);
         if(panel)panel.innerHTML='<strong>'+esc(a.item.name)+' → '+esc(b.item.name)+'</strong><div class="dp-route-summary">'+summary.map(x=>'<span>'+esc(x)+'</span>').join('')+'</div><a class="dp-map-download" target="_blank" rel="noopener" href="https://uri.amap.com/navigation?from='+a.item.location[0]+','+a.item.location[1]+','+encodeURIComponent(a.item.name)+'&to='+b.item.location[0]+','+b.item.location[1]+','+encodeURIComponent(b.item.name)+'&mode='+({driving:'car',transit:'bus',walking:'walk',bicycling:'ride'}[mode]||'car')+'&callnative=0">在高德打开导航 ↗</a>';
         if(steps)steps.innerHTML=(data.steps||[]).map(st=>'<div class="dp-step"><span class="dp-step-mode">'+esc(dpModeLabel(st.mode||mode))+'</span>'+esc(st.instruction||'')+(st.line?' <b>'+esc(st.line)+'</b>':'')+(st.distance_m?' · '+dpDist(st.distance_m):'')+'</div>').join('');
-        if(window.dpRouteLine){window.dpMap.remove(window.dpRouteLine);window.dpRouteLine=null}
+        if(window.dpRouteLine&&window.dpMap){window.dpMap.remove(window.dpRouteLine);window.dpRouteLine=null}
         const path=String(data.polyline||'').split(';').map(x=>x.split(',').map(Number)).filter(p=>p.length===2&&p.every(Number.isFinite));
-        if(path.length>1){window.dpRouteLine=new AMap.Polyline({path,strokeColor:'#ffcf6b',strokeWeight:7,strokeOpacity:.95,showDir:true,lineJoin:'round'});window.dpMap.add(window.dpRouteLine);window.dpMap.setFitView([window.dpRouteLine],true,[60,60,60,60])}
+        if(path.length>1&&window.dpMap&&typeof AMap!=='undefined'){window.dpRouteLine=new AMap.Polyline({path,strokeColor:'#ffcf6b',strokeWeight:7,strokeOpacity:.95,showDir:true,lineJoin:'round'});window.dpMap.add(window.dpRouteLine);window.dpMap.setFitView([window.dpRouteLine],true,[60,60,60,60])}
       }catch(err){if(panel)panel.innerHTML='<strong>'+esc(a.item.name)+' → '+esc(b.item.name)+'</strong><p class="error">'+esc(err.message)+'</p>';if(steps)steps.innerHTML=''}
     }
-    function dpSelectMarker(item,marker){
-      const state=window.dpState;if(!state)return;
-      const existing=state.selected.findIndex(x=>x.item===item);
-      if(existing>=0)state.selected.splice(existing,1);
-      else{if(state.selected.length>=2)state.selected=[];state.selected.push({item,marker})}
-      window.dpMarkers.forEach((m,i)=>{const it=window.dpCurrentItems[ i ];if(!it)return;const idx=state.selected.findIndex(x=>x.item===it);m.setContent(dpMarkerHtml(it,i+1,idx>=0))});
-      const panel=document.getElementById('dpRoutePanel'),tabs=document.getElementById('dpModeTabs');
-      if(state.selected.length===2){
-        if(tabs)tabs.innerHTML=['driving','transit','walking','bicycling'].map(m=>'<button type="button" class="dp-mode'+(m===state.routeMode?' active':'')+'" data-dp-mode="'+m+'">'+dpModeLabel(m)+'</button>').join('');
-        if(tabs)tabs.querySelectorAll('[data-dp-mode]').forEach(b=>b.addEventListener('click',()=>{state.routeMode=b.dataset.dpMode;dpLoadRoute()}));
-        dpLoadRoute();
-      }else{
-        if(tabs)tabs.innerHTML='';if(document.getElementById('dpRouteSteps'))document.getElementById('dpRouteSteps').innerHTML='';
-        if(panel)panel.innerHTML=state.selected.length?('<strong>'+esc(state.selected[0].item.name)+'</strong> 已选为起点，再选一个地点。'):'先在地图上选择一个地点作为起点。';
-        if(window.dpRouteLine){window.dpMap.remove(window.dpRouteLine);window.dpRouteLine=null}
-      }
-    }
+    function dpSelectMarker(item,marker){dpSelectItem(item,marker)}
     function dpShowMapDay(key){
-      const map=window.dpMap;if(!map)return;
       window.dpActiveKey=key;
-      if(window.dpMarkers)window.dpMarkers.forEach(m=>map.remove(m));window.dpMarkers=[];
+      dpRenderMap();
+    }
+    function dpRenderMap(){
+      const map=window.dpMap;
+      if(!map){dpRenderSidebar();return}
+      const key=window.dpActiveKey;
+      window.dpAllMapItems=dpMapAllItems();
+      const keyMap={sights:'sight',foods:'food',hotels:'hotel'};
+      if(keyMap[key]){window.dpMapFilter={sight:false,food:false,hotel:false};window.dpMapFilter[keyMap[key]]=true}
+      dpRenderFilters();
+      if(window.dpCluster){try{window.dpCluster.setData([])}catch(e){}}window.dpCluster=null;
+      if(window.dpMarkers)window.dpMarkers.forEach(function(m){map.remove(m)});
+      window.dpMarkers=[];
       if(window.dpRouteLine){map.remove(window.dpRouteLine);window.dpRouteLine=null}
-      window.dpState.selected=[];window.dpState.routeMode='driving';
-      const allItems=dpMapItems(key);
-      let items=allItems;
-      if(allItems.length>=2&&dpSpanKm(allItems)>12){
-        const cluster=dpDenseCluster(allItems,12);
-        if(cluster.length>=2)items=cluster;
-        // A day with a single far-away transfer point: keep the last located stop
-        // so the view stays at city level instead of zooming out to the whole region.
-        else if(String(key).match(/^\d+$/))items=[allItems[allItems.length-1]];
-      }
-      window.dpCurrentItems=items;window.dpAllItems=allItems;
+      if(window.dpDayLine){map.remove(window.dpDayLine);window.dpDayLine=null}
+      window.dpState.selected=[];dpSyncFromHere();
+      const items=(window.dpAllMapItems||[]).filter(function(x){return window.dpMapFilter[x.__cls]});
+      items.forEach(function(x){x.__on=false});
+      window.dpCurrentItems=items;
       const status=document.getElementById('dpMapStatus');
-      if(!items.length){if(status)status.textContent='这一天还没有带坐标的地点。';dpRenderMapList(items,key);return}
-      window.dpMarkers=items.map((item,i)=>{const marker=new AMap.Marker({position:item.location,content:dpMarkerHtml(item,i+1,false),offset:new AMap.Pixel(-23,-52),zIndex:100+i});marker.on('click',()=>{if(!window.dpInfoWindow)window.dpInfoWindow=new AMap.InfoWindow({offset:new AMap.Pixel(0,-52)});window.dpInfoWindow.setContent(dpPopupHtml(item));window.dpInfoWindow.open(map,item.location);dpSelectMarker(item,marker)});map.add(marker);return marker});
-      const routeItems=String(key).match(/^\d+$/)?items.filter(x=>!x.__mapHotel&&dpTypeClass(x.type)!=='transport'):[];
-      if(routeItems.length>1){const colors={'1':'#ffcf6b','2':'#c9aef5','3':'#9fd6ff'};const line=new AMap.Polyline({path:routeItems.map(x=>x.location),strokeColor:colors[String(key)]||'#c9aef5',strokeWeight:6,strokeOpacity:.9,showDir:true,lineJoin:'round'});map.add(line);window.dpDayLine=line}
-      if(items.length>1)map.setFitView(window.dpMarkers,true,[60,60,60,60],15.2);
-      else map.setZoomAndCenter(15.2,items[0].location,true);
-      // keep the view at street level so the 3D building layer is actually visible
-      if(map.getZoom()<15)map.setZoom(15.2,true);
-      map.setPitch(55);map.setRotation(-15)
-      if(status)status.textContent='已标注 '+items.length+' 个地点。'+(allItems.length>items.length?'另有 '+(allItems.length-items.length)+' 个较远地点在图外，可在右侧列表点选定位。':'')+'点两个地点查看路线。';
+      if(!items.length){if(status)status.textContent='当前筛选下没有带坐标的地点。';dpRenderMapList(items,key);return}
+      window.dpMarkerItems=items;
+      const compactNow=(map.getZoom()||12)<13.2;
+      window.dpMarkers=items.map(function(item,i){
+        const marker=new AMap.Marker({position:item.location,content:dpMarkerHtml(item,i+1,false,compactNow),offset:new AMap.Pixel(compactNow?-7:-23,compactNow?-7:-52),zIndex:100+i});
+        marker.on('click',function(){
+          if(!window.dpInfoWindow)window.dpInfoWindow=new AMap.InfoWindow({offset:new AMap.Pixel(0,-52)});
+          window.dpInfoWindow.setContent(dpPopupHtml(item));window.dpInfoWindow.open(map,item.location);
+          dpSelectItem(item,marker);
+        });
+        return marker;
+      });
+      window.dpMarkerCompact=compactNow;
+      // 点太多时用聚合，避免整屏挤成一团
+      if(window.dpCluster){try{window.dpCluster.setData([])}catch(e){}window.dpCluster=null}
+      if(items.length>16&&AMap.MarkerCluster){
+        try{window.dpCluster=new AMap.MarkerCluster(map,window.dpMarkers,{gridSize:64,maxZoom:16})}
+        catch(e){window.dpMarkers.forEach(function(m){map.add(m)})}
+      }else{
+        window.dpMarkers.forEach(function(m){map.add(m)});
+      }
+      // 正在看某一天时，把这一天按顺序连成线
+      let focus=items;
+      if(/^\d+$/.test(String(key))){
+        const dayItems=dpMapItems(key).filter(function(x){return dpTypeClass(x.type)!=='transport'});
+        if(dayItems.length>1){
+          const colors={'1':'#ffcf6b','2':'#c9aef5','3':'#9fd6ff'};
+          window.dpDayLine=new AMap.Polyline({path:dayItems.map(function(x){return x.location}),strokeColor:colors[String(key)]||'#c9aef5',strokeWeight:6,strokeOpacity:.9,showDir:true,lineJoin:'round'});
+          map.add(window.dpDayLine);
+          focus=dayItems;
+        }
+      }
+      if(items.length===1){map.setZoomAndCenter(15.2,items[0].location,true)}
+      else if(window.dpCluster){
+        const to=dpGlobeData(window.dpPlan).to;
+        map.setZoomAndCenter(12,(to&&[to.lng,to.lat])||items[0].location,true);
+      }
+      else if(focus.length>1){map.setFitView(window.dpMarkers,true,[70,70,70,70],15.2)}
+      else if(items.length>1){map.setFitView(window.dpMarkers,true,[70,70,70,70],15.2)}
+      if(map.getZoom()<11)map.setZoom(12,true);
+      map.setPitch(55);map.setRotation(-15);
+      if(status)status.textContent='已收录 '+items.length+' 个地点（'+(window.dpAllMapItems.length)+' 个中筛选）。点一个地点放大到街区，点第二个看路线；滚轮可一路缩到地球。';
       dpRenderMapList(items,key);
-      if(document.getElementById('dpRoutePanel'))document.getElementById('dpRoutePanel').innerHTML='先在地图上选择一个地点作为起点。';
+      if(document.getElementById('dpRoutePanel'))document.getElementById('dpRoutePanel').innerHTML='在右侧清单里点一个地点开始，点第二个看路线。';
       if(document.getElementById('dpModeTabs'))document.getElementById('dpModeTabs').innerHTML='';
       if(document.getElementById('dpRouteSteps'))document.getElementById('dpRouteSteps').innerHTML='';
     }
@@ -2987,14 +3255,18 @@
     }
     function dpGlobeOnFrame(st){
       var el=document.getElementById('dpGlobeRot');
-      if(!el)return;
-      var deg=((st.rotY*180/Math.PI)%360+360)%360;
-      el.textContent=('00'+deg.toFixed(1)).slice(-5)+'°';
+      if(el){
+        var deg=((st.rotY*180/Math.PI)%360+360)%360;
+        el.textContent=('00'+deg.toFixed(1)).slice(-5)+'°';
+      }
+      // 放到最近时自动接管到街区地图，用户不用点按钮
+      if(st.zoom<=2.68&&!window.dpStreetActive&&window.dpPlan)dpEnsureStreet();
     }
     function dpBootGlobe(plan){
       window.dpPlan=plan;
       if(!document.getElementById('dpGlobeStage'))return;
       dpSetStage('globe');
+      dpRenderSidebar();
       var data=dpGlobeData(plan);
       var tries=0;
       (function wait(){
@@ -3022,15 +3294,50 @@
       document.querySelectorAll('#dpStageTabs button').forEach(function(b){b.classList.toggle('on',b.dataset.stage===stage)});
       var st=document.getElementById('dpMapStatus');
       if(stage==='street'){
+        window.dpStreetActive=true;
         globe.hidden=true;street.hidden=false;
         if(window.dpGlobeInst)window.dpGlobeInst.pause();
         if(window.dpStreetReady){if(window.dpMap&&window.dpMap.resize)window.dpMap.resize()}
-        else{window.dpStreetReady=true;if(window.dpPlan)loadDisplayMap(window.dpPlan)}
+        else{window.dpStreetReady=true;if(window.dpPlan){loadDisplayMap(window.dpPlan);return}}
+        // 从地球切过来时，落到目的地的街区级
+        if(window.dpMap){
+          var to=dpGlobeData(window.dpPlan).to;
+          window.dpMap.setZoomAndCenter(12,(to&&[to.lng,to.lat])||[106.55,29.56],true);
+          window.dpMap.setPitch(55,true);
+        }
       }else{
+        window.dpStreetActive=false;
         street.hidden=true;globe.hidden=false;
         if(window.dpGlobeInst){window.dpGlobeInst.resume();window.dpGlobeInst.resize()}
-        if(st)st.textContent='拖动地球旋转、滚轮缩放；金色弧线是本次城际航线。';
+        if(st)st.textContent='地球视角：拖动旋转、滚轮放大，一路可以进到街区。';
       }
+    }
+    // 需要街区地图时保证已经初始化（懒加载高德）
+    function dpEnsureStreet(){
+      return new Promise(function(resolve){
+        if(window.dpMap&&window.dpStreetReady){dpSetStage('street');setTimeout(resolve,80);return}
+        dpSetStage('street');
+        // 第一次进街区：真正把高德实例建出来，而不是干等
+        if(!window.dpMap&&!window.dpStreetLoading&&window.dpPlan){
+          window.dpStreetLoading=true;
+          var st=document.getElementById('dpMapStatus');
+          if(st)st.textContent='正在接入高德街区地图…';
+          Promise.resolve(loadDisplayMap(window.dpPlan)).then(function(){
+            window.dpStreetLoading=false;
+            if(window.dpMap){window.dpStreetReady=true;dpRenderSidebar();setTimeout(resolve,150)}
+            else{setTimeout(resolve,120)}
+          }).catch(function(){window.dpStreetLoading=false;resolve()});
+          return;
+        }
+        var n=0;(function wait(){
+          if(window.dpMap||n++>200){
+            if(window.dpMap)window.dpStreetReady=true;
+            dpRenderSidebar();
+            setTimeout(resolve,120);return;
+          }
+          setTimeout(wait,60);
+        })();
+      });
     }
     document.addEventListener('click',function(e){
       var b=e.target.closest&&e.target.closest('#dpStageTabs button');
@@ -3042,7 +3349,26 @@
       try{await ensureAMapJS()}catch(err){const st=document.getElementById('dpMapStatus');if(st)st.textContent=err.message;return}
       const map=new AMap.Map('dpMapCanvas',{viewMode:'3D',pitch:55,rotation:-15,zoom:13,mapStyle:'amap://styles/darkblue',showBuildingBlock:true,resizeEnable:true,animateEnable:false,features:['bg','road','building','point']});
       AMap.plugin(['AMap.ControlBar','AMap.ToolBar'],function(){map.addControl(new AMap.ControlBar({position:{right:'10px',bottom:'84px'}}));map.addControl(new AMap.ToolBar({position:{right:'10px',bottom:'14px'}}))});
-      window.dpMap=map;dpShowMapDay(window.dpActiveKey);
+      window.dpMap=map;
+      // 缩到城市级以下就自动交回地球，让"一直缩出去"也是连续的
+      map.on('zoomend',function(){
+        if(map.getZoom()<4.6&&window.dpStreetActive){
+          if(window.dpGlobeInst)window.dpGlobeInst.zoomBy(-2.2);
+          dpSetStage('globe');
+          return;
+        }
+        // 城市级用彩色小点，放大了才换成照片气泡，避免七十五个点糊在一起
+        const compact=map.getZoom()<13.2;
+        if(compact!==window.dpMarkerCompact&&window.dpMarkers&&window.dpMarkerItems){
+          window.dpMarkerCompact=compact;
+          window.dpMarkers.forEach(function(m,i){
+            const it=window.dpMarkerItems[i];if(!it)return;
+            m.setContent(dpMarkerHtml(it,i+1,it.__on,compact));
+            m.setOffset(new AMap.Pixel(compact?-7:-23,compact?-7:-52));
+          });
+        }
+      });
+      dpShowMapDay(window.dpActiveKey);
       const btn=document.getElementById('dp3dBtn');
       if(btn)btn.addEventListener('click',()=>{
         const items=window.dpCurrentItems||[];
@@ -3082,6 +3408,54 @@
       }
       finally{submit.disabled=false;submit.textContent='查询并生成行程'}
     });
+    // 载入即恢复：地址里带 ?job= 就重新拉一次结果；没有就用本次会话缓存兜底
+    (function dpRestoreOnLoad(){
+      const result=document.getElementById('result');
+      if(!result||typeof dpApplyPlan!=='function')return;
+      const statusBox=document.getElementById('status')||{className:'',textContent:''};
+      const paint=function(data){
+        try{
+          dpApplyPlan(data,result,statusBox);
+          const tabs=document.getElementById('dpTabs');
+          if(tabs&&tabs.offsetTop>0)window.scrollTo({top:tabs.offsetTop-60,behavior:'auto'});
+        }catch(err){console.error('恢复行程失败',err)}
+      };
+      const q=new URLSearchParams(location.search);
+      const jid=q.get('job')||dpLastJob();
+      if(jid){
+        statusBox.className='status';
+        statusBox.textContent='正在恢复上一次的行程…';
+        fetch(api('/api/travel-plan/status/'+encodeURIComponent(jid)),{cache:'no-store'})
+          .then(function(r){return r.json().then(function(st){st.__code=r.status;return st})})
+          .then(function(st){
+            if(st&&st.state==='done'&&st.result){window.dpJobId=jid;paint(st.result);return}
+            if(st&&st.state==='running'){
+              // 生成到一半刷新了：接着轮询同一个任务，等它跑完自己填上
+              dpWaitJob(jid,statusBox,result).catch(function(err){
+                statusBox.className='status err';statusBox.textContent=err.message;
+                const c=dpReadPlanCache();if(c)paint(c);
+              });
+              return;
+            }
+            const c=dpReadPlanCache();
+            if(c){paint(c);return}
+            statusBox.textContent='';
+          })
+          .catch(function(){const c=dpReadPlanCache();if(c)paint(c)});
+        return;
+      }
+      const cached=dpReadPlanCache();
+      if(cached){paint(cached);return}
+      // 本地没缓存（换浏览器/清过缓存）时，回读服务器上最近一次生成过的行程
+      fetch(api('/api/travel-plan/last'),{cache:'no-store'})
+        .then(function(r){return r.ok?r.json():null})
+        .then(function(d){
+          if(!d||!d.result)return;
+          dpPersistPlan(d.result);
+          paint(d.result);
+        })
+        .catch(function(){});
+    })();
     // 开发预览：?jplan=1 用本地快照渲染一次完整结果
     (function(){
       if(!/[?&]jplan=1/.test(location.search))return;
