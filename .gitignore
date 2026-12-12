@@ -28,3 +28,12 @@ templates/*.bak*
 dify-backup-before-traveler-edit/
 # ---- 本地参考资料（第三方设计 brief，不发布）----
 风格.txt
+
+# ---- 评测跑批本地产物 ----
+eval/batch.log
+eval/run.log
+eval/judge_pack/
+eval/results_v*.csv
+eval/旅行工作流评测模板_定制版.xlsx
+eval/runs/
+eval/judge_inputs.csv
