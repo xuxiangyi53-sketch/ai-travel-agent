@@ -91,11 +91,10 @@ sequenceDiagram
 
 导入方式：Dify → 工作室 → 导入 DSL 文件 → 在 `.env` 填该应用的 `TRAVEL_DIFY_API_KEY`。
 
-<!-- 工作流画布截图：把 Dify 里「旅行行程规划」的画布全屏截图存为 docs/screenshots/workflow-canvas.png，
-     然后把下面这行的注释去掉即可显示 -->
-<!-- ![Dify 工作流画布](docs/screenshots/workflow-canvas.png) -->
+<!-- 工作流画布截图 -->
+![Dify 工作流画布](docs/screenshots/workflow-canvas.png)
 
-> 待补一张图：Dify 里「旅行行程规划」的画布截屏，存成 `docs/screenshots/workflow-canvas.png` 后取消上面那行注释。
+从左到右：开始节点（12 个入参）→ 并行取数（美团景点/餐饮/住宿、途牛票务、高德周边、天气）→ 各源数据清洗与合并 → `CARDS_JSON` 结构化卡片 → 每日草案（LLM）→ 行程生成（LLM）。
 
 ---
 
