@@ -37,3 +37,5 @@ eval/results_v*.csv
 eval/旅行工作流评测模板_定制版.xlsx
 eval/runs/
 eval/judge_inputs.csv
+eval/outputs/
+eval/rerun.log

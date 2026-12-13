@@ -25,7 +25,8 @@ import requests
 BASE_URL = os.environ.get("DIFY_BASE_URL", "https://api.dify.ai/v1").rstrip("/")
 TEMPLATE = os.environ.get("EVAL_XLSX", "旅行工作流评测模板_定制版.xlsx")
 RESULTS = "results.csv"
-RUNS_DIR = Path("runs")
+RUNS_DIR = Path(os.environ.get("EVAL_RUNS_DIR", "runs"))   # 重跑时用 EVAL_RUNS_DIR=runs_v2，避免覆盖首轮正文
+OUTPUTS_DIR = Path("outputs")   # 每条用例的完整 outputs（含 cards_json），供 R1–R11 检查用
 TIMEOUT = int(os.environ.get("EVAL_TIMEOUT", "900"))
 MAX_RETRY = int(os.environ.get("EVAL_MAX_RETRY", "3"))
 
@@ -164,7 +165,7 @@ def call(case, key, dry_run=False):
     }
     if dry_run:
         print(json.dumps(payload, ensure_ascii=False, indent=2))
-        return "dry-run", 0.0, ""
+        return "dry-run", 0.0, "", None
 
     headers = {"Authorization": f"Bearer {key}", "Content-Type": "application/json"}
     last = ""
@@ -175,18 +176,18 @@ def call(case, key, dry_run=False):
             cost = time.time() - t0
             if code == 200:
                 if err and not outputs:
-                    return "failed", cost, f"工作流失败：{err}"
+                    return "failed", cost, f"工作流失败：{err}", None
                 print(f"  outputs 字段：{list((outputs or {}).keys())}")
                 body = pick_output(outputs)
                 if not body.strip():
-                    return "empty", cost, "接口 200 但 outputs 为空"
-                return "succeeded", cost, body
+                    return "empty", cost, "接口 200 但 outputs 为空", outputs
+                return "succeeded", cost, body, outputs
             if code in (429, 500, 502, 503, 504) and attempt < MAX_RETRY:
                 wait = 30 * attempt if code == 429 else 10 * attempt
                 print(f"  HTTP {code}，{wait}s 后重试（{attempt}/{MAX_RETRY}）")
                 time.sleep(wait)
                 continue
-            return "failed", cost, f"HTTP {code}: {err}"
+            return "failed", cost, f"HTTP {code}: {err}", None
         except requests.Timeout:
             last = f"超时（>{TIMEOUT}s）"
             if attempt < MAX_RETRY:
@@ -198,7 +199,7 @@ def call(case, key, dry_run=False):
             if attempt < MAX_RETRY:
                 time.sleep(10 * attempt)
                 continue
-    return "failed", 0.0, last
+    return "failed", 0.0, last, None
 
 
 def main():
@@ -217,7 +218,8 @@ def main():
         if not cases:
             sys.exit(f"模板里没有：{sorted(want)}")
 
-    done = set() if dry_run else read_done()
+    rerun = "--rerun" in sys.argv
+    done = set() if (dry_run or rerun) else read_done()
     todo = [c for c in cases if c["id"] not in done]
     print(f"共 {len(cases)} 条，已完成 {len(cases) - len(todo)}，本轮跑 {len(todo)}\n")
 
@@ -229,11 +231,15 @@ def main():
               f"{case['travel_days']}天", flush=True)
         if no_transport:
             case = {**case, "need_transport": "不需要"}
-        status, cost, body = call(case, key, dry_run)
+        status, cost, body, outputs = call(case, key, dry_run)
         if dry_run:
             continue
         out = RUNS_DIR / f"{case['id']}.txt"
         out.write_text(body if status == "succeeded" else f"[{status}] {body}", encoding="utf-8")
+        if outputs:
+            OUTPUTS_DIR.mkdir(exist_ok=True)
+            (OUTPUTS_DIR / f"{case['id']}.json").write_text(
+                json.dumps({"outputs": outputs}, ensure_ascii=False), encoding="utf-8")
         append_result({
             "id": case["id"], "status": status, "seconds": round(cost, 1),
             "started_at": datetime.now().strftime("%Y-%m-%d %H:%M:%S"),

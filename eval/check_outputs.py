@@ -1,95 +1,242 @@
-#!/usr/bin/env python3
-# -*- coding: utf-8 -*-
-"""
-跑完 run_batch.py 之后：
-  checks.csv       机器能自动判的几项（有正文/天数标记数/含交通/住宿/价格/是否拒答）
-  judge_inputs.csv 给裁判的精简输入（ID + 需求 + AI 方案正文）
+"""自动检查 R1–R11，规则见同目录 `R1-R11检查规则.md`。
 
-用法：python3 check_outputs.py
+数据来源（三者都在本目录）：
+  results.csv         跑批台账：id / status / seconds / output_file
+  runs/Txx.txt        该条用例的行程正文
+  outputs/Txx.json    可选，工作流完整 outputs（含 cards_json）；没有文件时依赖卡片的规则记为空（不适用）
+
+跑批口径：本轮 30 条统一按 need_transport=不需要 发（见模板「跑批记录」页），
+因此 R2/R4 按「不需要交通」判定，不按测试集里设计的原始取值判定。
+
+用法：
+  python3 check_outputs.py            # 输出 checks_r.csv 并打印各规则通过率
 """
 import csv
+import datetime as dt
+import json
 import os
 import re
-from pathlib import Path
 
-RESULTS = "results.csv"
-TEMPLATE = os.environ.get("EVAL_XLSX", "旅行工作流评测模板_定制版.xlsx")
-CHECKS = "checks.csv"
-JUDGE = "judge_inputs.csv"
+import openpyxl
 
-DAY_PAT = re.compile(r"(?:^|\n)\s*(?:#+\s*)?(?:\*{0,2})(?:Day\s*\d+|第\s*[0-9一二三四五六七八九十]+\s*天|D\s*\d+)", re.I)
-TRAFFIC_PAT = re.compile(r"高铁|动车|航班|机票|车次|火车|飞机|动车组")
-STAY_PAT = re.compile(r"酒店|民宿|客栈|青旅|宾馆|住宿")
-PRICE_PAT = re.compile(r"[¥￥]\s*\d|\d+\s*元")
-GIVEUP_PAT = re.compile(r"查不到|没有找到|不存在|无法满足|预算不足|建议|替代|不确定")
+HERE = os.path.dirname(os.path.abspath(__file__))
+XLSX = os.path.join(HERE, "旅行工作流评测模板_定制版.xlsx")
+RESULTS = os.path.join(HERE, "results.csv")
+RUNS = os.path.join(HERE, "runs")
+OUTPUTS = os.path.join(HERE, "outputs")
+OUT = os.path.join(HERE, "checks_r.csv")
+
+MAX_SECONDS = 360
+HOTEL_MIN = 3
+TICKET_MIN = 0            # 门票价格低于该值不算门票
+SUSPICIOUS = re.compile(r"演出|表演|儿童票|夜场|变脸|套票|团购|亲子票")
+BARE_SCORE = re.compile(r"[（(]\d{2}\.\d[）)]")
+CN_NUM = {"一": 1, "二": 2, "三": 3, "四": 4, "五": 5,
+          "六": 6, "七": 7, "八": 8, "九": 9, "十": 10}
+RS = ["R1", "R2", "R3", "R4", "R5", "R6", "R7", "R8", "R9", "R10", "R11"]
+# 各规则适用的用例类型；R8 人工填，不出现在这里
+APPLIES = {
+    "R1": {"常规", "多约束", "模糊", "刁钻"},
+    "R2": {"常规", "多约束", "模糊"},
+    "R3": {"常规", "多约束", "模糊"},
+    "R4": {"常规", "多约束", "模糊"},
+    "R5": {"常规", "多约束", "模糊"},
+    "R6": {"常规", "多约束", "模糊"},
+    "R7": {"常规", "多约束", "模糊", "刁钻"},
+    "R9": {"常规", "多约束", "模糊", "刁钻"},
+    "R10": {"常规", "多约束", "模糊", "刁钻"},
+    "R11": {"常规", "多约束", "模糊", "刁钻"},
+}
 
 
-def load_prompts():
+def load_cases():
+    ws = openpyxl.load_workbook(XLSX, data_only=True)["测试集"]
+    hdr = [c for c in next(ws.iter_rows(min_row=1, max_row=1, values_only=True))]
+    cases = {}
+    for row in ws.iter_rows(min_row=2, values_only=True):
+        if not row[0]:
+            continue
+        d = dict(zip(hdr, row))
+        cases[str(d["ID"]).strip()] = d
+    return cases
+
+
+def get_card(cards, t):
+    for c in (cards or {}).get("cards", []):
+        if c.get("type") == t:
+            return c
+    return None
+
+
+def day_numbers(text):
+    nums = [int(n) for n in re.findall(r"第\s*(\d+)\s*天", text)]
+    nums += [CN_NUM[c] for c in re.findall(r"第\s*([一二三四五六七八九十])\s*天", text)]
+    return nums
+
+
+def load_output(cid):
+    """返回 (text, cards, err)。cards 为 None 表示没有完整 outputs 可查。"""
+    txt_path = os.path.join(RUNS, cid + ".txt")
+    text = open(txt_path, encoding="utf-8").read() if os.path.isfile(txt_path) else ""
+    jpath = os.path.join(OUTPUTS, cid + ".json")
+    if not os.path.isfile(jpath):
+        return text, None, "无 outputs 文件"
     try:
-        import openpyxl
-        wb = openpyxl.load_workbook(TEMPLATE, read_only=True, data_only=True)
-        try:
-            rows = list(wb["测试集"].iter_rows(values_only=True))
-        finally:
-            wb.close()
-    except Exception:  # noqa: BLE001
-        return {}
-    if not rows:
-        return {}
-    header = [str(c).strip() if c is not None else "" for c in rows[0]]
-    if "ID" not in header or "用户输入" not in header:
-        return {}
-    i_id, i_p = header.index("ID"), header.index("用户输入")
-    return {str(r[i_id]).strip(): (r[i_p] or "") for r in rows[1:] if r and r[i_id]}
+        o = json.load(open(jpath, encoding="utf-8"))
+        if isinstance(o.get("outputs"), dict):
+            o = o["outputs"]
+        cj = o.get("cards_json")
+        cards = json.loads(cj) if isinstance(cj, str) else cj
+        text = o.get("itinerary_text") or text
+        return text, cards, "" if cards else "cards_json 缺失"
+    except Exception as e:  # noqa: BLE001
+        return text, None, f"解析失败：{e}"
 
 
-def latest_rows():
-    if not Path(RESULTS).exists():
-        raise SystemExit(f"没找到 {RESULTS}，先跑 run_batch.py")
-    rows = {}
-    with open(RESULTS, newline="", encoding="utf-8-sig") as f:
-        for row in csv.DictReader(f):
-            rows[row["id"]] = row          # 同一 ID 取最后一次
-    return rows
+def run_checks(case, status, secs, text, cards):
+    res, notes = {}, []
+    days = int(float(case.get("travel_days") or 0))
+    try:
+        start = dt.date.fromisoformat(str(case.get("start_date"))[:10])
+    except ValueError:
+        start = None
+    # 跑批口径：本轮统一不需要城际交通
+    need_transport = "否"
+
+    # R1
+    ok = status == "succeeded" and secs <= MAX_SECONDS
+    res["R1"] = int(ok)
+    if not ok:
+        notes.append(f"R1：status={status}，{secs}s")
+
+    if cards is not None:
+        types = {c.get("type") for c in cards.get("cards", [])}
+        need_types = {"sights", "foods", "hotels", "weather"}
+        if need_transport == "是":
+            need_types.add("transport")
+        missing = need_types - types
+        res["R2"] = int(not missing and bool(cards.get("trip")))
+        if missing:
+            notes.append(f"R2：缺卡片 {sorted(missing)}")
+
+    # R3 天数一致
+    nums = day_numbers(text)
+    trip_days = (cards or {}).get("trip", {}).get("days") if cards else None
+    ok = bool(nums) and max(nums) == days and (trip_days is None or str(trip_days) == str(days))
+    res["R3"] = int(ok)
+    if not ok:
+        notes.append(f"R3：草案最大第{max(nums) if nums else '?'}天 / trip.days={trip_days}，期望{days}")
+
+    if cards is not None:
+        # R4 不需要交通时不该有交通卡片
+        tc = get_card(cards, "transport")
+        res["R4"] = int(tc is None)
+        if tc is not None:
+            notes.append("R4：need_transport=否 却出现交通卡片")
+
+        def n(t):
+            return len((get_card(cards, t) or {}).get("items", []))
+        ns, nf, nh = n("sights"), n("foods"), n("hotels")
+        res["R5"] = int(ns > 0 and nf > 0 and nh >= HOTEL_MIN)
+        if not res["R5"]:
+            notes.append(f"R5：景点{ns}/餐厅{nf}/酒店{nh}")
+
+        # R7 天气覆盖
+        if start and days:
+            need_d = {(start + dt.timedelta(i)).isoformat() for i in range(days)}
+            wc = get_card(cards, "weather")
+            wd = (wc or {}).get("data", {}) if wc else {}
+            have = {d.get("date") for d in wd.get("days", [])}
+            if not wc:
+                res["R7"] = 0
+                notes.append("R7：没有天气卡片")
+            elif need_d <= have:
+                res["R7"] = 1
+            else:
+                honest = (wd.get("available") is False) or bool(wd.get("missing_dates"))
+                res["R7"] = int(honest)
+                if not honest:
+                    notes.append(f"R7：缺 {sorted(need_d - have)} 且未标注缺失")
+
+        # R9 酒店晚数
+        if start and days >= 2:
+            hc = get_card(cards, "hotels")
+            if hc and hc.get("items"):
+                exp_out = (start + dt.timedelta(days - 1)).isoformat()
+                bad = None
+                for it in hc["items"]:
+                    m = re.search(r"checkInDate=([\d-]+)&checkOutDate=([\d-]+)", it.get("bookingUrl") or "")
+                    if m and (m.group(1) != start.isoformat() or m.group(2) != exp_out):
+                        bad = (m.group(1), m.group(2))
+                        break
+                res["R9"] = int(bad is None)
+                if bad:
+                    notes.append(f"R9：查价 {bad[0]}~{bad[1]}，期望退房 {exp_out}（{days-1}晚）")
+
+        # R10 门票可信
+        bad_t = []
+        for it in (get_card(cards, "sights") or {}).get("items", []):
+            t = it.get("ticket")
+            if t is None or float(t) < TICKET_MIN:
+                continue
+            name = it.get("name", "")
+            if SUSPICIOUS.search(it.get("ticketNote") or "") and name in text and f"¥{int(float(t))}" in text:
+                bad_t.append(f"{name}¥{int(float(t))}")
+        res["R10"] = int(not bad_t)
+        if bad_t:
+            notes.append("R10：疑似非门票价格当门票：" + "、".join(bad_t))
+
+    # R6 必去点覆盖（子串匹配，别名会误判）
+    must = [m for m in re.split(r"[,，、;；\s]+", str(case.get("must_visit") or "")) if m]
+    if must:
+        lost = [m for m in must if m not in text]
+        res["R6"] = int(not lost)
+        if lost:
+            notes.append(f"R6：正文没出现 {lost}")
+
+    # R11 未解释的括号分数
+    hits = BARE_SCORE.findall(text)
+    res["R11"] = int((not hits) or ("推荐指数" in text))
+    if not res["R11"]:
+        notes.append(f"R11：{len(hits)} 处未解释分数，如 {hits[0]}")
+
+    return res, notes
 
 
 def main():
-    rows = latest_rows()
-    prompts = load_prompts()
-    checks, judges = [], []
+    cases = load_cases()
+    latest = {}
+    with open(RESULTS, encoding="utf-8-sig") as f:
+        for r in csv.DictReader(f):
+            latest[r["id"]] = r
 
-    for cid in sorted(rows):
-        row = rows[cid]
-        path = Path(row.get("output_file") or f"runs/{cid}.txt")
-        text = path.read_text(encoding="utf-8") if path.exists() else ""
-        days = len(set(DAY_PAT.findall(text)))
-        checks.append({
-            "ID": cid,
-            "状态": row.get("status", ""),
-            "耗时(s)": row.get("seconds", ""),
-            "正文字数": len(text),
-            "有正文": "是" if len(text.strip()) >= 200 else "否",
-            "天数标记数": days,
-            "含交通": "是" if TRAFFIC_PAT.search(text) else "否",
-            "含住宿": "是" if STAY_PAT.search(text) else "否",
-            "含价格": "是" if PRICE_PAT.search(text) else "否",
-            "有拒答/说明": "是" if GIVEUP_PAT.search(text) else "否",
-            "备注": "" if row.get("status") == "succeeded" else row.get("error", "")[:120],
-        })
-        judges.append({"ID": cid, "需求": prompts.get(cid, ""), "AI方案": text})
+    rows = []
+    for cid, case in cases.items():
+        r = latest.get(cid)
+        if not r:
+            continue
+        text, cards, _err = load_output(cid)
+        res, notes = run_checks(case, r["status"], int(float(r["seconds"] or 0)), text, cards)
+        row = [cid, case.get("类型")]
+        for k in RS:
+            if k == "R8" or k not in res or case.get("类型") not in APPLIES.get(k, set()):
+                row.append("")
+            else:
+                row.append(res[k])
+        row.append("；".join(notes))
+        rows.append(row)
 
-    with open(CHECKS, "w", newline="", encoding="utf-8-sig") as f:
-        w = csv.DictWriter(f, fieldnames=list(checks[0].keys()))
-        w.writeheader()
-        w.writerows(checks)
-    with open(JUDGE, "w", newline="", encoding="utf-8-sig") as f:
-        w = csv.DictWriter(f, fieldnames=["ID", "需求", "AI方案"])
-        w.writeheader()
-        w.writerows(judges)
+    with open(OUT, "w", newline="", encoding="utf-8-sig") as f:
+        w = csv.writer(f)
+        w.writerow(["ID", "类型"] + RS + ["备注"])
+        w.writerows(rows)
 
-    bad = [c for c in checks if c["有正文"] == "否"]
-    print(f"共 {len(checks)} 条；异常 {len(bad)} 条" + (f"：{'、'.join(c['ID'] for c in bad)}" if bad else ""))
-    print(f"已生成 {CHECKS} 与 {JUDGE}")
+    print(f"已检查 {len(rows)} 条 → {os.path.basename(OUT)}")
+    print(f"数据来源：runs/*.txt{' + outputs/*.json' if os.path.isdir(OUTPUTS) and os.listdir(OUTPUTS) else '（无 outputs/，依赖卡片的规则记为空）'}")
+    for i, k in enumerate(RS, 2):
+        vals = [r[i] for r in rows if r[i] != ""]
+        if vals:
+            print(f"{k}  {sum(vals)}/{len(vals)}  ({sum(vals)/len(vals)*100:.0f}%)")
 
 
 if __name__ == "__main__":

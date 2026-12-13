@@ -11,7 +11,9 @@
 | `check_outputs.py` | 跑完做自动粗筛，出 `checks.csv`（贴进模板）与 `judge_inputs.csv`（喂裁判） |
 | `judge.py` | OpenAI 兼容接口的裁判跑批（可选，本批没走它） |
 | `build_template.py` | 重新生成模板（改了测试集想重出一份时用） |
-| `results.csv` / `checks.csv` / `judge_results.csv` | 本批台账：30 条耗时与字数、自动检查结果、第二评审逐条打分 |
+| `results.csv` / `checks.csv` / `checks_r.csv` / `judge_results.csv` | 本批台账：30 条耗时与字数、自动检查结果、第二评审逐条打分 |
+| `R1-R11检查规则.md` | 自动检查规则说明：每条判定逻辑、适用范围、已知局限（关键词漏判、子串误判等） |
+| `check_outputs.py` | 执行 R1–R11 的脚本，`python3 check_outputs.py` 出 `checks_r.csv`；阈值与关键词在文件顶部 |
 | `badcase-regression.csv` | 另一组证据：12 条问题记录（8 条线上故障 + 4 条评测发现），字段为现象 / 原因 / 改前 / 改后 / 验证结论与限制，含 5 条未修复、1 条待补测 |
 
 逐条生成的正文（`runs/T01.txt…T30.txt`）与喂给裁判的 `judge_inputs.csv` 因为体积没入库，用 `run_batch.py` + `check_outputs.py` 重跑即可复原。
