@@ -2748,7 +2748,8 @@
       if(h&&Array.isArray(h.items)&&h.items.length)next.hotels=h.items.map(dpCardHotel);
       if(f&&Array.isArray(f.items)&&f.items.length)next.foods=f.items.map(x=>dpCardPoi(x,'美食'));
       next.sights=(sg&&Array.isArray(sg.items))?sg.items.map(x=>dpCardPoi(x,'景点')):[];
-      next.transport_cards=tr||null;
+      const trEmpty=!tr||tr.empty===true||((tr.counts&&!(tr.counts.trains||tr.counts.flights))&&!(tr.items&&tr.items.length));
+      next.transport_cards=trEmpty?null:tr;
       window.dpNoAi=true;
       const we=pick('weather');
       if(we&&we.data&&we.data.available!==false&&Array.isArray(we.data.days)&&we.data.days.length)next.weather=we.data;

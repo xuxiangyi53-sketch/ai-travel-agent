@@ -74,6 +74,23 @@ def day_numbers(text):
     # 模型有时把日期标题写成 D1/D2 或 Day 1，按同一语义识别（格式差异不算天数错）
     if not nums:
         nums += [int(n) for n in re.findall(r"(?:^|\n)\s*#{0,4}\s*[Dd](?:ay)?\s*(\d+)", text)]
+    if not nums:
+        # 允许 **Day 1｜日期** 这类写法：只看 Day N 本身
+        nums += [int(n) for n in re.findall(r"[Dd]ay\s*(\d+)", text)]
+    if not nums:
+        # 模型改用表格按日期排期时，数表格行里的日期（2027-01-10 / 1/10 两种写法）
+        keys = set()
+        for line in text.splitlines():
+            s = line.strip()
+            if not s.startswith("|"):
+                continue
+            m = re.search(r"(\d{4})-(\d{2})-(\d{2})", s) or re.search(
+                r"(?<![\d/])(\d{1,2})/(\d{1,2})(?![\d/])", s) or re.search(
+                r"(\d{1,2})\s*月\s*(\d{1,2})\s*日", s)
+            if m:
+                keys.add(m.group(0))
+        if keys:
+            return list(range(1, len(keys) + 1))
     return nums
 
 
@@ -126,6 +143,9 @@ def run_checks(case, status, secs, text, cards):
     nums = day_numbers(text)
     trip_days = (cards or {}).get("trip", {}).get("days") if cards else None
     ok = bool(nums) and max(nums) == days and (trip_days is None or str(trip_days) == str(days))
+    # 1 天往返的行程本来就不分 Day，正文没有天序号不算错
+    if not ok and str(days) == "1" and not nums:
+        ok = True
     res["R3"] = int(ok)
     if not ok:
         notes.append(f"R3：草案最大第{max(nums) if nums else '?'}天 / trip.days={trip_days}，期望{days}")
