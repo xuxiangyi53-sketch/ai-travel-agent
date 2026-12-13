@@ -114,11 +114,10 @@ sequenceDiagram
 
 ## 4. 工作流（Dify）
 
-工作流不在代码里硬编码，DSL 见 [`workflows/`](workflows)：
+工作流不在代码里硬编码，DSL 见 [`workflows/`](workflows/)：
 
-- `city-food-workflow.yml` —— 内容流水线：`用户输入 → 创作者调研 / 旅行者调研 → LLM 撰稿 → LLM 视觉 → LLM 校验 → 条件分支（不过就重写）→ 高德补数据 → 筛选 → 输出`。
-- `city-food-workflow.yml` 是**另一个项目**（城市美食内容流水线），和本站的旅行行程无关，详见 [`workflows/README.md`](workflows/README.md)。
-- **旅行行程工作流的 DSL 尚未导出**：它只在 Dify 后台，导出要在 Dify 网页端手动操作（取消勾选「包含密钥」）。这是已知缺口，没有用别的文件顶替。
+- **[`workflows/travel/travel-planner.workflow.yaml`](workflows/travel/)** —— 本站的主工作流（44 个节点，Dify 应用 #29 导出，2026-12-13）。导出时未勾选「包含密钥」，11 个环境变量全是空值，只有 `{{#env.XXX#}}` 引用；导入后填自己的 Key 即可跑。
+- **[`workflows/city-food/`](workflows/city-food/)** —— `city-food-workflow.yml` 是**另一个项目**（城市美食内容流水线），和本站的旅行行程无关，说明见 [`workflows/README.md`](workflows/README.md)。
 
 导入方式：Dify → 工作室 → 导入 DSL 文件 → 在 `.env` 填该应用的 `TRAVEL_DIFY_API_KEY`。
 
