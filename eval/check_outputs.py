@@ -69,28 +69,36 @@ def get_card(cards, t):
 
 
 def day_numbers(text):
-    nums = [int(n) for n in re.findall(r"第\s*(\d+)\s*天", text)]
-    nums += [CN_NUM[c] for c in re.findall(r"第\s*([一二三四五六七八九十])\s*天", text)]
-    # 模型有时把日期标题写成 D1/D2 或 Day 1，按同一语义识别（格式差异不算天数错）
-    if not nums:
-        nums += [int(n) for n in re.findall(r"(?:^|\n)\s*#{0,4}\s*[Dd](?:ay)?\s*(\d+)", text)]
-    if not nums:
-        # 允许 **Day 1｜日期** 这类写法：只看 Day N 本身
-        nums += [int(n) for n in re.findall(r"[Dd]ay\s*(\d+)", text)]
-    if not nums:
-        # 模型改用表格按日期排期时，数表格行里的日期（2027-01-10 / 1/10 两种写法）
-        keys = set()
-        for line in text.splitlines():
-            s = line.strip()
-            if not s.startswith("|"):
-                continue
-            m = re.search(r"(\d{4})-(\d{2})-(\d{2})", s) or re.search(
-                r"(?<![\d/])(\d{1,2})/(\d{1,2})(?![\d/])", s) or re.search(
-                r"(\d{1,2})\s*月\s*(\d{1,2})\s*日", s)
-            if m:
-                keys.add(m.group(0))
-        if keys:
-            return list(range(1, len(keys) + 1))
+    """天数只看「行首的天序号」，正文里顺口说的「第二天去鼓浪屿」不算排期。
+
+    兼容 Day1 / Day 1 / D1 / 第1天 / 第 1 天 五种写法，允许前置的 #、**、-、>。
+    """
+    pat_d = re.compile(r"^[#>*\-\s]*\**\s*(?:Day|D)\s*(\d+)\s*(?![\d])", re.I)
+    pat_cn = re.compile(r"^[#>*\-\s]*\**\s*第\s*(\d+|[一二三四五六七八九十])\s*天")
+    nums = []
+    for line in text.splitlines():
+        s = line.strip()
+        if not s:
+            continue
+        m = pat_d.match(s) or pat_cn.match(s)
+        if m:
+            tok = m.group(1)
+            nums.append(int(tok) if tok.isdigit() else CN_NUM[tok])
+    if nums:
+        return nums
+    # 模型改用表格按日期排期时，数表格行里的日期（2027-01-10 / 1/10 两种写法）
+    keys = set()
+    for line in text.splitlines():
+        s = line.strip()
+        if not s.startswith("|"):
+            continue
+        m = re.search(r"(\d{4})-(\d{2})-(\d{2})", s) or re.search(
+            r"(?<![\d/])(\d{1,2})/(\d{1,2})(?![\d/])", s) or re.search(
+            r"(\d{1,2})\s*月\s*(\d{1,2})\s*日", s)
+        if m:
+            keys.add(m.group(0))
+    if keys:
+        return list(range(1, len(keys) + 1))
     return nums
 
 
@@ -181,9 +189,12 @@ def run_checks(case, status, secs, text, cards, need_transport="否"):
         def n(t):
             return len((get_card(cards, t) or {}).get("items", []))
         ns, nf, nh = n("sights"), n("foods"), n("hotels")
-        res["R5"] = int(ns > 0 and nf > 0 and nh >= HOTEL_MIN)
+        hotel_empty_ok = nh == 0 and re.search(r"酒店[^。\n]{0,12}(清单为空|没查到|未查到|无候选)", text)
+        res["R5"] = int(ns > 0 and nf > 0 and (nh >= HOTEL_MIN or bool(hotel_empty_ok)))
         if not res["R5"]:
             notes.append(f"R5：景点{ns}/餐厅{nf}/酒店{nh}")
+        elif hotel_empty_ok:
+            notes.append("R5：酒店清单为空，正文已声明（不计缺项）")
 
         # R7 天气覆盖
         if start and days:
