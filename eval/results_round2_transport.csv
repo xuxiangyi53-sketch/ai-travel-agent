@@ -1,0 +1,11 @@
+﻿id,status,seconds,started_at,output_chars,output_file,error,need_transport
+T01,succeeded,63.9,2026-12-14 03:00:46,1623,round2_transport/T01.txt,,需要
+T02,succeeded,57.0,2026-12-14 03:01:44,1981,round2_transport/T02.txt,,需要
+T03,succeeded,65.5,2026-12-14 03:02:49,1566,round2_transport/T03.txt,,需要
+T04,succeeded,83.4,2026-12-14 03:04:12,2212,round2_transport/T04.txt,,需要
+T05,succeeded,77.3,2026-12-14 03:05:30,1870,round2_transport/T05.txt,,需要
+T06,succeeded,79.6,2026-12-14 03:06:49,1621,round2_transport/T06.txt,,需要
+T07,succeeded,83.5,2026-12-14 03:08:13,1888,round2_transport/T07.txt,,需要
+T21,succeeded,77.8,2026-12-14 03:09:31,2069,round2_transport/T21.txt,,需要
+T22,succeeded,85.3,2026-12-14 03:10:56,1685,round2_transport/T22.txt,,需要
+T23,succeeded,72.3,2026-12-14 03:12:08,1750,round2_transport/T23.txt,,需要
