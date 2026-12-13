@@ -16,7 +16,9 @@
 
 **产品决策过程**（目标用户、范围取舍、验收标准、三条典型 badcase）单独写在 [`docs/product-case.md`](docs/product-case.md)。
 
-> 在线演示：本地运行截图见 [docs/screenshots](docs/screenshots)。（演示视频占位，录制后替换此处链接）
+**演示视频**（3 分 13 秒）：2026-12-13 本地真实跑的一程「昆明 → 重庆 · 4 天 · 2 人」，从填表、等生成，到翻景点 / 住宿卡、看地球与街区地图、逐日行程，全程未剪辑。[点这里播放](docs/demo.mp4)（25MB，1440×814）。
+
+[![演示视频](docs/screenshots/demo-poster.jpg)](docs/demo.mp4)
 
 ---
 
