@@ -1,4 +1,12 @@
-"""自动检查 R1–R11，规则见同目录 `R1-R11检查规则.md`。
+"""自动检查 R1–R12，规则见同目录 `R1-R11检查规则.md`（R12 的说明追加在同一文件末尾）。
+
+规则脚本版本：v4.2（2026-12-14）
+  v4.0  R1–R11 初版
+  v4.1  R3 只看行首天序号；R5 放行「数据源为空且已在正文声明」；三套历史结果用同一版重算
+  v4.2  新增 R12「少走路落地」；RS 加入 R12，只对 walking_tolerance 含「少」的用例判定
+改动日志逐条见 `RULES-CHANGELOG.md`。**验证集跑之前不再改规则**，要改就开新版本号。
+
+规则见同目录 `R1-R11检查规则.md`。
 
 数据来源（三者都在本目录）：
   results.csv         跑批台账：id / status / seconds / output_file
@@ -33,7 +41,8 @@ SUSPICIOUS = re.compile(r"演出|表演|儿童票|夜场|变脸|套票|团购|�
 BARE_SCORE = re.compile(r"[（(]\d{2}\.\d[）)]")
 CN_NUM = {"一": 1, "二": 2, "三": 3, "四": 4, "五": 5,
           "六": 6, "七": 7, "八": 8, "九": 9, "十": 10}
-RS = ["R1", "R2", "R3", "R4", "R5", "R6", "R7", "R8", "R9", "R10", "R11"]
+RS = ["R1", "R2", "R3", "R4", "R5", "R6", "R7", "R8", "R9", "R10", "R11", "R12"]
+RULE_VERSION = "v4.2"
 # 各规则适用的用例类型；R8 人工填，不出现在这里
 APPLIES = {
     "R1": {"常规", "多约束", "模糊", "刁钻"},
@@ -46,7 +55,31 @@ APPLIES = {
     "R9": {"常规", "多约束", "模糊", "刁钻"},
     "R10": {"常规", "多约束", "模糊", "刁钻"},
     "R11": {"常规", "多约束", "模糊", "刁钻"},
+    # R12 只对「少走路」用例判定；是否适用在代码里按 walking_tolerance 再判一次
+    "R12": {"常规", "多约束", "模糊"},
 }
+
+# R12 用的表达式：距离要有数，接驳方式要具体
+DIST_PAT = re.compile(r"(步行|走路|行走|步行距离)[^。\n]{0,14}?\d+(?:\.\d+)?\s*(?:公里|千米|km|米)")
+ROUTE_PAT = re.compile(r"打车|出租车|网约车|包车|专车|景区车|摆渡车|观光车|公交|地铁|接送")
+ASSUME_PAT = re.compile(r"假设[^。\n]{0,20}(少走路|少步行|步行不超过)|少走路[^。\n]{0,10}假设")
+
+
+def r12_applies(case):
+    return "少" in str(case.get("walking_tolerance") or "")
+
+
+def r12_check(text):
+    """少走路用例：正文要同时给出「量化的步行距离」和「非步行的接驳方式」。
+
+    - 有距离、有接驳 → 通过
+    - 只写「尽量少走路」这类口号，没有数字和方式 → 不通过
+    - 明确写出「假设」并说明步行上限、以打车为主 → 通过（承认不确定性也是达标）
+    """
+    has_dist = bool(DIST_PAT.search(text))
+    has_route = bool(ROUTE_PAT.search(text))
+    has_assume = bool(ASSUME_PAT.search(text))
+    return int((has_dist and has_route) or has_assume), has_dist, has_route
 
 
 def load_cases():
@@ -249,6 +282,13 @@ def run_checks(case, status, secs, text, cards, need_transport="否"):
         if lost:
             notes.append(f"R6：正文没出现 {lost}")
 
+    # R12 少走路落地
+    if r12_applies(case):
+        ok, has_dist, has_route = r12_check(text)
+        res["R12"] = ok
+        if not ok:
+            notes.append(f"R12：少走路未落地（距离{has_dist}/接驳方式{has_route}）")
+
     # R11 未解释的括号分数
     hits = BARE_SCORE.findall(text)
     res["R11"] = int((not hits) or ("推荐指数" in text))
@@ -276,7 +316,8 @@ def main():
         res, notes = run_checks(case, r["status"], int(float(r["seconds"] or 0)), text, cards, nt)
         row = [cid, case.get("类型")]
         for k in RS:
-            if k == "R8" or k not in res or case.get("类型") not in APPLIES.get(k, set()):
+            skip_r12 = k == "R12" and not r12_applies(case)
+            if k == "R8" or k not in res or skip_r12 or case.get("类型") not in APPLIES.get(k, set()):
                 row.append("")
             else:
                 row.append(res[k])
@@ -288,7 +329,7 @@ def main():
         w.writerow(["ID", "类型"] + RS + ["备注"])
         w.writerows(rows)
 
-    print(f"已检查 {len(rows)} 条 → {os.path.basename(OUT)}")
+    print(f"规则版本 {RULE_VERSION}｜已检查 {len(rows)} 条 → {os.path.basename(OUT)}")
     print(f"数据来源：runs/*.txt{' + outputs/*.json' if os.path.isdir(OUTPUTS) and os.listdir(OUTPUTS) else '（无 outputs/，依赖卡片的规则记为空）'}")
     for i, k in enumerate(RS, 2):
         vals = [r[i] for r in rows if r[i] != ""]
