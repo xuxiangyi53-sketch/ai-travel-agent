@@ -25,15 +25,17 @@
     :root{--cream:#f5efe2;--lilac:#d9c4ff;--rose:#ff9fbe;--ink:#08070b;color-scheme:dark}
     html{background:var(--ink);scroll-behavior:smooth}
     body{font-family:'Manrope',-apple-system,BlinkMacSystemFont,'PingFang SC',sans-serif;background:var(--ink);color:var(--cream);padding:0 20px 90px;overflow-x:hidden}
-    /* 背景：Wisteria Canopy（WebGL 点云紫藤树冠，MotionSites 同款） */
+    /* 背景：MotionSites 星尘渐变视频（静音循环，fixed 铺满） */
     #valley{position:fixed;inset:0;z-index:0;background:#0e0e0e;overflow:hidden}
-    #valley .js-canvas-container{position:absolute;inset:0}
-    #valley .js-canvas-container canvas{display:block;width:100%!important;height:100%!important;transform:scaleY(-1)}
-    /* 底部渐隐：让长页正文压在纯黑上，滚出首屏后树冠自然退暗 */
+    #valley .site-bg-video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center;opacity:1;filter:saturate(1.06) contrast(1.02)}
+    /* 底部渐隐：让长页正文压在纯黑上，滚出首屏后背景自然退暗 */
     #valley::after{content:'';position:absolute;inset:0;pointer-events:none;
       background:linear-gradient(180deg,transparent 0%,rgba(8,7,11,.10) 42%,rgba(8,7,11,.55) 78%,rgba(8,7,11,.86) 100%)}
-    #petals{position:fixed;inset:0;z-index:1;pointer-events:none}
-    .hero-shade{position:fixed;inset:0;z-index:1;pointer-events:none;background:radial-gradient(ellipse 62% 54% at 50% 40%,rgba(8,7,11,.60),rgba(8,7,11,.32) 58%,rgba(8,7,11,.08) 84%,transparent 84%),linear-gradient(rgba(8,7,11,.14),rgba(8,7,11,.14))}
+    @media (prefers-reduced-motion: reduce){
+      #valley{background:#0b0c10 url('/static/journey/bg/ambient-poster.jpg') center/cover no-repeat}
+      #valley .site-bg-video{display:none}
+    }
+    .hero-shade{position:fixed;inset:0;z-index:1;pointer-events:none;background:radial-gradient(ellipse 64% 56% at 50% 42%,rgba(8,7,11,.50),rgba(8,7,11,.24) 58%,rgba(8,7,11,.04) 86%,transparent 86%),linear-gradient(rgba(8,7,11,.10),rgba(8,7,11,.10))}
     .site-head{position:fixed;top:0;left:0;right:0;z-index:30;display:flex;align-items:center;justify-content:space-between;padding:22px 44px;background:linear-gradient(180deg,rgba(8,7,11,.74),rgba(8,7,11,.24) 58%,rgba(8,7,11,0))}
     .brand{display:flex;align-items:baseline;gap:12px;color:var(--cream);text-decoration:none}
     .brand-mark{font-family:'Antonio',sans-serif;font-size:28px;letter-spacing:.01em}
@@ -1714,8 +1716,12 @@
   <link rel="stylesheet" href="/static/journey/hero.css">
 </head>
 <body>
-  <div id="valley" aria-hidden="true"><div class="js-canvas-container"></div></div>
-  <canvas id="petals" aria-hidden="true"></canvas>
+  <div id="valley" aria-hidden="true">
+    <video class="site-bg-video" autoplay muted loop playsinline preload="auto"
+           poster="/static/journey/bg/ambient-poster.jpg">
+      <source src="/static/journey/bg/ambient.mp4" type="video/mp4">
+    </video>
+  </div>
   <div class="hero-shade" aria-hidden="true"></div>
   <header class="site-head">
     <a class="brand" href="/"><span class="brand-mark">巷味旅行</span><span class="brand-sub">LILAC ARBOR</span></a>
@@ -1765,7 +1771,6 @@
     </section>
   </main>
   <script>window.ASSETS={atlas:'/static/hero/atlas.png',atlasB:'/static/hero/atlas_b.png',blossom:'/static/hero/blossom.png',bokeh:'/static/hero/bokeh.png',backdrop:'/static/hero/backdrop.png',dust:'/static/hero/dust.png',terrain:'/static/hero/terrain.png',godray:['/static/hero/godray0.png','/static/hero/godray1.png','/static/hero/godray2.png']};</script>
-  <script type="module" src="/static/journey/wisteria.js"></script>
   <script type="module" src="/static/journey/globe.js"></script>
   <script src="/static/journey/hero.js"></script>
   <script>
@@ -3474,7 +3479,7 @@
         if(jp){var tb=document.querySelector('.dp-tab[data-dp-tab="'+jp+'"]');if(tb)tb.click()}
         if(q.get('jtk')){
           var st2=document.createElement('style');
-          st2.textContent='#jHero,#petals,.hero-shade,header.site-head,#planner h1,#planner .notice,#travelForm,#status{display:none!important}#planner{padding-top:24px!important}'+
+          st2.textContent='#jHero,.hero-shade,header.site-head,#planner h1,#planner .notice,#travelForm,#status{display:none!important}#planner{padding-top:24px!important}'+
             (q.get('jtk')==='2'?'.dp-plan>*:not([data-dp-panel]):not(#dpTabs){display:none!important}':'');
           document.head.appendChild(st2);
           document.querySelectorAll('#planner .notice,#planner h1,#travelForm,#status').forEach(function(el){el.style.display='none'});

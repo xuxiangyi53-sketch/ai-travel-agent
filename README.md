@@ -95,7 +95,7 @@ sequenceDiagram
 <details>
 <summary>视觉与前端的实现细节（WebGL、3D 地球、卡片动效，点开看）</summary>
 
-- 首屏紫藤点云树冠：自定义 WebGL 点云 + bloom / 色散 / 颗粒后期，鼠标推开与点亮，桌面 19 万点 / 移动 8 万点两档，`prefers-reduced-motion` 下跳过入场动画。
+- 首屏背景：循环播放的抽象光带视频（1920×1080 / 10 秒 / 2.8MB，`object-fit:cover`），配首帧 poster 做占位；`prefers-reduced-motion` 下隐藏视频、只留静帧，避免无谓解码与闪烁。
 - 3D 地球 → 街区连续缩放：three.js 0.160（本地 vendor）与高德双引擎自动接管，缩到城市级换街区、缩出去退回地球。
 - 卡片：纵向 4 列网格（≤1400px 三列、≤980px 两列），拖拽惯性 + 指针倾斜 + 全屏详情浮层；票卡 3D 倾斜与指针油膜高光；天气卡共用同一套卡片皮肤。
 - 海岸卡 440vh sticky 舞台，无构建步骤，全部原生 JS + Jinja2。
@@ -139,7 +139,7 @@ sequenceDiagram
 
 全部截图取自当前版本（1600×1100 视口），对应代码即仓库里的 `templates/travel.html`。
 
-**首屏**：紫藤点云树冠 + 海岸卡舞台
+**首屏**：光带视频背景 + 海岸卡舞台
 
 ![首屏](docs/screenshots/01-hero.jpg)
 
@@ -184,7 +184,7 @@ sequenceDiagram
 | 后端 | Python 3 / Flask 3 / gunicorn | 单文件 `app.py`，路由 + 编排 |
 | 工作流 | Dify（Workflow API，SSE） | 提示词与节点改动不发版 |
 | 前端 | 原生 JS + Jinja2 模板 | 无构建步骤，`static/journey/` 放 WebGL 模块 |
-| 3D | three.js 0.160（本地 vendor） | 点云树冠、地球、卡片倾斜 |
+| 3D | three.js 0.160（本地 vendor） | 3D 地球、卡片倾斜 |
 | 地图 | 高德 JS API + Web 服务 API | JS 安全密钥走服务端代理，不下发浏览器 |
 | 数据 | 美团 `mttravel`（工作流内 HTTP 节点） | 酒店 / 餐厅真实价；途牛票务接口当前 503，交通未验证 |
 | 出图 | 豆包 Seedream / Pollinations | 卡片缺图时补实景图 |
@@ -232,7 +232,7 @@ docker compose up -d --build   # 8080:8080
 ## 8. 已知限制（写清楚比藏起来好）
 
 - **强依赖外部 Key**：没有 Dify / 高德 Key 只能看静态页面，生成功能不可用。这是刻意的——不在前端伪造数据。
-- **WebGL 背景吃 GPU**：点云按桌面 19 万 / 移动 8 万点两档，低端机或软件渲染会掉帧；`prefers-reduced-motion` 下会跳过入场动画。
+- **首屏视频背景吃一点带宽**：2.8MB 的 10 秒循环，首次进入要下载；`prefers-reduced-motion` 下自动退回 poster 静图。
 - **行程质量受工作流提示词影响**：JSON 结构由工作流保证，后端只做校验与兜底（字段缺失、日期越界、景点数超限会丢弃该卡）。
 - **城际交通未验证（接口 503）**：工作流内的途牛票务工具当前返回 503，需要查票时整条请求约 20 秒即失败。页面上的车次卡来自接口可用时期的截图，**不作为当前能力承诺**；本仓库的评测也因此统一按"不需要城际交通"跑，交通维度不计分。
 - **评测口径有限制**：这一轮跑批为绕开外部票务接口 503，统一按「不需要城际交通」跑，交通维度不计分；含交通的一轮待接口恢复后补。详见第 9 节。
@@ -287,7 +287,7 @@ WebGL 自定义着色器地球三版全黑（色彩空间/线性输出没做 sRG
 ├── wsgi.py                # gunicorn 入口
 ├── templates/             # travel.html / index.html / hotel.html
 ├── static/
-│   ├── journey/           # WebGL 模块：树冠、地球、卡片动效 + three.js vendor
+│   ├── journey/           # 前端模块：地球、卡片动效、首屏视频背景 + three.js vendor
 │   ├── hero/              # 点云图集、地形图等素材
 │   └── ...
 ├── workflows/             # Dify 导出的 DSL（已脱敏）
