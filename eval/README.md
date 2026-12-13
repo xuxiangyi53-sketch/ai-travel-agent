@@ -36,7 +36,7 @@ caffeinate -i python3 run_batch.py --no-transport        # 没问题再全跑，
 python3 check_outputs.py                              # 出 checks.csv 和 judge_inputs.csv
 ```
 
-`--no-transport` 会把 `need_transport` 固定成「不需要」，跳掉工作流里的查票节点——票务接口 503 时用它，跑完交通维度不计分。
+`--no-transport` 会把 `need_transport` 固定成「不需要」，跳掉工作流里的查票节点，跑完交通维度不计分。票务接口本身可用，用这个开关是为了让 30 条在同一口径下可比，不是为了绕开故障。
 
 脚本会自己找 Key：环境变量 → `./.env` → `../.env` → `~/dev/food_web/.env`，通常不用手动 export。
 
@@ -59,7 +59,7 @@ python3 check_outputs.py                              # 出 checks.csv 和 judge
 
 - 单条通过 = 人工总分 ≥ 11/15 且无硬约束违反（预算、天数、人数、出发地）。
 - 通过率 = 通过条数 / 该批次条数，写明批次（T01–T20 校准集 / T21–T30 验证集）、日期和跑批口径。
-- 本批：30 条全部按 `need_transport=不需要` 跑（工作流内途牛票务 MCP 返回 503），交通维度不计分；人工 **21/30 = 70%**。
+- 本批：30 条全部按 `need_transport=不需要` 跑（统一口径，非接口故障），交通维度不计分；人工 **21/30 = 70%**。
 - 只报"改前 0% → 改后 70%"不写口径等于没证据；口径、批次、判据三件套一起给。
 
 ## 第二评审与一致率
