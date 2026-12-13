@@ -1,0 +1,16 @@
+Copyright (c) 2026 徐湘仪（xuxiangyi53-sketch）. All rights reserved.
+
+This repository is published as a personal portfolio: you are welcome to read it,
+quote short excerpts with a link back, and learn from how the evaluation and
+workflow orchestration are put together.
+
+No open-source licence is granted. Copying this code or content into your own
+project, redistributing it, or using it commercially requires written permission
+from the author.
+
+Third-party components keep their own licences:
+
+- three.js and its addons — MIT (see `static/journey/vendor/`)
+- Flask, requests and other Python dependencies — see `requirements.txt`
+- Map data and geocoding — 高德地图开放平台 terms of service
+- Weather data — 和风天气 terms of service

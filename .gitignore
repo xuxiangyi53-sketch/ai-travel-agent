@@ -42,3 +42,6 @@ eval/rerun.log
 eval/runs_v2/
 eval/outputs_v2_partial/
 eval/runs_v3/
+eval/runs_v3_full/
+eval/judge_inputs_v2.csv
+eval/模板_验证集v4.xlsx
