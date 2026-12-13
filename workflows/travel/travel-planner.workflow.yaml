@@ -3475,6 +3475,14 @@ workflow:
       width: 242
       zIndex: 0
     - data:
+        default_value:
+        - key: text
+          type: string
+          value: ''
+        - key: json
+          type: string
+          value: '[]'
+        error_strategy: default-value
         desc: ''
         params: {}
         provider_id: 93f04be4-aa49-43ab-a9d3-89e7159012c4
@@ -3516,6 +3524,14 @@ workflow:
       width: 242
       zIndex: 0
     - data:
+        default_value:
+        - key: text
+          type: string
+          value: ''
+        - key: json
+          type: string
+          value: '[]'
+        error_strategy: default-value
         desc: ''
         params: {}
         provider_id: 93f04be4-aa49-43ab-a9d3-89e7159012c4
@@ -3557,6 +3573,14 @@ workflow:
       width: 242
       zIndex: 0
     - data:
+        default_value:
+        - key: text
+          type: string
+          value: ''
+        - key: json
+          type: string
+          value: '[]'
+        error_strategy: default-value
         desc: ''
         params: {}
         provider_id: eb4c18f8-2acc-45cc-a29a-8fc28b0353b7
@@ -3598,6 +3622,14 @@ workflow:
       width: 242
       zIndex: 0
     - data:
+        default_value:
+        - key: text
+          type: string
+          value: ''
+        - key: json
+          type: string
+          value: '[]'
+        error_strategy: default-value
         desc: ''
         params: {}
         provider_id: eb4c18f8-2acc-45cc-a29a-8fc28b0353b7
