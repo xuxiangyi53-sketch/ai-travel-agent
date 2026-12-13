@@ -24,9 +24,9 @@ import requests
 
 BASE_URL = os.environ.get("DIFY_BASE_URL", "https://api.dify.ai/v1").rstrip("/")
 TEMPLATE = os.environ.get("EVAL_XLSX", "旅行工作流评测模板_定制版.xlsx")
-RESULTS = "results.csv"
+RESULTS = os.environ.get("EVAL_RESULTS", "results.csv")
 RUNS_DIR = Path(os.environ.get("EVAL_RUNS_DIR", "runs"))   # 重跑时用 EVAL_RUNS_DIR=runs_v2，避免覆盖首轮正文
-OUTPUTS_DIR = Path("outputs")   # 每条用例的完整 outputs（含 cards_json），供 R1–R11 检查用
+OUTPUTS_DIR = Path(os.environ.get("EVAL_OUTPUTS_DIR", "outputs"))   # 每条用例的完整 outputs（含 cards_json），供 R1–R11 检查用
 TIMEOUT = int(os.environ.get("EVAL_TIMEOUT", "900"))
 MAX_RETRY = int(os.environ.get("EVAL_MAX_RETRY", "3"))
 
@@ -36,7 +36,7 @@ INPUT_COLUMNS = [
     "pace", "need_transport", "transport_scope", "meituan_result",
 ]
 
-FIELDS = ["id", "status", "seconds", "started_at", "output_chars", "output_file", "error"]
+FIELDS = ["id", "status", "seconds", "started_at", "output_chars", "output_file", "error", "need_transport"]
 
 
 def api_key():
@@ -245,6 +245,7 @@ def main():
             "started_at": datetime.now().strftime("%Y-%m-%d %H:%M:%S"),
             "output_chars": len(body), "output_file": str(out),
             "error": "" if status == "succeeded" else body[:300].replace("\n", " "),
+            "need_transport": case["need_transport"],
         })
         print(f"  {case['id']} {status} {cost:.0f}s {len(body)}字\n", flush=True)
 

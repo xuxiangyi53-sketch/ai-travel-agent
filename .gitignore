@@ -47,5 +47,9 @@ eval/judge_inputs_v2.csv
 eval/runs_v4_val/
 eval/runs_v5_val/
 eval/runs_v6_val/
+eval/runs_v7_transport/
+eval/runs_v8_wx/
+eval/outputs_v7_transport/
+eval/outputs_v8_wx/
 eval/judge_results_v1_same.csv
 eval/judge_results_v2.csv

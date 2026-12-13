@@ -113,15 +113,14 @@ def load_output(cid):
         return text, None, f"解析失败：{e}"
 
 
-def run_checks(case, status, secs, text, cards):
+def run_checks(case, status, secs, text, cards, need_transport="否"):
     res, notes = {}, []
     days = int(float(case.get("travel_days") or 0))
     try:
         start = dt.date.fromisoformat(str(case.get("start_date"))[:10])
     except ValueError:
         start = None
-    # 跑批口径：本轮统一不需要城际交通
-    need_transport = "否"
+    # 跑批口径：默认不需要城际交通；results 里有 need_transport 列时按该列判定
 
     # R1
     ok = status == "succeeded" and secs <= MAX_SECONDS
@@ -151,11 +150,33 @@ def run_checks(case, status, secs, text, cards):
         notes.append(f"R3：草案最大第{max(nums) if nums else '?'}天 / trip.days={trip_days}，期望{days}")
 
     if cards is not None:
-        # R4 不需要交通时不该有交通卡片
+        # R4 城际交通正确：需要时要有卡、方向对；不需要时不该有卡
         tc = get_card(cards, "transport")
-        res["R4"] = int(tc is None)
-        if tc is not None:
-            notes.append("R4：need_transport=否 却出现交通卡片")
+        if need_transport != "是":
+            res["R4"] = int(tc is None)
+            if tc is not None:
+                notes.append("R4：need_transport=否 却出现交通卡片")
+        else:
+            scope = str(tc.get("scope") or case.get("transport_scope") or "") if tc else ""
+            def has_dir(k):
+                d = (tc or {}).get(k) or {}
+                return bool(d.get("trains") or d.get("flights"))
+            out_ok, in_ok = has_dir("outbound"), has_dir("inbound")
+            if tc is None:
+                res["R4"] = 0
+                notes.append("R4：需要交通却没有交通卡片")
+            elif "去程" in scope and "往" not in scope:
+                res["R4"] = int(out_ok)
+                if not out_ok:
+                    notes.append("R4：scope=去程 但去程无车次/航班")
+            elif "返程" in scope and "往" not in scope:
+                res["R4"] = int(in_ok)
+                if not in_ok:
+                    notes.append("R4：scope=返程 但返程无车次/航班")
+            else:
+                res["R4"] = int(out_ok and in_ok)
+                if not (out_ok and in_ok):
+                    notes.append(f"R4：往返缺方向（去程{out_ok}/返程{in_ok}），scope={scope or '空'}")
 
         def n(t):
             return len((get_card(cards, t) or {}).get("items", []))
@@ -239,7 +260,9 @@ def main():
         if not r:
             continue
         text, cards, _err = load_output(cid)
-        res, notes = run_checks(case, r["status"], int(float(r["seconds"] or 0)), text, cards)
+        nt = (r.get("need_transport") or "否").strip()
+        nt = "是" if nt in ("是", "需要", "1", "true", "True") else "否"
+        res, notes = run_checks(case, r["status"], int(float(r["seconds"] or 0)), text, cards, nt)
         row = [cid, case.get("类型")]
         for k in RS:
             if k == "R8" or k not in res or case.get("类型") not in APPLIES.get(k, set()):
