@@ -20,7 +20,7 @@ import re
 import openpyxl
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-XLSX = os.path.join(HERE, "旅行工作流评测模板_定制版.xlsx")
+XLSX = os.environ.get("EVAL_XLSX") or os.path.join(HERE, "旅行工作流评测模板_定制版.xlsx")
 RESULTS = os.environ.get("EVAL_RESULTS") or os.path.join(HERE, "results.csv")
 RUNS = os.environ.get("EVAL_RUNS_DIR") or os.path.join(HERE, "runs")
 OUTPUTS = os.environ.get("EVAL_OUTPUTS_DIR") or os.path.join(HERE, "outputs")

@@ -14,7 +14,7 @@
 | `results.csv` / `checks.csv` / `checks_r.csv` / `judge_results.csv` | 本批台账：30 条耗时与字数、自动检查结果、第二评审逐条打分 |
 | `R1-R11检查规则.md` | 自动检查规则说明：每条判定逻辑、适用范围、已知局限（关键词漏判、子串误判等） |
 | `check_outputs.py` | 执行 R1–R11 的脚本，`python3 check_outputs.py` 出 `checks_r.csv`；阈值与关键词在文件顶部 |
-| `badcase-regression.csv` | 另一组证据：15 条问题记录（8 条线上故障 + 7 条评测发现），字段为现象 / 原因 / 改前 / 改后 / 验证结论与限制 |
+| `badcase-regression.csv` | 另一组证据：17 条问题记录（8 条线上故障 + 9 条评测/验证集发现），字段为现象 / 原因 / 改前 / 改后 / 验证结论与限制 |
 | `checks_r_v2.csv` / `checks_r_v3.csv` | 同一批 6 条在 v2、v3 两版的 R1–R11 逐条结果 |
 | `dify_prompt/system_prompt_v2.txt` | v2 版 SYSTEM 提示词原文（844 字符 / 845 tokens），v3 沿用同一份 |
 
