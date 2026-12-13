@@ -21,10 +21,10 @@ import openpyxl
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 XLSX = os.path.join(HERE, "旅行工作流评测模板_定制版.xlsx")
-RESULTS = os.path.join(HERE, "results.csv")
-RUNS = os.path.join(HERE, "runs")
-OUTPUTS = os.path.join(HERE, "outputs")
-OUT = os.path.join(HERE, "checks_r.csv")
+RESULTS = os.environ.get("EVAL_RESULTS") or os.path.join(HERE, "results.csv")
+RUNS = os.environ.get("EVAL_RUNS_DIR") or os.path.join(HERE, "runs")
+OUTPUTS = os.environ.get("EVAL_OUTPUTS_DIR") or os.path.join(HERE, "outputs")
+OUT = os.environ.get("EVAL_CHECKS_OUT") or os.path.join(HERE, "checks_r.csv")
 
 MAX_SECONDS = 360
 HOTEL_MIN = 3
@@ -71,6 +71,9 @@ def get_card(cards, t):
 def day_numbers(text):
     nums = [int(n) for n in re.findall(r"第\s*(\d+)\s*天", text)]
     nums += [CN_NUM[c] for c in re.findall(r"第\s*([一二三四五六七八九十])\s*天", text)]
+    # 模型有时把日期标题写成 D1/D2 或 Day 1，按同一语义识别（格式差异不算天数错）
+    if not nums:
+        nums += [int(n) for n in re.findall(r"(?:^|\n)\s*#{0,4}\s*[Dd](?:ay)?\s*(\d+)", text)]
     return nums
 
 

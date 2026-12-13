@@ -39,3 +39,5 @@ eval/runs/
 eval/judge_inputs.csv
 eval/outputs/
 eval/rerun.log
+eval/runs_v2/
+eval/outputs_v2_partial/
