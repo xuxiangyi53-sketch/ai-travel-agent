@@ -45,3 +45,5 @@ eval/runs_v3/
 eval/runs_v3_full/
 eval/judge_inputs_v2.csv
 eval/runs_v4_val/
+eval/judge_results_v1_same.csv
+eval/judge_results_v2.csv

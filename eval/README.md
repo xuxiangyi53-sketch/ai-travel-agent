@@ -17,6 +17,11 @@
 | `badcase-regression.csv` | 另一组证据：17 条问题记录（8 条线上故障 + 9 条评测/验证集发现），字段为现象 / 原因 / 改前 / 改后 / 验证结论与限制 |
 | `checks_r_v2.csv` / `checks_r_v3.csv` | 同一批 6 条在 v2、v3 两版的 R1–R11 逐条结果 |
 | `dify_prompt/system_prompt_v2.txt` | v2 版 SYSTEM 提示词原文（844 字符 / 845 tokens），v3 沿用同一份 |
+| `dify_prompt/judge_prompt_v1.txt` / `judge_prompt_v2.txt` | 裁判两版提示词：v1 只给需求 + 方案；v2 多给「取回数据」并写明一致即视为已核实 |
+| `build_judge_inputs_v2.py` | 从 `outputs/*.json` 的 cards_json 抽证据摘要，生成 `judge_inputs_v2.csv`（gitignored，可重建） |
+| `judge_v2.py` | 调裁判模型（任意 OpenAI 兼容接口），支持 `--v1` 做同模型对照、断点续跑 |
+| `analyze_judge.py` | 把两版结果与人工分对比，按开发集/验证集报完全一致、±1、判定一致与 κ |
+| `judge_results_v2.csv` / `judge_results_v1_same.csv` | 两版逐条打分结果（裁判：deepseek-v4.1-flash，2026-12-13） |
 
 逐条生成的正文（`runs/T01.txt…T30.txt`）与喂给裁判的 `judge_inputs.csv` 因为体积没入库，用 `run_batch.py` + `check_outputs.py` 重跑即可复原。
 
@@ -144,3 +149,25 @@ v2 的结论停在「提示词只能修好 4/6」——T08 要求点名带电梯
 | R11 不暴露裸分数 | 6/6 | 6/6 | |
 
 **这轮复测的三条限制，照实写**：① 只有 6 条，是定向用例，不能外推到 30 条；② 6 条都跑在 `need_transport=不需要` 口径下，交通维度仍不计分；③ R3 的 4/4 里有一半功劳在检查脚本放宽了识别写法，不能说模型的天数表达比 v2 更稳。
+
+## 裁判口径 A/B（2026-12-13）
+
+同一个裁判模型（deepseek-v4.1-flash）、同一批 30 条输出，只改裁判拿到的输入。v1 只有「需求 + 方案」，v2 多一列工作流取回的数据。
+
+| 分组 | v1 完全一致 / 判定一致 / κ | v2 完全一致 / 判定一致 / κ |
+|---|---|---|
+| 开发集 T01–T20 | 38.0% / 60.0% / 0.25 | 34.0% / 65.0% / 0.30 |
+| 验证集 T21–T30 | 27.5% / 62.5% / 0.25 | 36.0% / 60.0% / −0.18 |
+
+「事实准确」维度完全一致：v1 3/20，v2 1/20。**结论：给数据没有提升，根因判断（裁判看不到数据）不成立。** 真正的分歧是「什么算事实」——裁判把 2027 年天气、观星指数这类预测性内容判成编造，人工打分默认可以合理推测。
+
+复现：
+
+```
+python3 build_judge_inputs_v2.py     # 重建带取回数据的输入
+python3 judge_v2.py                  # v2
+python3 judge_v2.py --v1             # 同模型对照
+python3 analyze_judge.py             # 两组一致率
+```
+
+v1 那轮有 2 条（T09、T27）输出超长被截断，未计入；v2 全部 30 条有效。
