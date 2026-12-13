@@ -1,0 +1,3237 @@
+{
+ "version": "2.0",
+ "trip": {
+  "origin": "昆明",
+  "destination": "重庆",
+  "startDate": "2026-12-15",
+  "days": "4"
+ },
+ "cards": [
+  {
+   "type": "transport",
+   "scope": "往返",
+   "origin": "昆明",
+   "destination": "重庆",
+   "departDate": "2026-12-15",
+   "returnDate": "2026-12-18",
+   "outbound": {
+    "label": "昆明 → 重庆",
+    "date": "2026-12-15",
+    "summary": "火车 18 趟，最低 ¥124；航班 10 个，最低 ¥330",
+    "trains": [
+     {
+      "kind": "train",
+      "direction": "去程",
+      "no": "V986",
+      "type": "direct",
+      "from": "昆明",
+      "to": "重庆西",
+      "depart": "2026-12-15 19:03",
+      "arrive": "2026-12-16 08:03",
+      "duration": "13时0分",
+      "price": 124.0,
+      "priceLabel": "硬座",
+      "seats": [
+       {
+        "seat": "无座",
+        "price": 124.0
+       },
+       {
+        "seat": "硬座",
+        "price": 124.0
+       },
+       {
+        "seat": "硬卧",
+        "price": 230.0
+       },
+       {
+        "seat": "软卧",
+        "price": 351.0
+       }
+      ]
+     },
+     {
+      "kind": "train",
+      "direction": "去程",
+      "no": "V692",
+      "type": "direct",
+      "from": "昆明",
+      "to": "重庆西",
+      "depart": "2026-12-15 20:06",
+      "arrive": "2026-12-16 09:30",
+      "duration": "13时24分",
+      "price": 124.0,
+      "priceLabel": "硬座",
+      "seats": [
+       {
+        "seat": "无座",
+        "price": 124.0
+       },
+       {
+        "seat": "硬座",
+        "price": 124.0
+       },
+       {
+        "seat": "硬卧",
+        "price": 230.0
+       },
+       {
+        "seat": "软卧",
+        "price": 351.0
+       }
+      ]
+     },
+     {
+      "kind": "train",
+      "direction": "去程",
+      "no": "G2886",
+      "type": "direct",
+      "from": "昆明南",
+      "to": "重庆西",
+      "depart": "2026-12-15 07:34",
+      "arrive": "2026-12-15 12:23",
+      "duration": "4时49分",
+      "price": 330.0,
+      "priceLabel": "二等座",
+      "seats": [
+       {
+        "seat": "无座",
+        "price": 330.0
+       },
+       {
+        "seat": "二等座",
+        "price": 330.0
+       },
+       {
+        "seat": "一等座",
+        "price": 527.0
+       },
+       {
+        "seat": "商务座",
+        "price": 1084.0
+       }
+      ]
+     },
+     {
+      "kind": "train",
+      "direction": "去程",
+      "no": "G2872",
+      "type": "direct",
+      "from": "昆明南",
+      "to": "重庆西",
+      "depart": "2026-12-15 08:02",
+      "arrive": "2026-12-15 13:10",
+      "duration": "5时8分",
+      "price": 343.0,
+      "priceLabel": "二等座",
+      "seats": [
+       {
+        "seat": "无座",
+        "price": 343.0
+       },
+       {
+        "seat": "二等座",
+        "price": 343.0
+       },
+       {
+        "seat": "一等座",
+        "price": 568.0
+       },
+       {
+        "seat": "特等座",
+        "price": 639.0
+       }
+      ]
+     },
+     {
+      "kind": "train",
+      "direction": "去程",
+      "no": "G2894",
+      "type": "direct",
+      "from": "昆明南",
+      "to": "重庆西",
+      "depart": "2026-12-15 08:07",
+      "arrive": "2026-12-15 13:15",
+      "duration": "5时8分",
+      "price": 343.0,
+      "priceLabel": "二等座",
+      "seats": [
+       {
+        "seat": "无座",
+        "price": 343.0
+       },
+       {
+        "seat": "二等座",
+        "price": 343.0
+       },
+       {
+        "seat": "一等座",
+        "price": 568.0
+       },
+       {
+        "seat": "商务座",
+        "price": 1040.0
+       }
+      ]
+     },
+     {
+      "kind": "train",
+      "direction": "去程",
+      "no": "G2892",
+      "type": "direct",
+      "from": "昆明南",
+      "to": "重庆西",
+      "depart": "2026-12-15 07:53",
+      "arrive": "2026-12-15 13:20",
+      "duration": "5时27分",
+      "price": 352.0,
+      "priceLabel": "二等座",
+      "seats": [
+       {
+        "seat": "无座",
+        "price": 352.0
+       },
+       {
+        "seat": "二等座",
+        "price": 352.0
+       },
+       {
+        "seat": "一等座",
+        "price": 580.0
+       },
+       {
+        "seat": "特等座",
+        "price": 653.0
+       }
+      ]
+     },
+     {
+      "kind": "train",
+      "direction": "去程",
+      "no": "G2870",
+      "type": "direct",
+      "from": "昆明南",
+      "to": "重庆西",
+      "depart": "2026-12-15 15:18",
+      "arrive": "2026-12-15 20:10",
+      "duration": "4时52分",
+      "price": 356.0,
+      "priceLabel": "二等座",
+      "seats": [
+       {
+        "seat": "无座",
+        "price": 356.0
+       },
+       {
+        "seat": "二等座",
+        "price": 356.0
+       },
+       {
+        "seat": "一等座",
+        "price": 568.0
+       },
+       {
+        "seat": "特等座",
+        "price": 639.0
+       }
+      ]
+     },
+     {
+      "kind": "train",
+      "direction": "去程",
+      "no": "G2880",
+      "type": "direct",
+      "from": "昆明南",
+      "to": "重庆西",
+      "depart": "2026-12-15 15:24",
+      "arrive": "2026-12-15 20:22",
+      "duration": "4时58分",
+      "price": 356.0,
+      "priceLabel": "二等座",
+      "seats": [
+       {
+        "seat": "无座",
+        "price": 356.0
+       },
+       {
+        "seat": "二等座",
+        "price": 356.0
+       },
+       {
+        "seat": "一等座",
+        "price": 568.0
+       },
+       {
+        "seat": "特等座",
+        "price": 639.0
+       }
+      ]
+     },
+     {
+      "kind": "train",
+      "direction": "去程",
+      "no": "G2882",
+      "type": "direct",
+      "from": "昆明南",
+      "to": "重庆西",
+      "depart": "2026-12-15 16:54",
+      "arrive": "2026-12-15 21:42",
+      "duration": "4时48分",
+      "price": 356.0,
+      "priceLabel": "二等座",
+      "seats": [
+       {
+        "seat": "无座",
+        "price": 356.0
+       },
+       {
+        "seat": "二等座",
+        "price": 356.0
+       },
+       {
+        "seat": "一等座",
+        "price": 568.0
+       },
+       {
+        "seat": "特等座",
+        "price": 639.0
+       }
+      ]
+     },
+     {
+      "kind": "train",
+      "direction": "去程",
+      "no": "G2868",
+      "type": "direct",
+      "from": "昆明南",
+      "to": "重庆西",
+      "depart": "2026-12-15 09:30",
+      "arrive": "2026-12-15 14:40",
+      "duration": "5时10分",
+      "price": 369.0,
+      "priceLabel": "二等座",
+      "seats": [
+       {
+        "seat": "无座",
+        "price": 369.0
+       },
+       {
+        "seat": "二等座",
+        "price": 369.0
+       },
+       {
+        "seat": "一等座",
+        "price": 588.0
+       },
+       {
+        "seat": "特等座",
+        "price": 662.0
+       }
+      ]
+     },
+     {
+      "kind": "train",
+      "direction": "去程",
+      "no": "G3474",
+      "type": "direct",
+      "from": "昆明南",
+      "to": "重庆西",
+      "depart": "2026-12-15 10:05",
+      "arrive": "2026-12-15 15:00",
+      "duration": "4时55分",
+      "price": 369.0,
+      "priceLabel": "二等座",
+      "seats": [
+       {
+        "seat": "无座",
+        "price": 369.0
+       },
+       {
+        "seat": "二等座",
+        "price": 369.0
+       },
+       {
+        "seat": "一等座",
+        "price": 588.0
+       },
+       {
+        "seat": "商务座",
+        "price": 1129.0
+       }
+      ]
+     },
+     {
+      "kind": "train",
+      "direction": "去程",
+      "no": "G2852",
+      "type": "direct",
+      "from": "昆明南",
+      "to": "重庆西",
+      "depart": "2026-12-15 11:11",
+      "arrive": "2026-12-15 16:05",
+      "duration": "4时54分",
+      "price": 369.0,
+      "priceLabel": "二等座",
+      "seats": [
+       {
+        "seat": "无座",
+        "price": 369.0
+       },
+       {
+        "seat": "二等座",
+        "price": 369.0
+       },
+       {
+        "seat": "一等座",
+        "price": 588.0
+       },
+       {
+        "seat": "商务座",
+        "price": 1129.0
+       }
+      ]
+     },
+     {
+      "kind": "train",
+      "direction": "去程",
+      "no": "G2890",
+      "type": "direct",
+      "from": "昆明南",
+      "to": "重庆西",
+      "depart": "2026-12-15 13:06",
+      "arrive": "2026-12-15 18:01",
+      "duration": "4时55分",
+      "price": 381.0,
+      "priceLabel": "二等座",
+      "seats": [
+       {
+        "seat": "无座",
+        "price": 381.0
+       },
+       {
+        "seat": "二等座",
+        "price": 381.0
+       },
+       {
+        "seat": "一等座",
+        "price": 609.0
+       },
+       {
+        "seat": "特等座",
+        "price": 685.0
+       }
+      ]
+     },
+     {
+      "kind": "train",
+      "direction": "去程",
+      "no": "G2884",
+      "type": "direct",
+      "from": "昆明南",
+      "to": "重庆西",
+      "depart": "2026-12-15 14:59",
+      "arrive": "2026-12-15 19:59",
+      "duration": "5时0分",
+      "price": 381.0,
+      "priceLabel": "二等座",
+      "seats": [
+       {
+        "seat": "无座",
+        "price": 381.0
+       },
+       {
+        "seat": "二等座",
+        "price": 381.0
+       },
+       {
+        "seat": "一等座",
+        "price": 609.0
+       },
+       {
+        "seat": "特等座",
+        "price": 685.0
+       }
+      ]
+     },
+     {
+      "kind": "train",
+      "direction": "去程",
+      "no": "G2850",
+      "type": "direct",
+      "from": "昆明",
+      "to": "重庆西",
+      "depart": "2026-12-15 12:14",
+      "arrive": "2026-12-15 17:10",
+      "duration": "4时56分",
+      "price": 385.5,
+      "priceLabel": "二等座",
+      "seats": [
+       {
+        "seat": "无座",
+        "price": 385.5
+       },
+       {
+        "seat": "二等座",
+        "price": 385.5
+       },
+       {
+        "seat": "一等座",
+        "price": 617.0
+       },
+       {
+        "seat": "特等座",
+        "price": 693.5
+       }
+      ]
+     },
+     {
+      "kind": "train",
+      "direction": "去程",
+      "no": "G2842",
+      "type": "direct",
+      "from": "昆明",
+      "to": "重庆西",
+      "depart": "2026-12-15 18:10",
+      "arrive": "2026-12-15 23:13",
+      "duration": "5时3分",
+      "price": 385.5,
+      "priceLabel": "二等座",
+      "seats": [
+       {
+        "seat": "无座",
+        "price": 385.5
+       },
+       {
+        "seat": "二等座",
+        "price": 385.5
+       },
+       {
+        "seat": "一等座",
+        "price": 617.0
+       },
+       {
+        "seat": "特等座",
+        "price": 693.5
+       }
+      ]
+     },
+     {
+      "kind": "train",
+      "direction": "去程",
+      "no": "G3472",
+      "type": "direct",
+      "from": "昆明南",
+      "to": "重庆西",
+      "depart": "2026-12-15 11:36",
+      "arrive": "2026-12-15 16:15",
+      "duration": "4时39分",
+      "price": 394.0,
+      "priceLabel": "二等座",
+      "seats": [
+       {
+        "seat": "无座",
+        "price": 394.0
+       },
+       {
+        "seat": "二等座",
+        "price": 394.0
+       },
+       {
+        "seat": "一等座",
+        "price": 629.0
+       },
+       {
+        "seat": "商务座",
+        "price": 1218.0
+       }
+      ]
+     },
+     {
+      "kind": "train",
+      "direction": "去程",
+      "no": "G2866",
+      "type": "direct",
+      "from": "昆明南",
+      "to": "重庆西",
+      "depart": "2026-12-15 14:20",
+      "arrive": "2026-12-15 20:33",
+      "duration": "6时13分",
+      "price": 526.0,
+      "priceLabel": "二等座",
+      "seats": [
+       {
+        "seat": "无座",
+        "price": 526.0
+       },
+       {
+        "seat": "二等座",
+        "price": 526.0
+       },
+       {
+        "seat": "一等座",
+        "price": 838.0
+       },
+       {
+        "seat": "特等座",
+        "price": 944.0
+       }
+      ]
+     }
+    ],
+    "flights": [
+     {
+      "kind": "flight",
+      "direction": "去程",
+      "no": "3U8283",
+      "type": "川航",
+      "from": "昆明长水",
+      "to": "江北",
+      "depart": "2026-12-15 06:55",
+      "arrive": "2026-12-15 08:30",
+      "duration": "1h35m",
+      "price": 330.0,
+      "priceLabel": "含税总价",
+      "basePrice": 200.0,
+      "tax": 130.0,
+      "craft": "32G",
+      "seats": []
+     },
+     {
+      "kind": "flight",
+      "direction": "去程",
+      "no": "MU5795",
+      "type": "东航",
+      "from": "昆明长水",
+      "to": "江北",
+      "depart": "2026-12-15 22:05",
+      "arrive": "2026-12-15 23:45",
+      "duration": "1h40m",
+      "price": 360.0,
+      "priceLabel": "含税总价",
+      "basePrice": 230.0,
+      "tax": 130.0,
+      "craft": "73E",
+      "seats": []
+     },
+     {
+      "kind": "flight",
+      "direction": "去程",
+      "no": "MU5863",
+      "type": "东航",
+      "from": "昆明长水",
+      "to": "江北",
+      "depart": "2026-12-15 07:55",
+      "arrive": "2026-12-15 09:20",
+      "duration": "1h25m",
+      "price": 360.0,
+      "priceLabel": "含税总价",
+      "basePrice": 230.0,
+      "tax": 130.0,
+      "craft": "73E",
+      "seats": []
+     },
+     {
+      "kind": "flight",
+      "direction": "去程",
+      "no": "8L9857",
+      "type": "新海航｜祥鹏航空",
+      "from": "昆明长水",
+      "to": "江北",
+      "depart": "2026-12-15 17:45",
+      "arrive": "2026-12-15 19:20",
+      "duration": "1h35m",
+      "price": 370.0,
+      "priceLabel": "含税总价",
+      "basePrice": 240.0,
+      "tax": 130.0,
+      "craft": "32M",
+      "seats": []
+     },
+     {
+      "kind": "flight",
+      "direction": "去程",
+      "no": "8L9847",
+      "type": "新海航｜祥鹏航空",
+      "from": "昆明长水",
+      "to": "江北",
+      "depart": "2026-12-15 11:20",
+      "arrive": "2026-12-15 13:00",
+      "duration": "1h40m",
+      "price": 390.0,
+      "priceLabel": "含税总价",
+      "basePrice": 260.0,
+      "tax": 130.0,
+      "craft": "3NE",
+      "seats": []
+     },
+     {
+      "kind": "flight",
+      "direction": "去程",
+      "no": "MU9755",
+      "type": "东航",
+      "from": "昆明长水",
+      "to": "江北",
+      "depart": "2026-12-15 19:35",
+      "arrive": "2026-12-15 21:15",
+      "duration": "1h40m",
+      "price": 410.0,
+      "priceLabel": "含税总价",
+      "basePrice": 280.0,
+      "tax": 130.0,
+      "craft": "73E",
+      "seats": []
+     },
+     {
+      "kind": "flight",
+      "direction": "去程",
+      "no": "G52946S",
+      "type": "华夏",
+      "from": "昆明长水",
+      "to": "江北",
+      "depart": "2026-12-15 08:50",
+      "arrive": "2026-12-16 00:30",
+      "duration": "15h40m",
+      "price": 610.0,
+      "priceLabel": "含税总价",
+      "basePrice": 400.0,
+      "tax": 210.0,
+      "craft": "",
+      "seats": []
+     },
+     {
+      "kind": "flight",
+      "direction": "去程",
+      "no": "MU5865",
+      "type": "东航",
+      "from": "昆明长水",
+      "to": "江北",
+      "depart": "2026-12-15 11:40",
+      "arrive": "2026-12-15 13:20",
+      "duration": "1h40m",
+      "price": 820.0,
+      "priceLabel": "含税总价",
+      "basePrice": 690.0,
+      "tax": 130.0,
+      "craft": "73E",
+      "seats": []
+     },
+     {
+      "kind": "flight",
+      "direction": "去程",
+      "no": "G51928Y",
+      "type": "华夏",
+      "from": "昆明长水",
+      "to": "江北",
+      "depart": "2026-12-15 07:35",
+      "arrive": "2026-12-15 20:30",
+      "duration": "12h55m",
+      "price": 960.0,
+      "priceLabel": "含税总价",
+      "basePrice": 630.0,
+      "tax": 330.0,
+      "craft": "",
+      "seats": []
+     },
+     {
+      "kind": "flight",
+      "direction": "去程",
+      "no": "G59511R",
+      "type": "华夏",
+      "from": "昆明长水",
+      "to": "江北",
+      "depart": "2026-12-15 17:15",
+      "arrive": "2026-12-16 15:40",
+      "duration": "22h25m",
+      "price": 1020.0,
+      "priceLabel": "含税总价",
+      "basePrice": 620.0,
+      "tax": 400.0,
+      "craft": "",
+      "seats": []
+     }
+    ]
+   },
+   "inbound": {
+    "label": "重庆 → 昆明",
+    "date": "2026-12-18",
+    "summary": "火车 22 趟，最低 ¥124；航班 10 个，最低 ¥440",
+    "trains": [
+     {
+      "kind": "train",
+      "direction": "返程",
+      "no": "V985",
+      "type": "direct",
+      "from": "重庆西",
+      "to": "昆明",
+      "depart": "2026-12-18 10:31",
+      "arrive": "2026-12-18 23:30",
+      "duration": "12时59分",
+      "price": 124.0,
+      "priceLabel": "硬座",
+      "seats": [
+       {
+        "seat": "无座",
+        "price": 124.0
+       },
+       {
+        "seat": "硬座",
+        "price": 124.0
+       },
+       {
+        "seat": "硬卧",
+        "price": 230.0
+       },
+       {
+        "seat": "软卧",
+        "price": 351.0
+       }
+      ]
+     },
+     {
+      "kind": "train",
+      "direction": "返程",
+      "no": "V691",
+      "type": "direct",
+      "from": "重庆西",
+      "to": "昆明",
+      "depart": "2026-12-18 18:13",
+      "arrive": "2026-12-19 06:04",
+      "duration": "11时51分",
+      "price": 124.0,
+      "priceLabel": "硬座",
+      "seats": [
+       {
+        "seat": "无座",
+        "price": 124.0
+       },
+       {
+        "seat": "硬座",
+        "price": 124.0
+       },
+       {
+        "seat": "硬卧",
+        "price": 230.0
+       },
+       {
+        "seat": "软卧",
+        "price": 351.0
+       }
+      ]
+     },
+     {
+      "kind": "train",
+      "direction": "返程",
+      "no": "G2867",
+      "type": "direct",
+      "from": "重庆西",
+      "to": "昆明南",
+      "depart": "2026-12-18 15:00",
+      "arrive": "2026-12-18 20:20",
+      "duration": "5时20分",
+      "price": 342.0,
+      "priceLabel": "二等座",
+      "seats": [
+       {
+        "seat": "无座",
+        "price": 342.0
+       },
+       {
+        "seat": "二等座",
+        "price": 342.0
+       },
+       {
+        "seat": "一等座",
+        "price": 546.0
+       },
+       {
+        "seat": "特等座",
+        "price": 614.0
+       }
+      ]
+     },
+     {
+      "kind": "train",
+      "direction": "返程",
+      "no": "G2881",
+      "type": "direct",
+      "from": "重庆西",
+      "to": "昆明南",
+      "depart": "2026-12-18 17:31",
+      "arrive": "2026-12-18 22:22",
+      "duration": "4时51分",
+      "price": 342.0,
+      "priceLabel": "二等座",
+      "seats": [
+       {
+        "seat": "无座",
+        "price": 342.0
+       },
+       {
+        "seat": "二等座",
+        "price": 342.0
+       },
+       {
+        "seat": "一等座",
+        "price": 546.0
+       },
+       {
+        "seat": "特等座",
+        "price": 614.0
+       }
+      ]
+     },
+     {
+      "kind": "train",
+      "direction": "返程",
+      "no": "G3471",
+      "type": "direct",
+      "from": "重庆西",
+      "to": "昆明南",
+      "depart": "2026-12-18 15:43",
+      "arrive": "2026-12-18 20:49",
+      "duration": "5时6分",
+      "price": 352.0,
+      "priceLabel": "二等座",
+      "seats": [
+       {
+        "seat": "无座",
+        "price": 352.0
+       },
+       {
+        "seat": "二等座",
+        "price": 352.0
+       },
+       {
+        "seat": "一等座",
+        "price": 580.0
+       },
+       {
+        "seat": "商务座",
+        "price": 1087.0
+       }
+      ]
+     },
+     {
+      "kind": "train",
+      "direction": "返程",
+      "no": "G3473",
+      "type": "direct",
+      "from": "重庆西",
+      "to": "昆明南",
+      "depart": "2026-12-18 16:55",
+      "arrive": "2026-12-18 22:04",
+      "duration": "5时9分",
+      "price": 352.0,
+      "priceLabel": "二等座",
+      "seats": [
+       {
+        "seat": "无座",
+        "price": 352.0
+       },
+       {
+        "seat": "二等座",
+        "price": 352.0
+       },
+       {
+        "seat": "一等座",
+        "price": 580.0
+       },
+       {
+        "seat": "商务座",
+        "price": 1087.0
+       }
+      ]
+     },
+     {
+      "kind": "train",
+      "direction": "返程",
+      "no": "G2891",
+      "type": "direct",
+      "from": "重庆西",
+      "to": "昆明南",
+      "depart": "2026-12-18 17:42",
+      "arrive": "2026-12-18 22:48",
+      "duration": "5时6分",
+      "price": 352.0,
+      "priceLabel": "二等座",
+      "seats": [
+       {
+        "seat": "无座",
+        "price": 352.0
+       },
+       {
+        "seat": "二等座",
+        "price": 352.0
+       },
+       {
+        "seat": "一等座",
+        "price": 580.0
+       },
+       {
+        "seat": "特等座",
+        "price": 653.0
+       }
+      ]
+     },
+     {
+      "kind": "train",
+      "direction": "返程",
+      "no": "G2851",
+      "type": "direct",
+      "from": "重庆西",
+      "to": "昆明南",
+      "depart": "2026-12-18 15:38",
+      "arrive": "2026-12-18 20:35",
+      "duration": "4时57分",
+      "price": 356.0,
+      "priceLabel": "二等座",
+      "seats": [
+       {
+        "seat": "无座",
+        "price": 356.0
+       },
+       {
+        "seat": "二等座",
+        "price": 356.0
+       },
+       {
+        "seat": "一等座",
+        "price": 568.0
+       },
+       {
+        "seat": "商务座",
+        "price": 1173.0
+       }
+      ]
+     },
+     {
+      "kind": "train",
+      "direction": "返程",
+      "no": "G2887",
+      "type": "direct",
+      "from": "重庆西",
+      "to": "昆明南",
+      "depart": "2026-12-18 15:51",
+      "arrive": "2026-12-18 20:44",
+      "duration": "4时53分",
+      "price": 356.0,
+      "priceLabel": "二等座",
+      "seats": [
+       {
+        "seat": "无座",
+        "price": 356.0
+       },
+       {
+        "seat": "二等座",
+        "price": 356.0
+       },
+       {
+        "seat": "一等座",
+        "price": 568.0
+       },
+       {
+        "seat": "商务座",
+        "price": 1084.0
+       }
+      ]
+     },
+     {
+      "kind": "train",
+      "direction": "返程",
+      "no": "G2893",
+      "type": "direct",
+      "from": "重庆西",
+      "to": "昆明南",
+      "depart": "2026-12-18 16:41",
+      "arrive": "2026-12-18 21:53",
+      "duration": "5时12分",
+      "price": 356.0,
+      "priceLabel": "二等座",
+      "seats": [
+       {
+        "seat": "无座",
+        "price": 356.0
+       },
+       {
+        "seat": "二等座",
+        "price": 356.0
+       },
+       {
+        "seat": "一等座",
+        "price": 568.0
+       },
+       {
+        "seat": "商务座",
+        "price": 1084.0
+       }
+      ]
+     },
+     {
+      "kind": "train",
+      "direction": "返程",
+      "no": "G3471",
+      "type": "direct",
+      "from": "重庆北",
+      "to": "昆明南",
+      "depart": "2026-12-18 15:16",
+      "arrive": "2026-12-18 20:49",
+      "duration": "5时33分",
+      "price": 364.0,
+      "priceLabel": "二等座",
+      "seats": [
+       {
+        "seat": "无座",
+        "price": 364.0
+       },
+       {
+        "seat": "二等座",
+        "price": 364.0
+       },
+       {
+        "seat": "一等座",
+        "price": 599.0
+       },
+       {
+        "seat": "商务座",
+        "price": 1123.0
+       }
+      ]
+     },
+     {
+      "kind": "train",
+      "direction": "返程",
+      "no": "G3473",
+      "type": "direct",
+      "from": "重庆北",
+      "to": "昆明南",
+      "depart": "2026-12-18 16:21",
+      "arrive": "2026-12-18 22:04",
+      "duration": "5时43分",
+      "price": 364.0,
+      "priceLabel": "二等座",
+      "seats": [
+       {
+        "seat": "无座",
+        "price": 364.0
+       },
+       {
+        "seat": "二等座",
+        "price": 364.0
+       },
+       {
+        "seat": "一等座",
+        "price": 599.0
+       },
+       {
+        "seat": "商务座",
+        "price": 1123.0
+       }
+      ]
+     },
+     {
+      "kind": "train",
+      "direction": "返程",
+      "no": "G2891",
+      "type": "direct",
+      "from": "重庆北",
+      "to": "昆明南",
+      "depart": "2026-12-18 17:09",
+      "arrive": "2026-12-18 22:48",
+      "duration": "5时39分",
+      "price": 364.0,
+      "priceLabel": "二等座",
+      "seats": [
+       {
+        "seat": "无座",
+        "price": 364.0
+       },
+       {
+        "seat": "二等座",
+        "price": 364.0
+       },
+       {
+        "seat": "一等座",
+        "price": 599.0
+       },
+       {
+        "seat": "特等座",
+        "price": 674.0
+       }
+      ]
+     },
+     {
+      "kind": "train",
+      "direction": "返程",
+      "no": "G2869",
+      "type": "direct",
+      "from": "重庆西",
+      "to": "昆明南",
+      "depart": "2026-12-18 09:11",
+      "arrive": "2026-12-18 14:36",
+      "duration": "5时25分",
+      "price": 369.0,
+      "priceLabel": "二等座",
+      "seats": [
+       {
+        "seat": "无座",
+        "price": 369.0
+       },
+       {
+        "seat": "二等座",
+        "price": 369.0
+       },
+       {
+        "seat": "一等座",
+        "price": 588.0
+       },
+       {
+        "seat": "特等座",
+        "price": 662.0
+       }
+      ]
+     },
+     {
+      "kind": "train",
+      "direction": "返程",
+      "no": "G2871",
+      "type": "direct",
+      "from": "重庆西",
+      "to": "昆明南",
+      "depart": "2026-12-18 07:33",
+      "arrive": "2026-12-18 12:45",
+      "duration": "5时12分",
+      "price": 381.0,
+      "priceLabel": "二等座",
+      "seats": [
+       {
+        "seat": "无座",
+        "price": 381.0
+       },
+       {
+        "seat": "二等座",
+        "price": 381.0
+       },
+       {
+        "seat": "一等座",
+        "price": 609.0
+       },
+       {
+        "seat": "特等座",
+        "price": 685.0
+       }
+      ]
+     },
+     {
+      "kind": "train",
+      "direction": "返程",
+      "no": "G2873",
+      "type": "direct",
+      "from": "重庆西",
+      "to": "昆明南",
+      "depart": "2026-12-18 08:49",
+      "arrive": "2026-12-18 13:58",
+      "duration": "5时9分",
+      "price": 381.0,
+      "priceLabel": "二等座",
+      "seats": [
+       {
+        "seat": "无座",
+        "price": 381.0
+       },
+       {
+        "seat": "二等座",
+        "price": 381.0
+       },
+       {
+        "seat": "一等座",
+        "price": 609.0
+       },
+       {
+        "seat": "特等座",
+        "price": 685.0
+       }
+      ]
+     },
+     {
+      "kind": "train",
+      "direction": "返程",
+      "no": "G2883",
+      "type": "direct",
+      "from": "重庆西",
+      "to": "昆明南",
+      "depart": "2026-12-18 10:00",
+      "arrive": "2026-12-18 14:52",
+      "duration": "4时52分",
+      "price": 381.0,
+      "priceLabel": "二等座",
+      "seats": [
+       {
+        "seat": "无座",
+        "price": 381.0
+       },
+       {
+        "seat": "二等座",
+        "price": 381.0
+       },
+       {
+        "seat": "一等座",
+        "price": 609.0
+       },
+       {
+        "seat": "特等座",
+        "price": 685.0
+       }
+      ]
+     },
+     {
+      "kind": "train",
+      "direction": "返程",
+      "no": "G2885",
+      "type": "direct",
+      "from": "重庆西",
+      "to": "昆明南",
+      "depart": "2026-12-18 11:19",
+      "arrive": "2026-12-18 16:26",
+      "duration": "5时7分",
+      "price": 381.0,
+      "priceLabel": "二等座",
+      "seats": [
+       {
+        "seat": "无座",
+        "price": 381.0
+       },
+       {
+        "seat": "二等座",
+        "price": 381.0
+       },
+       {
+        "seat": "一等座",
+        "price": 609.0
+       },
+       {
+        "seat": "特等座",
+        "price": 685.0
+       }
+      ]
+     },
+     {
+      "kind": "train",
+      "direction": "返程",
+      "no": "G2841",
+      "type": "direct",
+      "from": "重庆西",
+      "to": "昆明",
+      "depart": "2026-12-18 06:41",
+      "arrive": "2026-12-18 11:51",
+      "duration": "5时10分",
+      "price": 385.5,
+      "priceLabel": "二等座",
+      "seats": [
+       {
+        "seat": "无座",
+        "price": 385.5
+       },
+       {
+        "seat": "二等座",
+        "price": 385.5
+       },
+       {
+        "seat": "一等座",
+        "price": 617.0
+       },
+       {
+        "seat": "特等座",
+        "price": 693.5
+       }
+      ]
+     },
+     {
+      "kind": "train",
+      "direction": "返程",
+      "no": "G2849",
+      "type": "direct",
+      "from": "重庆西",
+      "to": "昆明",
+      "depart": "2026-12-18 13:30",
+      "arrive": "2026-12-18 18:33",
+      "duration": "5时3分",
+      "price": 385.5,
+      "priceLabel": "二等座",
+      "seats": [
+       {
+        "seat": "无座",
+        "price": 385.5
+       },
+       {
+        "seat": "二等座",
+        "price": 385.5
+       },
+       {
+        "seat": "一等座",
+        "price": 617.0
+       },
+       {
+        "seat": "特等座",
+        "price": 693.5
+       }
+      ]
+     },
+     {
+      "kind": "train",
+      "direction": "返程",
+      "no": "G2865",
+      "type": "direct",
+      "from": "重庆西",
+      "to": "昆明南",
+      "depart": "2026-12-18 09:06",
+      "arrive": "2026-12-18 15:01",
+      "duration": "5时55分",
+      "price": 495.0,
+      "priceLabel": "二等座",
+      "seats": [
+       {
+        "seat": "无座",
+        "price": 495.0
+       },
+       {
+        "seat": "二等座",
+        "price": 495.0
+       },
+       {
+        "seat": "一等座",
+        "price": 790.0
+       },
+       {
+        "seat": "特等座",
+        "price": 889.0
+       }
+      ]
+     },
+     {
+      "kind": "train",
+      "direction": "返程",
+      "no": "G2865",
+      "type": "direct",
+      "from": "重庆北",
+      "to": "昆明南",
+      "depart": "2026-12-18 08:36",
+      "arrive": "2026-12-18 15:01",
+      "duration": "6时25分",
+      "price": 513.0,
+      "priceLabel": "二等座",
+      "seats": [
+       {
+        "seat": "无座",
+        "price": 513.0
+       },
+       {
+        "seat": "二等座",
+        "price": 513.0
+       },
+       {
+        "seat": "一等座",
+        "price": 820.0
+       },
+       {
+        "seat": "特等座",
+        "price": 922.0
+       }
+      ]
+     }
+    ],
+    "flights": [
+     {
+      "kind": "flight",
+      "direction": "返程",
+      "no": "MU9756",
+      "type": "东航",
+      "from": "江北",
+      "to": "昆明长水",
+      "depart": "2026-12-18 22:20",
+      "arrive": "2026-12-18 23:50",
+      "duration": "1h30m",
+      "price": 440.0,
+      "priceLabel": "含税总价",
+      "basePrice": 310.0,
+      "tax": 130.0,
+      "craft": "73E",
+      "seats": []
+     },
+     {
+      "kind": "flight",
+      "direction": "返程",
+      "no": "MU5796",
+      "type": "东航",
+      "from": "江北",
+      "to": "昆明长水",
+      "depart": "2026-12-18 06:40",
+      "arrive": "2026-12-18 08:15",
+      "duration": "1h35m",
+      "price": 440.0,
+      "priceLabel": "含税总价",
+      "basePrice": 310.0,
+      "tax": 130.0,
+      "craft": "73E",
+      "seats": []
+     },
+     {
+      "kind": "flight",
+      "direction": "返程",
+      "no": "8L9848",
+      "type": "新海航｜祥鹏航空",
+      "from": "江北",
+      "to": "昆明长水",
+      "depart": "2026-12-18 14:15",
+      "arrive": "2026-12-18 15:35",
+      "duration": "1h20m",
+      "price": 450.0,
+      "priceLabel": "含税总价",
+      "basePrice": 320.0,
+      "tax": 130.0,
+      "craft": "32R",
+      "seats": []
+     },
+     {
+      "kind": "flight",
+      "direction": "返程",
+      "no": "3U8284",
+      "type": "川航",
+      "from": "江北",
+      "to": "昆明长水",
+      "depart": "2026-12-18 15:20",
+      "arrive": "2026-12-18 16:50",
+      "duration": "1h30m",
+      "price": 510.0,
+      "priceLabel": "含税总价",
+      "basePrice": 380.0,
+      "tax": 130.0,
+      "craft": "32G",
+      "seats": []
+     },
+     {
+      "kind": "flight",
+      "direction": "返程",
+      "no": "CZ2119",
+      "type": "南航",
+      "from": "江北",
+      "to": "昆明长水",
+      "depart": "2026-12-18 19:35",
+      "arrive": "2026-12-18 21:00",
+      "duration": "1h25m",
+      "price": 520.0,
+      "priceLabel": "含税总价",
+      "basePrice": 390.0,
+      "tax": 130.0,
+      "craft": "329",
+      "seats": []
+     },
+     {
+      "kind": "flight",
+      "direction": "返程",
+      "no": "MU5866",
+      "type": "东航",
+      "from": "江北",
+      "to": "昆明长水",
+      "depart": "2026-12-18 14:35",
+      "arrive": "2026-12-18 16:05",
+      "duration": "1h30m",
+      "price": 590.0,
+      "priceLabel": "含税总价",
+      "basePrice": 460.0,
+      "tax": 130.0,
+      "craft": "73E",
+      "seats": []
+     },
+     {
+      "kind": "flight",
+      "direction": "返程",
+      "no": "MU5864",
+      "type": "东航",
+      "from": "江北",
+      "to": "昆明长水",
+      "depart": "2026-12-18 10:25",
+      "arrive": "2026-12-18 11:55",
+      "duration": "1h30m",
+      "price": 820.0,
+      "priceLabel": "含税总价",
+      "basePrice": 690.0,
+      "tax": 130.0,
+      "craft": "73E",
+      "seats": []
+     },
+     {
+      "kind": "flight",
+      "direction": "返程",
+      "no": "G541B9A",
+      "type": "华夏",
+      "from": "江北",
+      "to": "昆明长水",
+      "depart": "2026-12-18 06:40",
+      "arrive": "2026-12-18 23:20",
+      "duration": "16h40m",
+      "price": 880.0,
+      "priceLabel": "含税总价",
+      "basePrice": 550.0,
+      "tax": 330.0,
+      "craft": "",
+      "seats": []
+     },
+     {
+      "kind": "flight",
+      "direction": "返程",
+      "no": "G511U5J",
+      "type": "华夏",
+      "from": "江北",
+      "to": "昆明长水",
+      "depart": "2026-12-18 06:35",
+      "arrive": "2026-12-18 10:40",
+      "duration": "4h5m",
+      "price": 1070.0,
+      "priceLabel": "含税总价",
+      "basePrice": 860.0,
+      "tax": 210.0,
+      "craft": "",
+      "seats": []
+     },
+     {
+      "kind": "flight",
+      "direction": "返程",
+      "no": "G58538A",
+      "type": "华夏",
+      "from": "江北",
+      "to": "昆明长水",
+      "depart": "2026-12-18 06:35",
+      "arrive": "2026-12-19 01:05",
+      "duration": "18h30m",
+      "price": 1260.0,
+      "priceLabel": "含税总价",
+      "basePrice": 860.0,
+      "tax": 400.0,
+      "craft": "",
+      "seats": []
+     }
+    ]
+   },
+   "sortedBy": "price_asc",
+   "counts": {
+    "trains": 40,
+    "flights": 20
+   }
+  },
+  {
+   "type": "sights",
+   "title": "景点推荐（按推荐指数）",
+   "total": 30,
+   "items": [
+    {
+     "name": "下浩里",
+     "category": "sight",
+     "address": "南滨路与东水门长江大桥交叉口东北角",
+     "location": "106.595746,29.557588",
+     "tel": "",
+     "rating": 4.8,
+     "cost": null,
+     "openTime": "景区08:30-24:00,店铺10:00-24:00,(2026年春节期间景区正常营业)",
+     "tags": "景区",
+     "image": "https://store.is.autonavi.com/showpic/3354fe1f3af12f11452e337ccd006bbd",
+     "imageSource": "amap",
+     "recommendScore": 70.1,
+     "amapId": "B0FFHS7UNC",
+     "ticket": null,
+     "ticketNote": ""
+    },
+    {
+     "name": "人民解放纪念碑",
+     "category": "sight",
+     "address": "邹容路133号",
+     "location": "106.577034,29.557204",
+     "tel": "",
+     "rating": 4.8,
+     "cost": null,
+     "openTime": "",
+     "tags": "纪念馆",
+     "image": "http://store.is.autonavi.com/showpic/3e5c41cec40e35e5675a47a7a326b3f4",
+     "imageSource": "amap",
+     "recommendScore": 70.1,
+     "amapId": "B00170L5D4",
+     "ticket": null,
+     "ticketNote": ""
+    },
+    {
+     "name": "李子坝单轨穿楼观景平台",
+     "category": "sight",
+     "address": "李子坝正街62号(李子坝地铁站1号口步行110米)",
+     "location": "106.537916,29.553629",
+     "tel": "",
+     "rating": 4.8,
+     "cost": null,
+     "openTime": "06:30-23:00",
+     "tags": "观景点",
+     "image": "http://aos-cdn-image.amap.com/sns/ugccomment/07332bed-1d8e-4b26-a5cc-715fa266137d.jpg",
+     "imageSource": "amap",
+     "recommendScore": 70.1,
+     "amapId": "B0FFLH5QFT",
+     "ticket": null,
+     "ticketNote": ""
+    },
+    {
+     "name": "江北嘴江滩公园",
+     "category": "sight",
+     "address": "金沙门路与桂花街交叉口东南120米",
+     "location": "106.575640,29.567497",
+     "tel": "",
+     "rating": 4.8,
+     "cost": null,
+     "openTime": "24小时营业",
+     "tags": "滨江公园",
+     "image": "https://store.is.autonavi.com/showpic/77575fb3b2158c500000004867882273?type=pic",
+     "imageSource": "amap",
+     "recommendScore": 70.1,
+     "amapId": "B0IU1S0WOT",
+     "ticket": null,
+     "ticketNote": ""
+    },
+    {
+     "name": "洪崖洞夜景观景台",
+     "category": "sight",
+     "address": "沧白路88号洪崖洞民俗风貌区11层",
+     "location": "106.579169,29.562321",
+     "tel": "",
+     "rating": 4.8,
+     "cost": null,
+     "openTime": "09:00-23:00",
+     "tags": "景区",
+     "image": "https://store.is.autonavi.com/showpic/7fa7caff6e669a080000009531466884",
+     "imageSource": "amap",
+     "recommendScore": 70.1,
+     "amapId": "B0FFG2D40O",
+     "ticket": null,
+     "ticketNote": ""
+    },
+    {
+     "name": "洪崖洞民俗风貌区",
+     "category": "sight",
+     "address": "嘉陵江滨江路88号(小什字地铁站9号口步行430米)",
+     "location": "106.579027,29.562204",
+     "tel": "",
+     "rating": 4.8,
+     "cost": null,
+     "openTime": "24小时营业",
+     "tags": "4A景区",
+     "image": "http://store.is.autonavi.com/showpic/d69a8d621edd4c1fc967029ac5011785",
+     "imageSource": "amap",
+     "recommendScore": 70.1,
+     "amapId": "B0FFG8V7SH",
+     "ticket": null,
+     "ticketNote": ""
+    },
+    {
+     "name": "重庆云端之眼观景台",
+     "category": "sight",
+     "address": "新华路201号联合国际大厦67楼9号(小什字地铁站5A口旁)",
+     "location": "106.582153,29.557267",
+     "tel": "",
+     "rating": 4.8,
+     "cost": null,
+     "openTime": "9月至12月 周一至周日 09:30-22:30 最晚进入22:00；【520凌空云台】运营时间:每日14:00-22:00对外开放，21:30停止检票入园。 【VIP专区】运营时间:每日9:30-22:00对外开放，21:30停止检票入园。",
+     "tags": "观景点",
+     "image": "http://store.is.autonavi.com/showpic/5c26bbac8bb8b4b3c30bcf2208dfeddc",
+     "imageSource": "amap",
+     "recommendScore": 70.1,
+     "amapId": "B0G0DCBEW5",
+     "ticket": null,
+     "ticketNote": ""
+    },
+    {
+     "name": "重庆十八梯传统风貌区",
+     "category": "sight",
+     "address": "中兴路1号(较场口地铁站出入口旁)",
+     "location": "106.573042,29.551015",
+     "tel": "",
+     "rating": 4.8,
+     "cost": null,
+     "openTime": "24小时营业",
+     "tags": "文物古迹",
+     "image": "https://store.is.autonavi.com/showpic/429b434f68baaba575ad82e5fe2996df",
+     "imageSource": "amap",
+     "recommendScore": 70.1,
+     "amapId": "B0G1XDI8P4",
+     "ticket": null,
+     "ticketNote": ""
+    },
+    {
+     "name": "魁星楼",
+     "category": "sight",
+     "address": "临江门大唐广场17号(临江门地铁站2号口步行220米)",
+     "location": "106.573618,29.560258",
+     "tel": "",
+     "rating": 4.8,
+     "cost": null,
+     "openTime": "24小时营业",
+     "tags": "景区",
+     "image": "https://store.is.autonavi.com/showpic/a97076f9e4979abd0000003334668049?type=pic",
+     "imageSource": "amap",
+     "recommendScore": 70.1,
+     "amapId": "B00170COA9",
+     "ticket": null,
+     "ticketNote": ""
+    },
+    {
+     "name": "龙门浩老街",
+     "category": "sight",
+     "address": "南滨路105号",
+     "location": "106.594746,29.555993",
+     "tel": "",
+     "rating": 4.8,
+     "cost": null,
+     "openTime": "24小时营业",
+     "tags": "景区",
+     "image": "https://store.is.autonavi.com/showpic/3f229bf3a94e28c60000009296372595?type=pic",
+     "imageSource": "amap",
+     "recommendScore": 70.1,
+     "amapId": "B0FFJ0756U",
+     "ticket": null,
+     "ticketNote": ""
+    },
+    {
+     "name": "两江小渡",
+     "category": "sight",
+     "address": "嘉陵江滨江路98号",
+     "location": "106.576551,29.562407",
+     "tel": "",
+     "rating": 4.7,
+     "cost": null,
+     "openTime": "09:00-18:15",
+     "tags": "风景名胜,风景名胜相关,旅游景点",
+     "image": "https://aos-comment.amap.com/B0H0T7PE92/comment/content_media_external_file_100015889_1772322035457_29938779.jpg",
+     "imageSource": "amap",
+     "recommendScore": 68.9,
+     "amapId": "B0H0T7PE92",
+     "ticket": null,
+     "ticketNote": ""
+    },
+    {
+     "name": "十八梯观景台",
+     "category": "sight",
+     "address": "较场口临68-17号",
+     "location": "106.574188,29.552407",
+     "tel": "",
+     "rating": 4.7,
+     "cost": null,
+     "openTime": "24小时营业",
+     "tags": "景区",
+     "image": "https://store.is.autonavi.com/showpic/72b712a3e6db1d110000002240548565?type=pic",
+     "imageSource": "amap",
+     "recommendScore": 68.9,
+     "amapId": "B0LDGAD2XG",
+     "ticket": null,
+     "ticketNote": ""
+    },
+    {
+     "name": "天之椒子",
+     "category": "sight",
+     "address": "步行街11号",
+     "location": "106.531898,29.574418",
+     "tel": "",
+     "rating": 4.7,
+     "cost": null,
+     "openTime": "24小时营业",
+     "tags": "风景名胜,风景名胜,风景名胜",
+     "image": "https://store.is.autonavi.com/showpic/e0242b3b858a362c0000006703394452?type=pic",
+     "imageSource": "amap",
+     "recommendScore": 68.9,
+     "amapId": "B0KB9C59YX",
+     "ticket": null,
+     "ticketNote": ""
+    },
+    {
+     "name": "我在重庆大屏",
+     "category": "sight",
+     "address": "北城天街6号北城天街A馆1F层",
+     "location": "106.533071,29.576559",
+     "tel": "",
+     "rating": 4.7,
+     "cost": null,
+     "openTime": "07:00-22:00",
+     "tags": "风景名胜,风景名胜,风景名胜",
+     "image": "https://store.is.autonavi.com/showpic/6bc70e959e558ac94251626f4d9a2628",
+     "imageSource": "amap",
+     "recommendScore": 68.9,
+     "amapId": "B0K27U98M0",
+     "ticket": null,
+     "ticketNote": ""
+    },
+    {
+     "name": "戴家巷崖壁步道",
+     "category": "sight",
+     "address": "嘉陵江临江路",
+     "location": "106.576617,29.561696",
+     "tel": "",
+     "rating": 4.7,
+     "cost": null,
+     "openTime": "24小时营业",
+     "tags": "步道",
+     "image": "https://store.is.autonavi.com/showpic/4bfa0803733133340000005046516728?type=pic",
+     "imageSource": "amap",
+     "recommendScore": 68.9,
+     "amapId": "B0HBKZPN7C",
+     "ticket": null,
+     "ticketNote": ""
+    },
+    {
+     "name": "洪崖洞-大桥对面拍照打卡点",
+     "category": "sight",
+     "address": "汇川门路6号(大剧院地铁站3-1号口步行440米)",
+     "location": "106.580639,29.568281",
+     "tel": "",
+     "rating": 4.7,
+     "cost": null,
+     "openTime": "24小时营业",
+     "tags": "风景名胜,风景名胜相关,旅游景点",
+     "image": "https://store.is.autonavi.com/showpic/4964fe945113aa9c13349e5f3f37ca9d",
+     "imageSource": "amap",
+     "recommendScore": 68.9,
+     "amapId": "B0L2DN7RGV",
+     "ticket": null,
+     "ticketNote": ""
+    },
+    {
+     "name": "湖广会馆",
+     "category": "sight",
+     "address": "长江滨江路芭蕉园1号",
+     "location": "106.586915,29.557921",
+     "tel": "",
+     "rating": 4.7,
+     "cost": null,
+     "openTime": "09:00-18:00",
+     "tags": "4A景区",
+     "image": "http://store.is.autonavi.com/showpic/b44117b134ac7b1d6dabee5d837c7642",
+     "imageSource": "amap",
+     "recommendScore": 68.9,
+     "amapId": "B0017822LZ",
+     "ticket": null,
+     "ticketNote": ""
+    },
+    {
+     "name": "罗汉寺",
+     "category": "sight",
+     "address": "解放碑街道罗汉寺街7号",
+     "location": "106.581619,29.559756",
+     "tel": "",
+     "rating": 4.7,
+     "cost": null,
+     "openTime": "5月1日至10月7日 08:00-18:00开放 最晚售票17:20 最晚进入17:20；10月8日至4月30日 08:00-17:30开放 最晚售票16:50 最晚进入16:50；法定节假日 08:00-18:00开放 最晚售票17:20 最晚进入17:20关山门前20分钟开始请离,请您有序离寺,合理安排游览时间。具体营业状态以当天开放情况为准",
+     "tags": "寺庙",
+     "image": "https://store.is.autonavi.com/showpic/e79412acaf17d90a0000009372566078?type=pic",
+     "imageSource": "amap",
+     "recommendScore": 68.9,
+     "amapId": "B001702CBC",
+     "ticket": null,
+     "ticketNote": ""
+    },
+    {
+     "name": "老君洞道观",
+     "category": "sight",
+     "address": "南山街道老君坡29号",
+     "location": "106.602082,29.542263",
+     "tel": "",
+     "rating": 4.7,
+     "cost": null,
+     "openTime": "07:30-17:30",
+     "tags": "道观",
+     "image": "http://store.is.autonavi.com/showpic/19632ee5a811c14891aa4b7a51c1657a",
+     "imageSource": "amap",
+     "recommendScore": 68.9,
+     "amapId": "B00178VU7E",
+     "ticket": null,
+     "ticketNote": ""
+    },
+    {
+     "name": "萤火虫港湾猫猫主题公园",
+     "category": "sight",
+     "address": "",
+     "location": "106.535656,29.529260",
+     "tel": "",
+     "rating": 4.7,
+     "cost": null,
+     "openTime": "10:00-20:30",
+     "tags": "主题公园",
+     "image": "https://store.is.autonavi.com/showpic/cb0ace6aeab7130c0000009536752854?type=pic",
+     "imageSource": "amap",
+     "recommendScore": 68.9,
+     "amapId": "B0LB2XLJBR",
+     "ticket": null,
+     "ticketNote": ""
+    },
+    {
+     "name": "长嘉汇弹子石老街",
+     "category": "sight",
+     "address": "泰昌路69号",
+     "location": "106.588015,29.579709",
+     "tel": "",
+     "rating": 4.7,
+     "cost": null,
+     "openTime": "10:00-22:00",
+     "tags": "4A景区",
+     "image": "http://store.is.autonavi.com/showpic/61d46fc3a0ae5f57a17f395bfa250493",
+     "imageSource": "amap",
+     "recommendScore": 68.9,
+     "amapId": "B0FFHCL1T9",
+     "ticket": null,
+     "ticketNote": ""
+    },
+    {
+     "name": "鸿恩寺森林公园",
+     "category": "sight",
+     "address": "鸿恩路",
+     "location": "106.507674,29.568621",
+     "tel": "",
+     "rating": 4.7,
+     "cost": null,
+     "openTime": "06:30-21:30",
+     "tags": "森林公园",
+     "image": "http://store.is.autonavi.com/showpic/1540454edbdb7c2ef00ac985a361cd5b",
+     "imageSource": "amap",
+     "recommendScore": 68.9,
+     "amapId": "B001786RF6",
+     "ticket": null,
+     "ticketNote": ""
+    },
+    {
+     "name": "鹅岭公园",
+     "category": "sight",
+     "address": "鹅岭正街176号(鹅岭地铁站2A口步行360米)",
+     "location": "106.536235,29.549688",
+     "tel": "",
+     "rating": 4.7,
+     "cost": null,
+     "openTime": "06:00-22:00",
+     "tags": "3A景区",
+     "image": "http://store.is.autonavi.com/showpic/e0c2074eb112d71ff3db00d166c5e4e8",
+     "imageSource": "amap",
+     "recommendScore": 68.9,
+     "amapId": "B001701EF7",
+     "ticket": null,
+     "ticketNote": ""
+    },
+    {
+     "name": "黄桷垭老街",
+     "category": "sight",
+     "address": "崇文路12号",
+     "location": "106.602521,29.537306",
+     "tel": "",
+     "rating": 4.7,
+     "cost": null,
+     "openTime": "24小时营业",
+     "tags": "景区",
+     "image": "https://store.is.autonavi.com/showpic/64c9653dd4cd2b564b43f7ce98aca70e",
+     "imageSource": "amap",
+     "recommendScore": 68.9,
+     "amapId": "B0FFKUS9BL",
+     "ticket": null,
+     "ticketNote": ""
+    },
+    {
+     "name": "半山崖线",
+     "category": "sight",
+     "address": "重庆市大坪街道经纬大道与石油路交叉口西北角",
+     "location": "106.519192,29.545296",
+     "tel": "",
+     "rating": 4.6,
+     "cost": null,
+     "openTime": "24小时营业",
+     "tags": "自然风光",
+     "image": "https://store.is.autonavi.com/showpic/1dc5c17cf5ef14a50000002400364687?type=pic",
+     "imageSource": "amap",
+     "recommendScore": 67.7,
+     "amapId": "B0JUPSV7JH",
+     "ticket": null,
+     "ticketNote": ""
+    },
+    {
+     "name": "南滨路钟楼",
+     "category": "sight",
+     "address": "涂山镇南滨路千佛寺旁",
+     "location": "106.591817,29.572515",
+     "tel": "",
+     "rating": 4.6,
+     "cost": null,
+     "openTime": "24小时营业",
+     "tags": "文物古迹",
+     "image": "https://aos-comment.amap.com/B0HBYXIRBB/comment/769D053F_5367_45BA_86EE_2FCE679BFDF2_L0_001_1996_199_1763196013082_96408092.jpg",
+     "imageSource": "amap",
+     "recommendScore": 67.7,
+     "amapId": "B0HBYXIRBB",
+     "ticket": null,
+     "ticketNote": ""
+    },
+    {
+     "name": "山城巷传统风貌区",
+     "category": "sight",
+     "address": "七星岗街道南区路与中兴路交叉口东北50米",
+     "location": "106.568822,29.550114",
+     "tel": "",
+     "rating": 4.6,
+     "cost": null,
+     "openTime": "",
+     "tags": "景区",
+     "image": "https://aos-comment.amap.com/B0FFK7WOXJ/headerImg/36d4b3f7ebccf9a76170d035338642a8_2048_2048_80.jpg",
+     "imageSource": "amap",
+     "recommendScore": 67.7,
+     "amapId": "B0FFK7WOXJ",
+     "ticket": null,
+     "ticketNote": ""
+    },
+    {
+     "name": "江北a~台",
+     "category": "sight",
+     "address": "北滨一路与培唐路交叉口东80米",
+     "location": "106.534738,29.556639",
+     "tel": "",
+     "rating": 4.6,
+     "cost": null,
+     "openTime": "24小时营业",
+     "tags": "风景名胜,风景名胜,风景名胜",
+     "image": "https://aos-comment.amap.com/B0LGBR5UKN/comment/content_media_external_file_207797_ss__1767538759409_48787912.jpg",
+     "imageSource": "amap",
+     "recommendScore": 67.7,
+     "amapId": "B0LGBR5UKN",
+     "ticket": null,
+     "ticketNote": ""
+    },
+    {
+     "name": "重庆南山风景区",
+     "category": "sight",
+     "address": "南山公园路101号",
+     "location": "106.616651,29.557991",
+     "tel": "",
+     "rating": 4.6,
+     "cost": null,
+     "openTime": "24小时营业",
+     "tags": "景区",
+     "image": "http://store.is.autonavi.com/showpic/db371613f7f4d16650995ca4f48fc6c1",
+     "imageSource": "amap",
+     "recommendScore": 67.7,
+     "amapId": "B0FFJHBOYL",
+     "ticket": null,
+     "ticketNote": ""
+    },
+    {
+     "name": "重庆大轰炸遗址群“六·五”隧道惨案遗址",
+     "category": "sight",
+     "address": "较场口87号附4号得意世界1层(较场口地铁站9号口步行150米)",
+     "location": "106.575725,29.553863",
+     "tel": "",
+     "rating": 4.6,
+     "cost": null,
+     "openTime": "10:00-18:00",
+     "tags": "红色景点",
+     "image": "http://store.is.autonavi.com/showpic/c91d59922e9a0c0e80fe814b896b2fef",
+     "imageSource": "amap",
+     "recommendScore": 67.7,
+     "amapId": "B001702FA6",
+     "ticket": null,
+     "ticketNote": ""
+    }
+   ]
+  },
+  {
+   "type": "foods",
+   "title": "餐厅推荐（按推荐指数）",
+   "total": 30,
+   "items": [
+    {
+     "name": "垭口老烧烤",
+     "category": "food",
+     "address": "两江新区江北区五里店街道长新路2号(鲤鱼池地铁站2B口步行80米)",
+     "location": "106.549827,29.572874",
+     "tel": "",
+     "rating": 4.8,
+     "cost": 81.0,
+     "openTime": "17:30-05:00",
+     "tags": "烧烤",
+     "image": "https://store.is.autonavi.com/showpic/dcf16d1af1730f980000002753946752?type=pic",
+     "imageSource": "amap",
+     "recommendScore": 76.1,
+     "amapId": "B0JBO7Q5RB",
+     "ticket": null,
+     "ticketNote": ""
+    },
+    {
+     "name": "北步园火锅村(总店)",
+     "category": "food",
+     "address": "华新街道钢峰村202号",
+     "location": "106.542778,29.569665",
+     "tel": "",
+     "rating": 4.7,
+     "cost": 71.0,
+     "openTime": "10:00-01:00",
+     "tags": "火锅",
+     "image": "https://store.is.autonavi.com/showpic/eba8363e5da88e0c0000002409968941?type=pic",
+     "imageSource": "amap",
+     "recommendScore": 74.9,
+     "amapId": "B0JAO7W3DE",
+     "ticket": null,
+     "ticketNote": ""
+    },
+    {
+     "name": "华一坡蓉姐火锅(总店)",
+     "category": "food",
+     "address": "蓝天幼儿园斜对面",
+     "location": "106.565050,29.558060",
+     "tel": "",
+     "rating": 4.7,
+     "cost": 77.0,
+     "openTime": "09:30-24:00",
+     "tags": "重庆火锅",
+     "image": "https://store.is.autonavi.com/showpic/7217a6441fb7ee430000003036812840?type=pic",
+     "imageSource": "amap",
+     "recommendScore": 74.9,
+     "amapId": "B0IUVSR9ED",
+     "ticket": null,
+     "ticketNote": ""
+    },
+    {
+     "name": "四间火锅(上清寺老重庆店)",
+     "category": "food",
+     "address": "中山三路158号",
+     "location": "106.549245,29.557967",
+     "tel": "",
+     "rating": 4.7,
+     "cost": 86.0,
+     "openTime": "09:30-02:00",
+     "tags": "重庆火锅",
+     "image": "https://aos-comment.amap.com/B0JRJAGILC/comment/5D4E2BBE_391B_4ADC_BFAE_88BF85C23C70_L0_001_2000_1502_1742489034246_08642693.jpg",
+     "imageSource": "amap",
+     "recommendScore": 74.9,
+     "amapId": "B0JRJAGILC",
+     "ticket": null,
+     "ticketNote": ""
+    },
+    {
+     "name": "壹角烧肉(北滨路店)",
+     "category": "food",
+     "address": "两江新区江北区北滨路龙湖星悦荟3区1楼",
+     "location": "106.546648,29.569281",
+     "tel": "",
+     "rating": 4.7,
+     "cost": 122.0,
+     "openTime": "12:00-14:00 17:00-23:00",
+     "tags": "烤肉",
+     "image": "https://aos-comment.amap.com/B0FFHEMSDB/comment/e5861bdff729781e2d440d36f0297853_2048_2048_80.jpg",
+     "imageSource": "amap",
+     "recommendScore": 74.9,
+     "amapId": "B0FFHEMSDB",
+     "ticket": null,
+     "ticketNote": ""
+    },
+    {
+     "name": "猛虎玫瑰·花园餐厅(鎏嘉码头青柠香店)",
+     "category": "food",
+     "address": "北滨一路192号附3号的BLG-25号商铺鎏嘉码头B区",
+     "location": "106.559640,29.570765",
+     "tel": "",
+     "rating": 4.7,
+     "cost": 129.0,
+     "openTime": "11:30-21:00",
+     "tags": "西餐",
+     "image": "http://store.is.autonavi.com/showpic/359b7964cb9174cee2ad07e4aa4e1311",
+     "imageSource": "amap",
+     "recommendScore": 74.9,
+     "amapId": "B0FFJ7VH7B",
+     "ticket": null,
+     "ticketNote": ""
+    },
+    {
+     "name": "纯阳老酒馆·川菜(七星岗店)",
+     "category": "food",
+     "address": "重庆市观音岩中一支路50号",
+     "location": "106.561284,29.554631",
+     "tel": "",
+     "rating": 4.7,
+     "cost": 66.0,
+     "openTime": "11:00-14:00 17:00-21:30",
+     "tags": "川菜",
+     "image": "http://store.is.autonavi.com/showpic/80fd6749f21941cc7d11d2570fd286c1",
+     "imageSource": "amap",
+     "recommendScore": 74.9,
+     "amapId": "B0FFGJN852",
+     "ticket": null,
+     "ticketNote": ""
+    },
+    {
+     "name": "长安厂德明火锅",
+     "category": "food",
+     "address": "五里店街道富强二村2号附1号",
+     "location": "106.546958,29.572422",
+     "tel": "",
+     "rating": 4.7,
+     "cost": 83.0,
+     "openTime": "17:00-23:00 11:00-14:00",
+     "tags": "重庆火锅",
+     "image": "https://aos-comment.amap.com/B0FFH7A2KW/comment/275932c8e35a48e7844200f1cf1700da_2048_2048_80.jpg",
+     "imageSource": "amap",
+     "recommendScore": 74.9,
+     "amapId": "B0FFH7A2KW",
+     "ticket": null,
+     "ticketNote": ""
+    },
+    {
+     "name": "陈胖子火锅(总店)",
+     "category": "food",
+     "address": "七星岗捍卫路32号二楼",
+     "location": "106.561520,29.557001",
+     "tel": "",
+     "rating": 4.7,
+     "cost": 50.0,
+     "openTime": "11:00-23:00 10:30-24:00",
+     "tags": "重庆火锅",
+     "image": "https://store.is.autonavi.com/showpic/bcf039a8065e8e2a0000003769556586?type=pic",
+     "imageSource": "amap",
+     "recommendScore": 74.9,
+     "amapId": "B0KDOZY9WB",
+     "ticket": null,
+     "ticketNote": ""
+    },
+    {
+     "name": "789重庆老火锅(体育路店)",
+     "category": "food",
+     "address": "上清寺街道上大田湾64号附1号",
+     "location": "106.546724,29.556182",
+     "tel": "",
+     "rating": 4.6,
+     "cost": 72.0,
+     "openTime": "10:00-24:00",
+     "tags": "火锅",
+     "image": "https://aos-comment.amap.com/B00178TWDF/comment/0f504e82004a850f3b0b0b417978e88f_2048_2048_80.jpg",
+     "imageSource": "amap",
+     "recommendScore": 73.7,
+     "amapId": "B00178TWDF",
+     "ticket": null,
+     "ticketNote": ""
+    },
+    {
+     "name": "X-厨房(龙湖星悦汇店)",
+     "category": "food",
+     "address": "两江新区江北区北滨一路258号龙湖重庆春森星悦荟6区4F",
+     "location": "106.547495,29.569770",
+     "tel": "",
+     "rating": 4.6,
+     "cost": 119.0,
+     "openTime": "10:00-14:00 16:00-22:00",
+     "tags": "创意菜",
+     "image": "http://store.is.autonavi.com/showpic/4dfb26a5da7da5ede0e05258ed96823c",
+     "imageSource": "amap",
+     "recommendScore": 73.7,
+     "amapId": "B0FFJLTJMI",
+     "ticket": null,
+     "ticketNote": ""
+    },
+    {
+     "name": "五斗米·老字号川菜(上清寺店)",
+     "category": "food",
+     "address": "中山四路1号渝中大厦6层(牛角沱地铁站3号口步行490米)",
+     "location": "106.546644,29.561365",
+     "tel": "",
+     "rating": 4.6,
+     "cost": 60.0,
+     "openTime": "10:00-21:00",
+     "tags": "中餐",
+     "image": "http://store.is.autonavi.com/showpic/e5b50d5aab205003e3ad870e327eb9fa",
+     "imageSource": "amap",
+     "recommendScore": 73.7,
+     "amapId": "B0FFG865I4",
+     "ticket": null,
+     "ticketNote": ""
+    },
+    {
+     "name": "何王氏串串香火锅(两路口总店)",
+     "category": "food",
+     "address": "两路口街道大田湾体育场全民健身中心综合楼",
+     "location": "106.546079,29.555795",
+     "tel": "",
+     "rating": 4.6,
+     "cost": 52.0,
+     "openTime": "11:00-02:00",
+     "tags": "串串香",
+     "image": "https://aos-comment.amap.com/B0K1MDOWJ4/comment/4EDE2B19_6CF0_45EB_87C2_CAC9A5A0C299_L0_001_1280_1707_1735919346210_64019762.jpg",
+     "imageSource": "amap",
+     "recommendScore": 73.7,
+     "amapId": "B0K1MDOWJ4",
+     "ticket": null,
+     "ticketNote": ""
+    },
+    {
+     "name": "佰鸽宴(1​8​0度江景·北滨路店)",
+     "category": "food",
+     "address": "华新街街道北滨一路258号春森星悦荟七区5楼",
+     "location": "106.548379,29.569927",
+     "tel": "",
+     "rating": 4.6,
+     "cost": 100.0,
+     "openTime": "09:00-21:30",
+     "tags": "中餐",
+     "image": "https://aos-comment.amap.com/B0JBHM03D8/comment/0fc83477ba417f9d62f554dde2cb6baa_2048_2048_80.jpg",
+     "imageSource": "amap",
+     "recommendScore": 73.7,
+     "amapId": "B0JBHM03D8",
+     "ticket": null,
+     "ticketNote": ""
+    },
+    {
+     "name": "吊锅耗儿鱼(两路口店)",
+     "category": "food",
+     "address": "两路口上大田湾62号6-1号",
+     "location": "106.546424,29.556068",
+     "tel": "",
+     "rating": 4.6,
+     "cost": 113.0,
+     "openTime": "10:00-22:00",
+     "tags": "鱼火锅",
+     "image": "https://aos-comment.amap.com/B00170L73X/comment/content_media_external_file_3120_1765838817092_03179406.jpg",
+     "imageSource": "amap",
+     "recommendScore": 73.7,
+     "amapId": "B00170L73X",
+     "ticket": null,
+     "ticketNote": ""
+    },
+    {
+     "name": "周掌门江湖菜(北滨一路店)",
+     "category": "food",
+     "address": "北滨1路256号附1号(鲤鱼池地铁站5A口步行360米)",
+     "location": "106.551474,29.570071",
+     "tel": "",
+     "rating": 4.6,
+     "cost": 81.0,
+     "openTime": "10:00-22:00",
+     "tags": "中餐",
+     "image": "https://aos-comment.amap.com/B0HDR7TAOT/comment/470a19daefdfcc24dab6ab4bf7ecda58_2048_2048_80.jpg",
+     "imageSource": "amap",
+     "recommendScore": 73.7,
+     "amapId": "B0HDR7TAOT",
+     "ticket": null,
+     "ticketNote": ""
+    },
+    {
+     "name": "喜洋洋(中山四路店)",
+     "category": "food",
+     "address": "上清寺中山四路79-14号(近曾家岩)",
+     "location": "106.547941,29.564271",
+     "tel": "",
+     "rating": 4.6,
+     "cost": 64.0,
+     "openTime": "11:00-14:00 17:00-21:00",
+     "tags": "川菜",
+     "image": "https://aos-comment.amap.com/B00178UDCO/comment/02116fd238f6efcbd1a639541310a912_2048_2048_80.jpg",
+     "imageSource": "amap",
+     "recommendScore": 73.7,
+     "amapId": "B00178UDCO",
+     "ticket": null,
+     "ticketNote": ""
+    },
+    {
+     "name": "小毛肚老火锅总店",
+     "category": "food",
+     "address": "红球坝39号1-5号",
+     "location": "106.553084,29.558068",
+     "tel": "",
+     "rating": 4.6,
+     "cost": 68.0,
+     "openTime": "10:00-01:00",
+     "tags": "火锅",
+     "image": "https://store.is.autonavi.com/showpic/caa1b94a26e7e0fa0000002769302843?type=pic",
+     "imageSource": "amap",
+     "recommendScore": 73.7,
+     "amapId": "B00170AHP3",
+     "ticket": null,
+     "ticketNote": ""
+    },
+    {
+     "name": "岚火锅(中二路住宅小区店)",
+     "category": "food",
+     "address": "枣子岚垭正街一巷11号(七星岗地铁站3号口步行300米)",
+     "location": "106.557395,29.556537",
+     "tel": "",
+     "rating": 4.6,
+     "cost": 91.0,
+     "openTime": "10:00-22:00",
+     "tags": "重庆火锅",
+     "image": "https://aos-comment.amap.com/B0FFKI30IH/comment/c75fb59c62244d134df42806132ca9cd_2048_2048_80.jpg",
+     "imageSource": "amap",
+     "recommendScore": 73.7,
+     "amapId": "B0FFKI30IH",
+     "ticket": null,
+     "ticketNote": ""
+    },
+    {
+     "name": "手提串串香",
+     "category": "food",
+     "address": "人民支路11号1-2(近建设路)",
+     "location": "106.554732,29.564025",
+     "tel": "",
+     "rating": 4.6,
+     "cost": 63.0,
+     "openTime": "周一至周日10:00-次日02:00",
+     "tags": "火锅",
+     "image": "https://aos-comment.amap.com/B0FFHS70B8/comment/51f59e28b5da51bc767f77897ea11107_2048_2048_80.jpg",
+     "imageSource": "amap",
+     "recommendScore": 73.7,
+     "amapId": "B0FFHS70B8",
+     "ticket": null,
+     "ticketNote": ""
+    },
+    {
+     "name": "林记潮汕牛肉(星悦荟店)",
+     "category": "food",
+     "address": "北滨一路258号龙湖星悦荟5区1层",
+     "location": "106.547038,29.569748",
+     "tel": "",
+     "rating": 4.6,
+     "cost": 114.0,
+     "openTime": "11:00-22:00 10:00-22:00",
+     "tags": "潮汕火锅",
+     "image": "https://store.is.autonavi.com/showpic/a9b843188a6145050000000797238466?type=pic",
+     "imageSource": "amap",
+     "recommendScore": 73.7,
+     "amapId": "B0FFG32W3B",
+     "ticket": null,
+     "ticketNote": ""
+    },
+    {
+     "name": "洞亭火锅(防空洞子老店)",
+     "category": "food",
+     "address": "中山三路149号附1号(两路口地铁站1号口步行470米)",
+     "location": "106.549174,29.556657",
+     "tel": "",
+     "rating": 4.6,
+     "cost": 87.0,
+     "openTime": "10:00-02:00",
+     "tags": "重庆火锅",
+     "image": "http://store.is.autonavi.com/showpic/f8e11e8fcb4e325f96db8670e963fc6c",
+     "imageSource": "amap",
+     "recommendScore": 73.7,
+     "amapId": "B0FFFRGA5T",
+     "ticket": null,
+     "ticketNote": ""
+    },
+    {
+     "name": "洞洞里吃火锅",
+     "category": "food",
+     "address": "南区公园路82号",
+     "location": "106.553728,29.552655",
+     "tel": "",
+     "rating": 4.6,
+     "cost": 70.0,
+     "openTime": "10:00-23:00 10:00-24:00",
+     "tags": "重庆火锅",
+     "image": "https://store.is.autonavi.com/showpic/cfc22bf8cd361df30000003134880548?type=pic",
+     "imageSource": "amap",
+     "recommendScore": 73.7,
+     "amapId": "B0FFLIL5QM",
+     "ticket": null,
+     "ticketNote": ""
+    },
+    {
+     "name": "漫花庭·花胶鸡·创意菜(北滨路店)",
+     "category": "food",
+     "address": "两江新区两江新区江北区北滨一路256龙湖重庆春森星悦荟F1层",
+     "location": "106.545638,29.568991",
+     "tel": "",
+     "rating": 4.6,
+     "cost": 88.0,
+     "openTime": "09:30-22:00",
+     "tags": "创意菜",
+     "image": "https://store.is.autonavi.com/showpic/7a3f7bcddab743fa0000002585178699?type=pic",
+     "imageSource": "amap",
+     "recommendScore": 73.7,
+     "amapId": "B0I2U934WS",
+     "ticket": null,
+     "ticketNote": ""
+    },
+    {
+     "name": "静香源火锅",
+     "category": "food",
+     "address": "观音岩纯阳洞7号(七星岗地铁站2口步行100米)",
+     "location": "106.561082,29.554454",
+     "tel": "",
+     "rating": 4.6,
+     "cost": 39.0,
+     "openTime": "11:00-04:00",
+     "tags": "重庆火锅",
+     "image": "https://store.is.autonavi.com/showpic/39f0964bcae659940000000723430439?type=pic",
+     "imageSource": "amap",
+     "recommendScore": 73.7,
+     "amapId": "B0FFFAJB5G",
+     "ticket": null,
+     "ticketNote": ""
+    },
+    {
+     "name": "一只烧鸡公(大礼堂总店)",
+     "category": "food",
+     "address": "人民路170号2-3(大礼堂地铁站4号口步行160米)",
+     "location": "106.554468,29.563106",
+     "tel": "",
+     "rating": 4.5,
+     "cost": 54.0,
+     "openTime": "10:00-22:00",
+     "tags": "川菜",
+     "image": "http://store.is.autonavi.com/showpic/ed88ccbb6e8555a4d85ddb9c8da2e363",
+     "imageSource": "amap",
+     "recommendScore": 72.5,
+     "amapId": "B0FFHYMEN2",
+     "ticket": null,
+     "ticketNote": ""
+    },
+    {
+     "name": "喜棠私房菜(通泰大厦店)",
+     "category": "food",
+     "address": "人和街28号第6幢第一层(大礼堂地铁站3号口步行280米)",
+     "location": "106.558456,29.562555",
+     "tel": "",
+     "rating": 4.5,
+     "cost": 63.0,
+     "openTime": "10:00-14:00 16:30-21:00",
+     "tags": "私房菜",
+     "image": "https://aos-comment.amap.com/B0KDFX5UBC/comment/202504_23-13013_1745384500192_30455569.jpg",
+     "imageSource": "amap",
+     "recommendScore": 72.5,
+     "amapId": "B0KDFX5UBC",
+     "ticket": null,
+     "ticketNote": ""
+    },
+    {
+     "name": "大溪沟坝坝火锅",
+     "category": "food",
+     "address": "人民路35号(大溪沟地铁站1号口步行390米)",
+     "location": "106.558349,29.563605",
+     "tel": "",
+     "rating": 4.5,
+     "cost": 79.0,
+     "openTime": "11:00-22:30",
+     "tags": "火锅",
+     "image": "https://aos-comment.amap.com/B0FFJV2160/comment/E072F195_C3A0_484E_B02C_DFB1C244D839_L0_001_1280_170_1766546005546_95352121.jpg",
+     "imageSource": "amap",
+     "recommendScore": 72.5,
+     "amapId": "B0FFJV2160",
+     "ticket": null,
+     "ticketNote": ""
+    },
+    {
+     "name": "廖掌柜老火锅",
+     "category": "food",
+     "address": "上清寺路16号(牛角沱地铁站1号口步行410米)",
+     "location": "106.545946,29.559562",
+     "tel": "",
+     "rating": 4.5,
+     "cost": 62.0,
+     "openTime": "09:30-01:30,2026年春节期间 09:30-01:30",
+     "tags": "火锅",
+     "image": "https://aos-comment.amap.com/B0K3GM8DY9/comment/content_media_external_file_100002148_1758862419558_66159713.jpg",
+     "imageSource": "amap",
+     "recommendScore": 72.5,
+     "amapId": "B0K3GM8DY9",
+     "ticket": null,
+     "ticketNote": ""
+    },
+    {
+     "name": "思味鲜蹄花",
+     "category": "food",
+     "address": "渝建村1号(大礼堂地铁站4号口步行170米)",
+     "location": "106.555287,29.563158",
+     "tel": "",
+     "rating": 4.5,
+     "cost": 47.0,
+     "openTime": "09:00-22:30",
+     "tags": "川菜",
+     "image": "https://aos-comment.amap.com/B0K13S2DLC/comment/content_media_external_images_media_100004541_1727595719746_55281042.jpg",
+     "imageSource": "amap",
+     "recommendScore": 72.5,
+     "amapId": "B0K13S2DLC",
+     "ticket": null,
+     "ticketNote": ""
+    }
+   ]
+  },
+  {
+   "type": "hotels",
+   "title": "酒店（MCP 实时报价）",
+   "total": 15,
+   "items": [
+    {
+     "name": "丽呈睿轩酒店(重庆火车北站店)",
+     "hotelId": "1126216",
+     "brand": "Rezen精选",
+     "stars": 3.0,
+     "price": 89.0,
+     "currency": "CNY",
+     "priceNote": "查价成功。4晚总价：356CNY（约89CNY/晚）",
+     "address": "天禧路1号华宇摩天附27号",
+     "distance": "8.9km",
+     "tags": "当地连锁、支持支付宝/微信、支持银联卡、提供家庭房、提供大床房、提供双床房",
+     "amenities": "叫醒服务、洗衣服务、行李寄存、快速入住退房、24小时前台、图书馆、电梯、商务中心",
+     "image": "https://image-cdn.rollinggo.cn/v2/1126216/hotel/default/3/image/0202n1200087lgahnB427.jpg",
+     "images": [
+      "https://image-cdn.rollinggo.cn/v2/1126216/hotel/default/3/image/0202n1200087lgahnB427.jpg"
+     ],
+     "bookingUrl": "https://rollinggo.cn/pages/hotel/detail/index?id=1126216&checkInDate=2026-12-15&checkOutDate=2026-12-19&roomCount=1&adultCount=2&childCount=0&childAgeDetails=&utm_source=0A0TSO",
+     "lng": 106.547813,
+     "lat": 29.613583,
+     "desc": "<p><b>酒店简介描述</b><br/>丽呈睿轩重庆龙头寺火车北站酒店坐落于重庆龙头寺火车北站北广场，地理位置优越、交通便捷，是适合商务出行与旅游打卡的简约商务精品酒店。依托北站完善的交通网络，地铁、公交、出租车多种出行方式齐备，约 30 分钟即可直达解放碑、洪崖洞等城市核心网红景点，轻松玩转山城。 酒店配套丰富，兼"
+    },
+    {
+     "name": "蔚徕酒店(重庆观音桥店)",
+     "hotelId": "1103773",
+     "brand": "",
+     "stars": 3.0,
+     "price": 142.25,
+     "currency": "CNY",
+     "priceNote": "查价成功。4晚总价：569CNY（约142.25CNY/晚）",
+     "address": "建新东路127号鸿程大厦A座",
+     "distance": "4.6km",
+     "tags": "当地连锁、健身房、备有拖鞋、备有热水壶、提供家庭房",
+     "amenities": "叫醒服务、洗衣服务、送餐服务、租车服务、礼宾服务、行李寄存、快速入住退房、代客泊车",
+     "image": "https://image-cdn.rollinggo.cn/v2/1103773/hotel/default/3/image/20040x000000l2nn26621.jpg",
+     "images": [
+      "https://image-cdn.rollinggo.cn/v2/1103773/hotel/default/3/image/20040x000000l2nn26621.jpg"
+     ],
+     "bookingUrl": "https://rollinggo.cn/pages/hotel/detail/index?id=1103773&checkInDate=2026-12-15&checkOutDate=2026-12-19&roomCount=1&adultCount=2&childCount=0&childAgeDetails=&utm_source=0A0TSO",
+     "lng": 106.5414047241211,
+     "lat": 29.573392868041992,
+     "desc": "<p><b>酒店简介描述</b><br/>酒店位于重庆繁华的江北区观音桥步行街商圈，旁边是重庆九五八医院、重庆第十八中学、建新东路公交站，步行约800米到达轻轨3号线、观音桥步行街、北城天街、新世界百货、茂业天地、星光68广场、大融城、新世界百货奥特莱斯等地。步行约600米到达轻轨10号线鲤鱼池站，距离洪崖洞民俗风景区"
+    },
+    {
+     "name": "蔚徕酒店(重庆观音桥轻轨站店)",
+     "hotelId": "1151969",
+     "brand": "CN Lvyue Vyluk",
+     "stars": 3.0,
+     "price": 148.0,
+     "currency": "CNY",
+     "priceNote": "查价成功。4晚总价：592CNY（约148CNY/晚）",
+     "address": "建新西路4号拓展大厦",
+     "distance": "4.0km",
+     "tags": "当地连锁、支持支付宝/微信、支持银联卡、提供大床房、提供双床房",
+     "amenities": "叫醒服务、洗衣服务、租车服务、礼宾服务、行李寄存、外币兑换服务、快速入住退房、班车服务",
+     "image": "https://image-cdn.rollinggo.cn/v2/1151969/hotel/default/3/image/20011b000001al93e17B2.jpg",
+     "images": [
+      "https://image-cdn.rollinggo.cn/v2/1151969/hotel/default/3/image/20011b000001al93e17B2.jpg"
+     ],
+     "bookingUrl": "https://rollinggo.cn/pages/hotel/detail/index?id=1151969&checkInDate=2026-12-15&checkOutDate=2026-12-19&roomCount=1&adultCount=2&childCount=0&childAgeDetails=&utm_source=0A0TSO",
+     "lng": 106.531551,
+     "lat": 29.571925,
+     "desc": "<p><b>酒店简介描述</b><br/>蔚徕酒店(重庆观音桥轻轨站店)位于江北区观音桥步行街核心商圈内，距观音桥轻轨站步行约3分钟；永辉超市、新世纪百货、北城天街、UME国际影院、星光68、大融城环抱其中；周边重庆地道美食荟萃：最火老火锅、山水溶洞火锅、网红大队长火锅、纯阳老酒馆、江北城刀削面等举步即到，颠覆你的味蕾"
+    },
+    {
+     "name": "重庆冉家坝丽呈君顿酒店",
+     "hotelId": "522086",
+     "brand": "",
+     "stars": 4.0,
+     "price": 172.0,
+     "currency": "CNY",
+     "priceNote": "查价成功。4晚总价：688CNY（约172CNY/晚）",
+     "address": "龙山路龙山街道66号",
+     "distance": "5.9km",
+     "tags": "当地连锁、提供会议设施、商务中心、免费WiFi、备有拖鞋、备有热水壶",
+     "amenities": "叫醒服务、行李寄存、快速入住退房、24小时前台、公共音响系统、电梯、会议厅、公共区域监控",
+     "image": "https://image-cdn.rollinggo.cn/v2/522086/hotel/default/14/image/200i1e000001ftd4v6E7A_R_960_660_R5_D.jpg",
+     "images": [
+      "https://image-cdn.rollinggo.cn/v2/522086/hotel/default/14/image/200i1e000001ftd4v6E7A_R_960_660_R5_D.jpg"
+     ],
+     "bookingUrl": "https://rollinggo.cn/pages/hotel/detail/index?id=522086&checkInDate=2026-12-15&checkOutDate=2026-12-19&roomCount=1&adultCount=2&childCount=0&childAgeDetails=&utm_source=0A0TSO",
+     "lng": 106.499625,
+     "lat": 29.590345,
+     "desc": "<p><b>酒店简介描述</b><br/>酒店集客房、餐饮、会议于一体的大型综合型花园酒店。酒店总建筑面积1万平方米，位于重庆市两江新区龙山街道龙山路66号，面向重庆开阔的北部新区。地理位置优越，交通便利，位于轻轨6号线、5号线大龙山站的2A/2B出口，距离观音桥商圈地铁3站，6号线直达解放碑商圈以及悦来国际会展中心！"
+    },
+    {
+     "name": "欢致X酒店(重庆万州万达广场店)",
+     "hotelId": "2351768",
+     "brand": "",
+     "stars": 4.0,
+     "price": 175.0,
+     "currency": "CNY",
+     "priceNote": "查价成功。4晚总价：700CNY（约175CNY/晚）",
+     "address": "北滨大道二段258号阅江卿城27层",
+     "distance": "228.5km",
+     "tags": "当地连锁、户外泳池、健身房、备有拖鞋、备有热水壶",
+     "amenities": "叫醒服务、洗衣服务、送餐服务、租车服务、礼宾服务、行李寄存、快速入住退房、代客泊车",
+     "image": "https://image-cdn.rollinggo.cn/v2/2351768/hotel/default/14/image/1mc5512000szhelne5350_R_960_660_R5_D.jpg",
+     "images": [
+      "https://image-cdn.rollinggo.cn/v2/2351768/hotel/default/14/image/1mc5512000szhelne5350_R_960_660_R5_D.jpg"
+     ],
+     "bookingUrl": "https://rollinggo.cn/pages/hotel/detail/index?id=2351768&checkInDate=2026-12-15&checkOutDate=2026-12-19&roomCount=1&adultCount=2&childCount=0&childAgeDetails=&utm_source=0A0TSO",
+     "lng": 108.38491821289062,
+     "lat": 30.807497024536133,
+     "desc": "<p><b>酒店简介描述</b><br/>欢致X酒店（重庆万州万达广场店）坐落于重庆市万州区北滨大道二段258号阅江卿城27层，地处万州滨江核心地段，紧邻万达广场与万州金街，步行即可抵达西山钟楼、三峡平湖旅游区、酒店楼下就是网红大梯步等城市地标，距万州机场约25分钟、距高铁站车程约20分钟，出行与游玩都极为便捷。 作为"
+    },
+    {
+     "name": "重庆江北机场丽呈华廷酒店",
+     "hotelId": "2411239",
+     "brand": "CN Rezen",
+     "stars": 5.0,
+     "price": 261.5,
+     "currency": "CNY",
+     "priceNote": "查价成功。4晚总价：1,046CNY（约261.5CNY/晚）",
+     "address": "双凤桥街道金航路5号金港国际18幢",
+     "distance": "23.0km",
+     "tags": "当地连锁、提供家庭房、提供大床房、提供双床房",
+     "amenities": "叫醒服务、礼宾服务、行李寄存、快速入住退房、24小时前台、公共音响系统、健身室、电梯",
+     "image": "https://image-cdn.rollinggo.cn/v2/2411239/hotel/default/14/image/0200z12000lvoalo08400_R_960_660_R5_D.jpg",
+     "images": [
+      "https://image-cdn.rollinggo.cn/v2/2411239/hotel/default/14/image/0200z12000lvoalo08400_R_960_660_R5_D.jpg"
+     ],
+     "bookingUrl": "https://rollinggo.cn/pages/hotel/detail/index?id=2411239&checkInDate=2026-12-15&checkOutDate=2026-12-19&roomCount=1&adultCount=2&childCount=0&childAgeDetails=&utm_source=0A0TSO",
+     "lng": 106.633841,
+     "lat": 29.717662,
+     "desc": "<p><b>酒店简介描述</b><br/>丽呈华廷酒店是丽呈集团旗下超高端酒店品牌。 酒店选址城市繁华地段或优质商务出行目的地，拥有住宿、餐饮、娱乐设施等，提供高 端、优质的服务。 阳光品质，价值之选! 重庆丽呈华廷酒店为客人提供最为高雅舒适的 住宿、餐饮及会议服务。酒店包括精致的豪华客房以及尊贵的贵宾楼层、快捷的商务"
+    },
+    {
+     "name": "重庆希尔顿酒店",
+     "hotelId": "112149",
+     "brand": "",
+     "stars": 5.0,
+     "price": 353.0,
+     "currency": "CNY",
+     "priceNote": "查价成功。4晚总价：1,412CNY（约353CNY/晚）",
+     "address": "中山三路139号",
+     "distance": "3.8km",
+     "tags": "当地连锁、室内恒温泳池、健身房、备有拖鞋、备有热水壶、SPA服务",
+     "amenities": "叫醒服务、洗衣服务、送餐服务、礼宾服务、行李寄存、外币兑换服务、快速入住退房、24小时前台",
+     "image": "https://image-cdn.rollinggo.cn/v2/112149/hotel/default/14/image/1mc0c12000hn0y7157BB7_R_960_660_R5_D.jpg",
+     "images": [
+      "https://image-cdn.rollinggo.cn/v2/112149/hotel/default/14/image/1mc0c12000hn0y7157BB7_R_960_660_R5_D.jpg"
+     ],
+     "bookingUrl": "https://rollinggo.cn/pages/hotel/detail/index?id=112149&checkInDate=2026-12-15&checkOutDate=2026-12-19&roomCount=1&adultCount=2&childCount=0&childAgeDetails=&utm_source=0A0TSO",
+     "lng": 106.54950714111328,
+     "lat": 29.555259704589844,
+     "desc": "<p><b>酒店简介描述</b><br/>重庆希尔顿酒店紧邻重庆市政府和中央商务区，洪崖洞、长江索道等著名景点须臾可抵；地处交通枢纽，与城市轨道交通无缝对接，解放碑、观音桥和南坪三大核心购物商圈近在咫尺，机场和动车站一站可达，尽享商务出行便利及餐饮购物乐趣。重庆希尔顿酒店隶属于希尔顿集团，拥有具有装饰艺术风格的客房及套"
+    },
+    {
+     "name": "重庆君豪大饭店",
+     "hotelId": "480197",
+     "brand": "",
+     "stars": 5.0,
+     "price": 355.0,
+     "currency": "CNY",
+     "priceNote": "查价成功。4晚总价：1,420CNY（约355CNY/晚）",
+     "address": "金源路9号",
+     "distance": "2.6km",
+     "tags": "当地连锁、室内恒温泳池、健身房、备有拖鞋、备有热水壶、免费停车场",
+     "amenities": "叫醒服务、洗衣服务、送餐服务、租车服务、礼宾服务、行李寄存、快速入住退房、24小时前台",
+     "image": "https://image-cdn.rollinggo.cn/v2/480197/hotel/default/14/image/200t14000000x3f7a691D_R_960_660_R5_D.jpg",
+     "images": [
+      "https://image-cdn.rollinggo.cn/v2/480197/hotel/default/14/image/200t14000000x3f7a691D_R_960_660_R5_D.jpg"
+     ],
+     "bookingUrl": "https://rollinggo.cn/pages/hotel/detail/index?id=480197&checkInDate=2026-12-15&checkOutDate=2026-12-19&roomCount=1&adultCount=2&childCount=0&childAgeDetails=&utm_source=0A0TSO",
+     "lng": 106.52716064453125,
+     "lat": 29.559289932250977,
+     "desc": "<p><b>酒店简介描述</b><br/>酒店坐落于江北区观音桥步行街商圈，交通便利，依山傍水，自然及人文景观丰富。嘉陵江、北滨路美景尽收眼底，鎏嘉码头美食街近在咫尺，正面远眺李子坝轻轨穿楼网红景点，洪崖洞、磁器口、大剧院等都市旅游热点极速可达，为您和家人的完美旅途增添最美好的记忆。<br>饭店拥有西南地区规模宏大的免"
+    },
+    {
+     "name": "重庆凯宾斯基酒店",
+     "hotelId": "112145",
+     "brand": "凯宾斯基酒店及度假村",
+     "stars": 5.0,
+     "price": 371.75,
+     "currency": "CNY",
+     "priceNote": "查价成功。4晚总价：1,487CNY（约371.75CNY/晚）",
+     "address": "江南大道2号",
+     "distance": "4.5km",
+     "tags": "当地连锁、单体酒店、商务中心、宴会厅、儿童泳池、儿童玩乐设施",
+     "amenities": "叫醒服务、洗衣服务、送餐服务、租车服务、礼宾服务、行李寄存、外币兑换服务、快速入住退房",
+     "image": "https://image-cdn.rollinggo.cn/v2/112145/hotel/default/14/image/200p1g000001gzdj223CC_R_960_660_R5_D.jpg-t",
+     "images": [
+      "https://image-cdn.rollinggo.cn/v2/112145/hotel/default/14/image/200p1g000001gzdj223CC_R_960_660_R5_D.jpg-t"
+     ],
+     "bookingUrl": "https://rollinggo.cn/pages/hotel/detail/index?id=112145&checkInDate=2026-12-15&checkOutDate=2026-12-19&roomCount=1&adultCount=2&childCount=0&childAgeDetails=&utm_source=0A0TSO",
+     "lng": 106.561369,
+     "lat": 29.534982,
+     "desc": "<p><b>酒店简介描述</b><br/>重庆凯宾斯基酒店坐落于长江之滨，地处南岸区南坪核心商圈，毗邻南滨路。步行约5分钟抵达轨道交通3号线工贸站，5站直达观音桥步行街，约7分钟车程抵达解放碑，便捷前往洪崖洞、十八梯、长江索道等热门景点。  酒店拥有豪华客房及套房，尽揽长江美景与璀璨城景。特色餐厅及酒吧汇聚中西佳肴，其"
+    },
+    {
+     "name": "重庆国贸格兰大酒店",
+     "hotelId": "112137",
+     "brand": "",
+     "stars": 5.0,
+     "price": 388.0,
+     "currency": "CNY",
+     "priceNote": "查价成功。4晚总价：1,552CNY（约388CNY/晚）",
+     "address": "青年路66号",
+     "distance": "6.0km",
+     "tags": "单体酒店、商务中心、宴会厅、儿童玩乐设施、可提供婴儿床或围栏、室内恒温泳池",
+     "amenities": "叫醒服务、洗衣服务、租车服务、礼宾服务、行李寄存、快速入住退房、24小时前台、游戏室",
+     "image": "https://image-cdn.rollinggo.cn/v2/112137/hotel/default/14/image/0584k12000sq982552AFC_R_960_660_R5_D.jpg",
+     "images": [
+      "https://image-cdn.rollinggo.cn/v2/112137/hotel/default/14/image/0584k12000sq982552AFC_R_960_660_R5_D.jpg"
+     ],
+     "bookingUrl": "https://rollinggo.cn/pages/hotel/detail/index?id=112137&checkInDate=2026-12-15&checkOutDate=2026-12-19&roomCount=1&adultCount=2&childCount=0&childAgeDetails=&utm_source=0A0TSO",
+     "lng": 106.573796,
+     "lat": 29.5562,
+     "desc": "<p><b>酒店简介描述</b><br/>区位｜立渝中核芯，揽一城风物 雄踞解放碑金融商贸 CBD 腹地，奢店潮铺、清吧食肆错落环围。咫尺解放碑地标，一灯之隔便触城市文脉；洪崖洞、山城巷、十八梯、白象居诸景信步可达，八一美食街巷举步即至。 隔街便是鲁祖庙花市，留存老重庆原生市井烟火；周师兄、佩姐、白乐天一众地道火锅环伺"
+    },
+    {
+     "name": "重庆机场诺富特酒店",
+     "hotelId": "1644174",
+     "brand": "诺富特酒店",
+     "stars": 5.0,
+     "price": 389.25,
+     "currency": "CNY",
+     "priceNote": "查价成功。4晚总价：1,557CNY（约389.25CNY/晚）",
+     "address": "两路街道机场东二路21号",
+     "distance": "22.4km",
+     "tags": "当地连锁、单体酒店、提供家庭房、提供大床房、提供双床房",
+     "amenities": "叫醒服务、洗衣服务、送餐服务、礼宾服务、行李寄存、24小时前台、公共音响系统、游戏室",
+     "image": "https://image-cdn.rollinggo.cn/v2/1644174/hotel/default/14/image/1mc3p12000bwmnlt5F9F2_R_960_660_R5_D.jpg",
+     "images": [
+      "https://image-cdn.rollinggo.cn/v2/1644174/hotel/default/14/image/1mc3p12000bwmnlt5F9F2_R_960_660_R5_D.jpg"
+     ],
+     "bookingUrl": "https://rollinggo.cn/pages/hotel/detail/index?id=1644174&checkInDate=2026-12-15&checkOutDate=2026-12-19&roomCount=1&adultCount=2&childCount=0&childAgeDetails=&utm_source=0A0TSO",
+     "lng": 106.654579,
+     "lat": 29.700073,
+     "desc": "<p><b>酒店简介描述</b><br/>酒店位于渝北区机场东二路21号，紧邻重庆江北国际机场，距T3航站楼步行仅10分钟，距市中心仅20分钟车程。<br>酒店将东方现代高尚生活方式与重庆地标悠久的历史底蕴相互交融，从酒店建筑形态，到墙面浮雕图案，将当地人文风情融合演绎，东方美学于此间张力十足，又收放自如，别具一格的“"
+    },
+    {
+     "name": "Pagoda君亭设计酒店(重庆解放碑洪崖洞店)",
+     "hotelId": "2307107",
+     "brand": "",
+     "stars": 5.0,
+     "price": 528.0,
+     "currency": "CNY",
+     "priceNote": "查价成功。4晚总价：2,112CNY（约528CNY/晚）",
+     "address": "民生路235号附1号",
+     "distance": "5.8km",
+     "tags": "当地连锁、乐园酒店、儿童乐园、健身房、备有拖鞋",
+     "amenities": "叫醒服务、洗衣服务、送餐服务、礼宾服务、行李寄存、快速入住退房、24小时前台、公共音响系统",
+     "image": "https://image-cdn.rollinggo.cn/v2/2307107/hotel/default/14/image/1mc0o12000hy8f85t0453_R_960_660_R5_D.jpg",
+     "images": [
+      "https://image-cdn.rollinggo.cn/v2/2307107/hotel/default/14/image/1mc0o12000hy8f85t0453_R_960_660_R5_D.jpg"
+     ],
+     "bookingUrl": "https://rollinggo.cn/pages/hotel/detail/index?id=2307107&checkInDate=2026-12-15&checkOutDate=2026-12-19&roomCount=1&adultCount=2&childCount=0&childAgeDetails=&utm_source=0A0TSO",
+     "lng": 106.57072448730469,
+     "lat": 29.557050704956055,
+     "desc": "<p><b>酒店简介描述</b><br/>君亭酒店集团立足于中国高端高务和度假，集团旗下拥有三家控股公司“君澜”、“君亭”和“景澜”。包含了君澜大饭店、君澜度假酒店、夜泊君亭、PAG0DA君亭设计酒店、君亭酒店、景澜酒店、景澜青棠等10个品牌。重庆大集Pagoda君亭设计酒店，系君亭酒店集团旗下的高端精选设计酒店杰作。"
+    },
+    {
+     "name": "重庆富力凯悦酒店",
+     "hotelId": "112135",
+     "brand": "",
+     "stars": 5.0,
+     "price": 555.0,
+     "currency": "CNY",
+     "priceNote": "查价成功。4晚总价：2,220CNY（约555CNY/晚）",
+     "address": "北城天街11号",
+     "distance": "5.0km",
+     "tags": "国际连锁、当地连锁、室内恒温泳池、户外泳池、健身房、备有拖鞋",
+     "amenities": "叫醒服务、洗衣服务、送餐服务、租车服务、礼宾服务、行李寄存、外币兑换服务、快速入住退房",
+     "image": "https://image-cdn.rollinggo.cn/v2/112135/hotel/default/14/image/200j11000000r4v181BAA_R_960_660_R5_D.jpg",
+     "images": [
+      "https://image-cdn.rollinggo.cn/v2/112135/hotel/default/14/image/200j11000000r4v181BAA_R_960_660_R5_D.jpg"
+     ],
+     "bookingUrl": "https://rollinggo.cn/pages/hotel/detail/index?id=112135&checkInDate=2026-12-15&checkOutDate=2026-12-19&roomCount=1&adultCount=2&childCount=0&childAgeDetails=&utm_source=0A0TSO",
+     "lng": 106.53564453125,
+     "lat": 29.580219268798828,
+     "desc": "<p><b>酒店简介描述</b><br/>重庆富力凯悦酒店雄踞于时尚繁华的潮流购物中心北城天街，是集办公、商业、餐饮和娱乐为一体的新兴综合体。酒店交通便利，距北仓文创园约5分钟步行距离，距夜生活中心九街约10分钟步行，从酒店到解放碑洪崖洞约10分钟车程。<br>酒店拥有三百余间宽敞舒适的客房及套房，设计时尚典雅，住客在"
+    },
+    {
+     "name": "重庆大都会凯悦酒店",
+     "hotelId": "112167",
+     "brand": "凯悦酒店",
+     "stars": 5.0,
+     "price": 618.0,
+     "currency": "CNY",
+     "priceNote": "查价成功。4晚总价：2,472CNY（约618CNY/晚）",
+     "address": "邹容路68号",
+     "distance": "6.5km",
+     "tags": "国际连锁、当地连锁、单体酒店、商务中心、宴会厅、儿童玩乐设施",
+     "amenities": "叫醒服务、洗衣服务、送餐服务、租车服务、礼宾服务、行李寄存、外币兑换服务、快速入住退房",
+     "image": "https://image-cdn.rollinggo.cn/v2/112167/hotel/default/14/image/1mc0112000iqy3jng6217_R_960_660_R5_D.jpg",
+     "images": [
+      "https://image-cdn.rollinggo.cn/v2/112167/hotel/default/14/image/1mc0112000iqy3jng6217_R_960_660_R5_D.jpg"
+     ],
+     "bookingUrl": "https://rollinggo.cn/pages/hotel/detail/index?id=112167&checkInDate=2026-12-15&checkOutDate=2026-12-19&roomCount=1&adultCount=2&childCount=0&childAgeDetails=&utm_source=0A0TSO",
+     "lng": 106.578666,
+     "lat": 29.556522,
+     "desc": "<p><strong>酒店位置</strong><br>重庆大都会酒店坐落于重庆中心地段，步行前往解放碑步行街只需 3 分钟、前往罗汉寺需 10 分钟。 此酒店距离洪崖洞 0.6 英里（1 公里），距离人民解放纪念碑 1 英里（1.5 公里）。</p><p><strong>客房</strong><br>有 308 间客"
+    },
+    {
+     "name": "重庆雅诗阁来福士服务公寓",
+     "hotelId": "1088711",
+     "brand": "阿斯克阿特",
+     "stars": 5.0,
+     "price": 670.0,
+     "currency": "CNY",
+     "priceNote": "查价成功。4晚总价：2,680CNY（约670CNY/晚）",
+     "address": "接圣街6号",
+     "distance": "7.7km",
+     "tags": "国际连锁、当地连锁、单体酒店、支持支付宝/微信、支持银联卡、提供双床房",
+     "amenities": "叫醒服务、洗衣服务、送餐服务、礼宾服务、行李寄存、快速入住退房、24小时前台、公共音响系统",
+     "image": "https://image-cdn.rollinggo.cn/v2/1088711/hotel/default/14/image/200o1b000001b3l4cC3F5_R_960_660_R5_D.jpg",
+     "images": [
+      "https://image-cdn.rollinggo.cn/v2/1088711/hotel/default/14/image/200o1b000001b3l4cC3F5_R_960_660_R5_D.jpg"
+     ],
+     "bookingUrl": "https://rollinggo.cn/pages/hotel/detail/index?id=1088711&checkInDate=2026-12-15&checkOutDate=2026-12-19&roomCount=1&adultCount=2&childCount=0&childAgeDetails=&utm_source=0A0TSO",
+     "lng": 106.588312,
+     "lat": 29.564785,
+     "desc": "<p><b>酒店简介描述</b><br/>本公寓位于重庆地标性综合体重庆来福士内，如同住客远行的家，为全球商旅人士打造高品质生活体验。公寓地理位置独特，交通便利，步行即可到达解放碑中央商务区，楼下便是朝天门地铁站与巴士交通枢纽中心，可轻松实现地铁、巴士交通的无缝换乘。公寓周边设施完善，诸多知名景点和名胜古迹环绕四周，如"
+    }
+   ]
+  },
+  {
+   "type": "weather",
+   "title": "天气与出行建议",
+   "data": {
+    "available": true,
+    "location": "重庆",
+    "source": "和风天气 · 未来 30 天（和风天气）",
+    "days": [
+     {
+      "date": "2026-12-15",
+      "weekday": "周二",
+      "text_day": "小雨",
+      "text_night": "小雨",
+      "temp_min": "6",
+      "temp_max": "8",
+      "precip": "",
+      "pop": 70,
+      "cloud": 80,
+      "vis": 13.0,
+      "humidity": 90,
+      "uv": "1",
+      "wind": "东风1-3级",
+      "sunrise": "07:40",
+      "sunset": "17:56",
+      "moon_phase": "蛾眉月",
+      "stargazing": {
+       "score": 18,
+       "level": "不适合",
+       "reasons": [
+        "夜间云量约 80%，云层厚",
+        "夜间降水概率约 70%，观星风险高",
+        "能见度约 13 公里",
+        "细月相，月光干扰小",
+        "夜间天气「小雨」"
+       ]
+      },
+      "sunrise_view": {
+       "score": 20,
+       "level": "不适合",
+       "reasons": [
+        "清晨云量约 80%，大概率被云遮",
+        "降水概率约 70%，不宜等日出"
+       ]
+      },
+      "snow_mountain": {
+       "applicable": false,
+       "score": 0,
+       "level": "不涉及",
+       "reasons": [
+        "本次目的地没有雪山，不涉及日照金山"
+       ]
+      }
+     },
+     {
+      "date": "2026-12-16",
+      "weekday": "周三",
+      "text_day": "阴",
+      "text_night": "小雨",
+      "temp_min": "8",
+      "temp_max": "9",
+      "precip": "",
+      "pop": 70,
+      "cloud": 25,
+      "vis": 23.0,
+      "humidity": 78,
+      "uv": "1",
+      "wind": "西风1-3级",
+      "sunrise": "07:41",
+      "sunset": "17:57",
+      "moon_phase": "蛾眉月",
+      "stargazing": {
+       "score": 25,
+       "level": "不适合",
+       "reasons": [
+        "夜间云量约 25%，少云",
+        "夜间降水概率约 70%，观星风险高",
+        "上下弦月，月光干扰中等",
+        "夜间天气「小雨」"
+       ]
+      },
+      "sunrise_view": {
+       "score": 65,
+       "level": "适合",
+       "reasons": [
+        "清晨云量约 25%，见日出概率高",
+        "降水概率约 70%，不宜等日出"
+       ]
+      },
+      "snow_mountain": {
+       "applicable": false,
+       "score": 0,
+       "level": "不涉及",
+       "reasons": [
+        "本次目的地没有雪山，不涉及日照金山"
+       ]
+      }
+     },
+     {
+      "date": "2026-12-17",
+      "weekday": "周四",
+      "text_day": "阴",
+      "text_night": "小雨",
+      "temp_min": "7",
+      "temp_max": "10",
+      "precip": "",
+      "pop": 70,
+      "cloud": 25,
+      "vis": 23.0,
+      "humidity": 84,
+      "uv": "1",
+      "wind": "北风1-3级",
+      "sunrise": "07:42",
+      "sunset": "17:57",
+      "moon_phase": "上弦月",
+      "stargazing": {
+       "score": 25,
+       "level": "不适合",
+       "reasons": [
+        "夜间云量约 25%，少云",
+        "夜间降水概率约 70%，观星风险高",
+        "上下弦月，月光干扰中等",
+        "夜间天气「小雨」"
+       ]
+      },
+      "sunrise_view": {
+       "score": 65,
+       "level": "适合",
+       "reasons": [
+        "清晨云量约 25%，见日出概率高",
+        "降水概率约 70%，不宜等日出"
+       ]
+      },
+      "snow_mountain": {
+       "applicable": false,
+       "score": 0,
+       "level": "不涉及",
+       "reasons": [
+        "本次目的地没有雪山，不涉及日照金山"
+       ]
+      }
+     },
+     {
+      "date": "2026-12-18",
+      "weekday": "周五",
+      "text_day": "小雨",
+      "text_night": "小雨",
+      "temp_min": "5",
+      "temp_max": "8",
+      "precip": "",
+      "pop": 70,
+      "cloud": 64,
+      "vis": 16.0,
+      "humidity": 88,
+      "uv": "1",
+      "wind": "西北风1-3级",
+      "sunrise": "07:42",
+      "sunset": "17:57",
+      "moon_phase": "盈凸月",
+      "stargazing": {
+       "score": 8,
+       "level": "不适合",
+       "reasons": [
+        "夜间云量约 64%，云层厚",
+        "夜间降水概率约 70%，观星风险高",
+        "能见度约 16 公里",
+        "夜间天气「小雨」"
+       ]
+      },
+      "sunrise_view": {
+       "score": 32,
+       "level": "不适合",
+       "reasons": [
+        "清晨云量约 64%，遮挡明显",
+        "降水概率约 70%，不宜等日出"
+       ]
+      },
+      "snow_mountain": {
+       "applicable": false,
+       "score": 0,
+       "level": "不涉及",
+       "reasons": [
+        "本次目的地没有雪山，不涉及日照金山"
+       ]
+      }
+     }
+    ],
+    "window_only": false,
+    "missing_dates": [],
+    "trip_verdict": {
+     "level": "不理想",
+     "summary": "行程内有 4 天天气较差（2026-12-15、2026-12-16、2026-12-17、2026-12-18），建议调整日期或把户外项目改为室内。",
+     "bad_dates": [
+      "2026-12-15",
+      "2026-12-16",
+      "2026-12-17",
+      "2026-12-18"
+     ]
+    },
+    "recommendation": {
+     "available": true,
+     "window": "未来 30 天（和风天气）",
+     "best": [
+      {
+       "date": "2027-01-03",
+       "weekday": "周日",
+       "text_day": "晴",
+       "text_night": "多云",
+       "temp_min": "3",
+       "temp_max": "13",
+       "stargazing": "极佳",
+       "sunrise_view": "极佳",
+       "score": 97
+      },
+      {
+       "date": "2027-01-07",
+       "weekday": "周四",
+       "text_day": "晴间多云",
+       "text_night": "多云",
+       "temp_min": "3",
+       "temp_max": "12",
+       "stargazing": "极佳",
+       "sunrise_view": "极佳",
+       "score": 90
+      },
+      {
+       "date": "2027-01-11",
+       "weekday": "周一",
+       "text_day": "晴间多云",
+       "text_night": "晴",
+       "temp_min": "1",
+       "temp_max": "8",
+       "stargazing": "极佳",
+       "sunrise_view": "极佳",
+       "score": 90
+      }
+     ],
+     "note": ""
+    },
+    "advice": [
+     "实时：雾，10℃，湿度95%",
+     "行程首日 2026-12-15 小雨，6~8℃，东风1-3级。",
+     "当晚观星条件一般：夜间云量约 80%，云层厚；夜间降水概率约 70%，观星风险高。",
+     "日出 07:40，日落 17:56。",
+     "建议避开 2026-12-15、2026-12-16、2026-12-17、2026-12-18，或把这些天安排为室内/交通日。",
+     "更推荐的日期：2027-01-03(周日)、2027-01-07(周四)、2027-01-11(周一)（未来 30 天（和风天气））。"
+    ]
+   }
+  },
+  {
+   "type": "route",
+   "title": "城际路线",
+   "data": {
+    "summary": "高德城际驾车路线：约 841.6 公里，约 9 小时 2 分钟，过路费约 557 元。",
+    "distanceKm": 841.6,
+    "durationMin": "542",
+    "tolls": "557",
+    "taxiCost": ""
+   }
+  }
+ ]
+}

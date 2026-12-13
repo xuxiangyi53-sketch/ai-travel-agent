@@ -12,7 +12,7 @@
 | `judge.py` | OpenAI 兼容接口的裁判跑批（可选，本批没走它） |
 | `build_template.py` | 重新生成模板（改了测试集想重出一份时用） |
 | `results.csv` / `checks.csv` / `judge_results.csv` | 本批台账：30 条耗时与字数、自动检查结果、第二评审逐条打分 |
-| `badcase-regression.csv` | 另一组证据：8 条真实故障回归（现象 / 原因 / 改前 / 改后 / 验证结论与限制），含 1 条未修复、1 条待补测 |
+| `badcase-regression.csv` | 另一组证据：12 条问题记录（8 条线上故障 + 4 条评测发现），字段为现象 / 原因 / 改前 / 改后 / 验证结论与限制，含 5 条未修复、1 条待补测 |
 
 逐条生成的正文（`runs/T01.txt…T30.txt`）与喂给裁判的 `judge_inputs.csv` 因为体积没入库，用 `run_batch.py` + `check_outputs.py` 重跑即可复原。
 
