@@ -16,6 +16,8 @@
 | `check_outputs.py` | 执行 R1–R11 的脚本，`python3 check_outputs.py` 出 `checks_r.csv`；阈值与关键词在文件顶部 |
 | `badcase-regression.csv` | 另一组证据：17 条问题记录（8 条线上故障 + 9 条评测/验证集发现），字段为现象 / 原因 / 改前 / 改后 / 验证结论与限制 |
 | `checks_r_v2.csv` / `checks_r_v3.csv` | 同一批 6 条在 v2、v3 两版的 R1–R11 逐条结果 |
+| `results_v1_first.csv` / `checks_v1.csv` | v1 首轮 30 条的台账（只取每个 ID 第一次成功的记录）与规则检查结果，用来做 v1 → v3 基线 |
+| `results_v7_transport.csv` / `checks_v7_transport.csv` | 含交通补测：10 条 `need_transport=需要`，只判 R2 / R4 |
 | `dify_prompt/system_prompt_v2.txt` | v2 版 SYSTEM 提示词原文（844 字符 / 845 tokens），v3 沿用同一份 |
 | `dify_prompt/judge_prompt_v1.txt` / `judge_prompt_v2.txt` | 裁判两版提示词：v1 只给需求 + 方案；v2 多给「取回数据」并写明一致即视为已核实 |
 | `build_judge_inputs_v2.py` | 从 `outputs/*.json` 的 cards_json 抽证据摘要，生成 `judge_inputs_v2.csv`（gitignored，可重建） |
@@ -188,3 +190,72 @@ EVAL_XLSX=模板_验证集v4.xlsx EVAL_RUNS_DIR=runs_v6_val .venv/bin/python run
 ```
 
 注意：`run_batch.py` 直接打 Dify，测的是**工作流原始输出**；`sanitize_itinerary_text()` 在 Flask 层，所以 T35 那一句在 eval 记录里仍会出现，产品页面上不会。要连这一层一起测，得从 `/api/travel-plan/start` 走。
+
+## v1 vs v3：同一套规则跑两遍（2026-12-13）
+
+「24 条没被弄坏」只能靠 v1 做基线，否则就是空口说。做法是把 v1 首轮的正文（`runs/`）用同一份 `check_outputs.py` 再跑一遍：
+
+```
+python3 - <<'EOF'
+import csv
+rows=list(csv.DictReader(open('results.csv',encoding='utf-8-sig')))
+first={}
+for r in rows: first.setdefault(r['id'],r)      # 每个 ID 只取第一次成功
+...
+EOF
+EVAL_RESULTS=results_v1_first.csv EVAL_RUNS_DIR=runs EVAL_OUTPUTS_DIR=/tmp/empty \
+  EVAL_CHECKS_OUT=checks_v1.csv .venv/bin/python check_outputs.py
+```
+
+| 规则 | v1 | v3 | 说明 |
+|---|---|---|---|
+| R1 | 30/30 | 30/30 | |
+| R3 | 23/23 | 23/23 | 1 天的用例不适用 |
+| R6 | 15/20 | 20/20 | 唯一实质变化 |
+| R11 | 30/30 | 30/30 | |
+| R2/R4/R5/R7/R9/R10 | 无法回算 | 全过 | v1 只存了正文，`outputs/*.json`（cards_json）当时被 `.gitignore` 排除且后来被新版本覆盖，回算不了 |
+
+这是这个评测里唯一一处「诚实但没做全」的地方：卡片类规则的前后对比只能拿 17 条故障表里的逐条记录顶替。
+
+注意 `EVAL_OUTPUTS_DIR` 一定要指到一个空目录，否则脚本会去读新版本留下的 `outputs/*.json`，把 v1 的正文配上 v3 的卡片，结果全是 100%——第一次跑就是这么被污染的，反过来也说明「跑之前先看数据来源」不是客套话。
+
+## 含交通补测（2026-12-13）
+
+主口径 30 条固定 `need_transport=不需要`，交通链路没有任何数字。接口恢复后单独补一批：
+
+```
+EVAL_XLSX=模板_验证集v4.xlsx EVAL_RUNS_DIR=runs_v7_transport \
+EVAL_OUTPUTS_DIR=outputs_v7_transport EVAL_RESULTS=results_v7_transport.csv \
+  .venv/bin/python run_batch.py T01 T02 T03 T04 T05 T06 T07 T21 T22 T23 --rerun
+```
+
+`check_outputs.py` 已改成读 `results.csv` 里的 `need_transport` 列：填「需要」时 R2 要求必须有交通卡，R4 要求 `scope` 覆盖的方向都有车次或航班（往返 = 两个方向都要有）。不带 `--no-transport` 就是真实取值。
+
+结果（2026-12-13）：
+
+| 规则 | 结果 | 备注 |
+|---|---|---|
+| R1 跑通 | 8/10 | T06 杭州→苏州、T21 南京→黄山，两次都报 `Failed to invoke tool tuniu-flight: 503` |
+| R2 结构完整 | 8/8 | 跑通的 8 条都带 `transport` 卡 |
+| R4 往返两向齐 | 8/8 | scope=往返，去程 / 返程都各有车次或航班 |
+
+两次撞 503 的还包括 T07、T22（重跑一次才成功），所以这 10 条里有 4 次是票务工具 503。
+
+**结论不只是「交通能跑」**：景点 / 餐厅 / 酒店 / 天气节点都有兜底，唯独途牛机票节点一挂，整条工作流 `failed`，连正文都没有。这条要单独修（见主 README 第 12 节）。
+
+一个坑：`need_transport` 列在模板里写的是「需要 / 不需要」，第一次跑检查时我按「是 / 否」判断，结果 R4 全判 0——看着像「8 条全错」，其实是脚本口径写错。现在脚本里两种写法都认，这个坑记在这里。
+
+## R7 空转的补丁：T37 远期日期（2026-12-13）
+
+30 条的 `start_date` 全是 2027-01-10，「天气卡有没有诚实标注缺失」这个分支从没被触发。补一条：
+
+| 用例 | 入参 | 结果 |
+|---|---|---|
+| T37 | 昆明 → 大理，3 天，2027-08-02，不需要交通 | 天气卡 `available=true` 但 `missing_dates=[2027-08-02, 2027-08-03, 2027-08-04]`，正文写「天气以出发前一周的预报为准」，R7 通过 |
+
+```
+EVAL_XLSX=模板_验证集v4.xlsx EVAL_RUNS_DIR=runs_v8_wx EVAL_OUTPUTS_DIR=outputs_v8_wx \
+  EVAL_RESULTS=results_v8_wx.csv .venv/bin/python run_batch.py T37 --rerun
+```
+
+这条也顺带说明 R7 的口径：它只查天气卡覆盖与否、有没有标缺失，**不查正文有没有编天气**——T37 正文没有编，但规则本身查不出来。
