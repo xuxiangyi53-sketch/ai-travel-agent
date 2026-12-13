@@ -3830,24 +3830,24 @@ workflow:
           \ str = '', route_duration: str = '', route_tolls: str = '',\n         route_taxi:\
           \ str = '',\n         origin: str = '', destination: str = '', start_date:\
           \ str = '', travel_days: str = '',\n         budget: str = '', companions:\
-          \ str = '', must_visit: str = '') -> dict:\n    sights = _load(sights_json,\
-          \ [])\n    foods = _load(foods_json, [])\n    hotels = _load(hotels_json,\
-          \ [])\n    trans = _load(transport_json, {}) or {}\n    weather = _load(weather_json,\
-          \ {}) or {}\n    route = {}\n    try:\n        dist = float(str(route_distance\
-          \ or 0))\n    except Exception:\n        dist = 0.0\n    if dist > 0:\n\
-          \        route = {'summary': route_summary, 'distanceKm': round(dist, 1),\n\
-          \                 'durationMin': str(route_duration or ''), 'tolls': str(route_tolls\
-          \ or ''),\n                 'taxiCost': str(route_taxi or '')}\n\n    cards\
-          \ = []\n\n    tcard = trans.get('cards') if isinstance(trans, dict) else\
-          \ None\n    if tcard and not tcard.get('empty') and not (\n            isinstance(tcard.get('counts'),\
-          \ dict) and not any(tcard['counts'].values())):\n        cards.append(tcard)\n\
-          \n    cards.append({'type': 'sights', 'title': '景点推荐（按推荐指数）', 'total': len(sights),\
-          \ 'items': sights})\n    cards.append({'type': 'foods', 'title': '餐厅推荐（按推荐指数）',\
-          \ 'total': len(foods), 'items': foods})\n    cards.append({'type': 'hotels',\
-          \ 'title': '酒店（MCP 实时报价）', 'total': len(hotels), 'items': hotels})\n\n \
-          \   if weather:\n        cards.append({'type': 'weather', 'title': '天气与出行建议',\
-          \ 'data': weather})\n    if route:\n        cards.append({'type': 'route',\
-          \ 'title': '城际路线', 'data': route})\n\n    # ---- 硬约束核算（确定性，不交给模型算）----\n\
+          \ str = '', must_visit: str = '',\n         walking_tolerance: str = '')\
+          \ -> dict:\n    sights = _load(sights_json, [])\n    foods = _load(foods_json,\
+          \ [])\n    hotels = _load(hotels_json, [])\n    trans = _load(transport_json,\
+          \ {}) or {}\n    weather = _load(weather_json, {}) or {}\n    route = {}\n\
+          \    try:\n        dist = float(str(route_distance or 0))\n    except Exception:\n\
+          \        dist = 0.0\n    if dist > 0:\n        route = {'summary': route_summary,\
+          \ 'distanceKm': round(dist, 1),\n                 'durationMin': str(route_duration\
+          \ or ''), 'tolls': str(route_tolls or ''),\n                 'taxiCost':\
+          \ str(route_taxi or '')}\n\n    cards = []\n\n    tcard = trans.get('cards')\
+          \ if isinstance(trans, dict) else None\n    if tcard and not tcard.get('empty')\
+          \ and not (\n            isinstance(tcard.get('counts'), dict) and not any(tcard['counts'].values())):\n\
+          \        cards.append(tcard)\n\n    cards.append({'type': 'sights', 'title':\
+          \ '景点推荐（按推荐指数）', 'total': len(sights), 'items': sights})\n    cards.append({'type':\
+          \ 'foods', 'title': '餐厅推荐（按推荐指数）', 'total': len(foods), 'items': foods})\n\
+          \    cards.append({'type': 'hotels', 'title': '酒店（MCP 实时报价）', 'total': len(hotels),\
+          \ 'items': hotels})\n\n    if weather:\n        cards.append({'type': 'weather',\
+          \ 'title': '天气与出行建议', 'data': weather})\n    if route:\n        cards.append({'type':\
+          \ 'route', 'title': '城际路线', 'data': route})\n\n    # ---- 硬约束核算（确定性，不交给模型算）----\n\
           \    def _f(v, d=0.0):\n        try:\n            return float(str(v).replace('元',\
           \ '').replace('人', '').strip())\n        except Exception:\n           \
           \ return d\n\n    SUS = ('演出', '表演', '夜场', '儿童票', '变脸', '套票', '团购', '亲子票')\n\
@@ -3892,10 +3892,39 @@ workflow:
           \ or ''))]\n    if feat_hits:\n        lines.append('- 设施：清单里有 %d 家酒店标注了电梯/无障碍，可点名推荐的有：%s'\n\
           \                     % (len(feat_hits), '、'.join(feat_hits[:5])))\n   \
           \ else:\n        lines.append('- 设施：清单内没有任何酒店标注电梯/无障碍，用户若有这类要求，'\n     \
-          \                '必须写「清单内的酒店都没有标注该条件，建议预订前电话确认」。')\n\n    missing = []\n\
-          \    for label, val in (('出发地', origin), ('目的地', destination),\n       \
-          \                ('出发日期', start_date), ('天数', travel_days), ('同行人数', companions)):\n\
-          \        if not str(val or '').strip():\n            missing.append(label)\n\
+          \                '必须写「清单内的酒店都没有标注该条件，建议预订前电话确认」。')\n\n    # ---- 少走路核算（确定性：算景点间距，给出可执行的步行上限）----\n\
+          \    def _pt(loc):\n        try:\n            a, b = str(loc).split(',')\n\
+          \            return float(a), float(b)\n        except Exception:\n    \
+          \        return None\n\n    def _dist_m(p, q):\n        if not p or not\
+          \ q:\n            return None\n        import math\n        lng1, lat1 =\
+          \ p\n        lng2, lat2 = q\n        r = 6371000.0\n        p1, p2 = math.radians(lat1),\
+          \ math.radians(lat2)\n        dp = p2 - p1\n        dl = math.radians(lng2\
+          \ - lng1)\n        h = math.sin(dp / 2) ** 2 + math.cos(p1) * math.cos(p2)\
+          \ * math.sin(dl / 2) ** 2\n        return 2 * r * math.asin(min(1.0, h **\
+          \ 0.5))\n\n    walk_note = str(walking_tolerance or '').strip()\n    if\
+          \ '少走' in walk_note:\n        geo = [(x.get('name'), _pt(x.get('location')))\
+          \ for x in sights if _pt(x.get('location'))]\n        core = []\n      \
+          \  if geo:\n            core = [geo[0]]\n            while len(core) < min(4,\
+          \ len(geo)):\n                best, bestd = None, None\n               \
+          \ for name, p in geo:\n                    if any(name == c[0] for c in\
+          \ core):\n                        continue\n                    d = min((_dist_m(p,\
+          \ c[1]) or 9e9) for c in core)\n                    if bestd is None or\
+          \ d < bestd:\n                        best, bestd = name, d\n          \
+          \      if best is None or (bestd or 9e9) > 3000:\n                    break\n\
+          \                core.append((best, _pt(dict(geo)[best])))\n        ring\
+          \ = 0\n        for i in range(len(core)):\n            for j in range(i\
+          \ + 1, len(core)):\n                d = _dist_m(core[i][1], core[j][1])\n\
+          \                if d:\n                    ring = max(ring, d)\n      \
+          \  lines.append('- 少走路：本单用户要求**少走路**（可能是老人/腿脚不便）。硬性要求：')\n        lines.append('\
+          \  · 每天景点不超过 2 个；相邻两个景点之间必须写明交通方式与耗时（打车 X 分钟 / 公交 X 站），不得默认步行。')\n     \
+          \   lines.append('  · 全天步行总量控制在 2.5 公里以内；写进每日段落，例如「今日步行约 1.8 公里」。')\n  \
+          \      if core:\n            lines.append('  · 建议主景点（彼此直线距离都在 %.0f 米内，可少折返）：%s。'\n\
+          \                         % (ring or 0, '、'.join(c[0] for c in core)))\n\
+          \        lines.append('  · 大范围景区（如西湖）不得安排环湖步行，写成「坐观光车/游船，园内换乘」。')\n    \
+          \    lines.append('  · 酒店必须是清单里标注电梯/无障碍的那几家，并写明「下车即到门口、无需走长台阶」。')\n\n  \
+          \  missing = []\n    for label, val in (('出发地', origin), ('目的地', destination),\n\
+          \                       ('出发日期', start_date), ('天数', travel_days), ('同行人数',\
+          \ companions)):\n        if not str(val or '').strip():\n            missing.append(label)\n\
           \    if missing:\n        lines.append('- 缺参：%s 为空。正文开头先写一行「假设：……」说明按什么补的、为什么。'\n\
           \                     % '、'.join(missing))\n    wish = [m for m in re.split(r'[,，、;；\\\
           s]+', str(must_visit or '')) if m]\n    if wish:\n        hit = [m for m\
@@ -3924,11 +3953,11 @@ workflow:
           \ days_n),\n        '【景点（含门票价）】', sight_lines or '（无）',\n        '【餐厅（人均价）】',\
           \ food_lines or '（无）',\n        '【酒店（含价格与设施）】', hotel_lines or '（无）',\n\
           \        '【城际交通原始数据】', str(trans_txt),\n        '【天气】', str(weather_txt),\n\
-          \        '【城际路线】', str(route_txt or '（无）'),\n    ])\n    return {'cards_json':\
-          \ json.dumps(payload, ensure_ascii=False), 'cards_digest': digest,\n   \
-          \         'constraint_note': constraint_note,\n            'counts': json.dumps({'sights':\
-          \ len(sights), 'foods': len(foods), 'hotels': len(hotels)},\n          \
-          \                       ensure_ascii=False)}"
+          \        '【城际路线】', str(route_txt or '（无）'),\n        '【走路接受度】', (walk_note\
+          \ or '未填'),\n    ])\n    return {'cards_json': json.dumps(payload, ensure_ascii=False),\
+          \ 'cards_digest': digest,\n            'constraint_note': constraint_note,\n\
+          \            'counts': json.dumps({'sights': len(sights), 'foods': len(foods),\
+          \ 'hotels': len(hotels)},\n                                 ensure_ascii=False)}"
         code_language: python3
         desc: ''
         outputs:
@@ -3944,7 +3973,7 @@ workflow:
           counts:
             children: null
             type: string
-        selected: true
+        selected: false
         title: 生成 cards_json
         type: code
         variables:
@@ -4033,6 +4062,11 @@ workflow:
           - must_visit
           value_type: string
           variable: must_visit
+        - value_selector:
+          - travel_start_v1
+          - walking_tolerance
+          value_type: string
+          variable: walking_tolerance
       height: 52
       id: cards_v1
       position:
@@ -4041,7 +4075,7 @@ workflow:
       positionAbsolute:
         x: 3860
         y: 80
-      selected: true
+      selected: false
       type: custom
       width: 242
       zIndex: 0
@@ -4089,19 +4123,33 @@ workflow:
 
             - 门票价格备注里含“演出、表演、夜场、儿童票、变脸、套票、团购、亲子票”的，不得当作景点门票价，写成“另收费项目”，不计入门票合计。
 
+            - 走路接受度为“少走路”时：每天景点不超过 2 个；相邻景点之间必须写清交通方式与耗时（例如“打车 8 分钟”），不得默认步行；每天写出“今日步行约
+            X 公里”，且不超过 2.5 公里；大范围景区（如西湖）写成“坐观光车/游船、园内换乘”，不安排环湖步行。核算段给出的“建议主景点”与间距直接采用。
 
-            7) 缺参必须声明假设：出发地、目的地、出发日期、天数、同行人数中任何一项为空时，正文开头先写一行“假设：……（以下按此排期）”，说明你补了什么、为什么这样补。不得静默补默认值。
+
+            7) 缺参必须声明假设：出发地、目的地、出发日期、天数、同行人数中任何一项为空时，正文开头先写一行“假设：……（以下按此排期）”，说明你补了什么、为什么这样补。不得静默补默认值。目的地为空时，只能用候选清单里真实出现的城市，不得换成清单外的城市。
 
 
-            8) 不得向用户描述数据获取过程：不要出现“数据中出现”“清单未提供”“其余条目为文本片段”“字段”“接口”“抓取”这类内部措辞。候选偏少就只说“可选的不多”；确实缺某项就直说“这次没拿到
-            X，建议自行确认”，不解释原因。/'
+            8) 不得向用户描述数据获取过程。以下句式一律禁止出现（包括任何同义改写）：
+
+            - “候选景点中夹杂的 JSON…已剔除”“已剔除无效条目”“其余条目为文本片段”
+
+            - “数据中出现”“清单未提供”“字段”“接口”“抓取”“解析失败”“候选不足”
+
+            确实缺某项时只写结果：“这次没拿到 X，建议自行确认”；候选偏少只写“可选的不多”。
+
+            数据本身有问题（例如天气日期与出行日期不一致）时，只写结论：“天气以出发前一周的预报为准，请出发前确认”，不得出现“接口”“API”“数据日期”“返回”这类词，也不解释为什么对不上。
+
+            输出前自检一遍：凡是解释“数据是怎么来的、哪条被丢掉、为什么没有”的句子，整句删除，不要改写保留，也不要解释删除原因。
+
+            '
         - id: user
           role: user
           text: '以下为本次行程的全部可用数据，均由工作流查询得到，请据此排期并写作：
 
 
             {{#cards_v1.cards_digest#}}'
-        selected: false
+        selected: true
         title: 整合每日旅行草案
         type: llm
         vision:
@@ -4114,7 +4162,7 @@ workflow:
       positionAbsolute:
         x: 4240
         y: 80
-      selected: false
+      selected: true
       sourcePosition: right
       targetPosition: left
       type: custom
