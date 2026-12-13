@@ -171,3 +171,20 @@ python3 analyze_judge.py             # 两组一致率
 ```
 
 v1 那轮有 2 条（T09、T27）输出超长被截断，未计入；v2 全部 30 条有效。
+
+## 定向修复复测：T01 内部措辞 / T35 少走路（2026-12-13，#31）
+
+改了 Dify 工作流两处并发布为第 31 版：代码节点 `生成 cards_json` 新增「少走路」核算段（按经纬度算候选景点两两间距、挑 3 公里内紧凑核心区、给出每天 2 个景点与 2.5 公里步行上限），SYSTEM 第 6/8 条同步加「少走路」与「禁句清单 + 输出前自检」。同时 `app.py` 加 `sanitize_itinerary_text()` 兜底：替换「清单未提供」这类措辞、丢掉仍带内部痕迹的行。
+
+| 用例 | 改前 | 改后（两次复跑） |
+|---|---|---|
+| T01 内部措辞 | 正文出现「候选景点中夹杂的 JSON…已剔除」 | 0 命中 / 0 命中 |
+| T35 少走路 | 全文只 2 处「电梯」、无步行量 | 步行量 5–13 处、打车 9–14 处、电梯 2 处、西湖写到观光车/游船；第 1 次复跑残留 1 句「候选清单未提供」，由 `sanitize_itinerary_text()` 清掉 |
+
+复现：
+
+```
+EVAL_XLSX=模板_验证集v4.xlsx EVAL_RUNS_DIR=runs_v6_val .venv/bin/python run_batch.py T01 T35 --no-transport --rerun
+```
+
+注意：`run_batch.py` 直接打 Dify，测的是**工作流原始输出**；`sanitize_itinerary_text()` 在 Flask 层，所以 T35 那一句在 eval 记录里仍会出现，产品页面上不会。要连这一层一起测，得从 `/api/travel-plan/start` 走。

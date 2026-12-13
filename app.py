@@ -567,6 +567,46 @@ def amap_geocode(city, address, api_key):
     return str(geocodes[0].get("location") or ""), ""
 
 
+_INTERNAL_PHRASE_SWAPS = (
+    ("候选清单未提供", "这次没拿到"),
+    ("清单里没有提供", "这次没拿到"),
+    ("清单未提供", "这次没拿到"),
+    ("数据中未出现", "本次没有"),
+    ("其余条目为文本片段", ""),
+    ("已剔除", ""),
+    ("字段", ""),
+    ("接口返回", "查询结果"),
+)
+
+_INTERNAL_LINE_MARKS = ("已剔除", "JSON", "抓取", "解析失败", "候选不足",
+                        "mcp-open", "http-", "openapi")
+
+
+def sanitize_itinerary_text(text):
+    """把正文里解释「数据是怎么来的」的句子去掉。
+
+    工作流偶尔会把「候选清单未提供」「已剔除无效条目」这类内部说明写进正文，
+    用户看到只会觉得系统在解释自己。这里做一次确定性清洗：先替换固定措辞，
+    再整行丢弃仍然带内部痕迹的行（多为「我丢掉了什么」的说明句）。
+    """
+    if not isinstance(text, str) or not text:
+        return text
+    out = []
+    for line in text.split("\n"):
+        clean = line
+        for bad, good in _INTERNAL_PHRASE_SWAPS:
+            if bad in clean:
+                clean = clean.replace(bad, good)
+        clean = clean.replace("，没查到，", "，").replace("，，", "，")
+        stripped = clean.strip()
+        if any(mark in clean for mark in _INTERNAL_LINE_MARKS):
+            continue
+        if stripped in ("-", "*", "：", ":", "，", "。"):
+            continue
+        out.append(clean)
+    return "\n".join(out)
+
+
 def parse_jsonish(value):
     if isinstance(value, (dict, list)):
         return value
@@ -1987,6 +2027,8 @@ def _run_travel_plan(origin, destination, start_date, form, progress=None):
         return ({"error": "Dify 返回中没有 data.outputs。", "detail": payload}), 502
     if not isinstance(outputs, dict):
         return ({"error": "Dify 的 data.outputs 格式不是对象。", "detail": outputs}), 502
+    if isinstance(outputs.get("itinerary_text"), str):
+        outputs["itinerary_text"] = sanitize_itinerary_text(outputs["itinerary_text"])
     # 新版工作流把全部结构化结果压进一张 cards_json（version 2.0）：
     # transport / sights / foods / hotels / weather / route 六类卡片。
     # 原样解析后透传给页面，页面按卡片渲染；解析失败不影响老的 display_plan 路径。
