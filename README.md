@@ -131,7 +131,7 @@ sequenceDiagram
 | 工具 | 接入方式 | 节点数 | 入参 | 失败模式 | 降级 |
 |---|---|---|---|---|---|
 | 高德 Web 服务 | HTTP 请求节点（`restapi.amap.com`） | 7（地理编码 ×2、POI 搜索 ×4、驾车路线 ×1） | 城市、关键词、起终点经纬度 | `INVALID_USER_KEY`、日配额超限 | 该源返回空，行程缺地图与周边数据，不编造 |
-| 美团旅游开放接口 | HTTP 请求节点，POST `mcp-open-cater.meituan.com/v1/api/voyage/openapi/query` | 2（景点、美食） | 城市、关键词、日期 | 并发触发 429；单次超 150 秒 | 重试 2 次 + `default-value` 兜底；结果只用来给高德 POI 排序补图 |
+| 美团旅游开放接口 | HTTP 请求节点，POST `mcp-open-cater.meituan.com/v1/api/voyage/openapi/query` | 2（景点、美食） | 城市、关键词、日期 | 并发触发 429；单次超 150 秒 | 重试 2 次 + `default-value` 兜底；与高德条目相似度 ≥0.72 时只用于排序补图，<0.72 的作为独立条目并入（推荐指数固定 55，备注「美团推荐（高德未收录图片）」） |
 | 和风天气 | HTTP 请求节点（`QW_BASE` 环境变量换域名） | 2（实时、30 天预报） | 经纬度 | 无数据 / 配额 | `weather.available=false`，前端隐藏天气卡 |
 | 途牛火车票 | MCP（`tuniu-train.searchLowestPriceTrain`） | 2（去程、返程） | 出发/到达城市、日期 | 偶发 503；无对应车次时也会报错 | `default-value`（`text` 空、`json` 空数组）：节点报错不中断，正文与累计费用按「本次未查询城际交通」降级（BC18，2026-12-14 修） |
 | 途牛机票 | MCP（`tuniu-flight.searchLowestPriceFlight`） | 2（去程、返程） | 同上 | 短途无航线 / 偶发 503，报 `Error during cleanup: 503` | 同上，`default-value` 兜底 |
