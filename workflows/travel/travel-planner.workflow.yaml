@@ -3864,40 +3864,61 @@ workflow:
           \ 'items': hotels})\n\n    if weather:\n        cards.append({'type': 'weather',\
           \ 'title': '天气与出行建议', 'data': weather})\n    if route:\n        cards.append({'type':\
           \ 'route', 'title': '城际路线', 'data': route})\n\n    # ---- 硬约束核算（确定性，不交给模型算）----\n\
-          \    def _f(v, d=0.0):\n        try:\n            return float(str(v).replace('元',\
-          \ '').replace('人', '').strip())\n        except Exception:\n           \
-          \ return d\n\n    _CN = {'一': 1, '二': 2, '两': 2, '三': 3, '四': 4, '五': 5,\
-          \ '六': 6, '七': 7, '八': 8, '九': 9, '十': 10}\n    _PAX_WORDS = (('情侣', 2),\
-          \ ('夫妻', 2), ('两口子', 2), ('独自', 1), ('一个人', 1), ('单人', 1),\n           \
-          \       ('一家三口', 3), ('三口之家', 3), ('一家四口', 4), ('一家五口', 5))\n\n    def _pax(v):\n\
-          \        \"\"\"同行人数：阿拉伯数字+N人/位 → 中文数字+N人/位/口 → 小词表；识别不出返回 (None, False)，不静默补默认值。\"\
-          \"\"\n        t = str(v or '')\n        m = re.search(r'(\\d+)\\s*[人位]',\
-          \ t)\n        if m:\n            return int(m.group(1)), True\n        for\
-          \ w, n in _PAX_WORDS:\n            if w in t:\n                return n,\
-          \ True\n        m = re.search(r'([一二两三四五六七八九十])\\s*[人位口]', t)\n        if\
-          \ m:\n            return _CN.get(m.group(1)), True\n        return None,\
-          \ False\n\n    SUS = ('演出', '表演', '夜场', '儿童票', '变脸', '套票', '团购', '亲子票')\n\
-          \    days_n = max(1, int(_f(travel_days, 3)))\n    nights = max(0, days_n\
-          \ - 1)\n    pax_raw = str(companions or '')\n    pax, pax_ok = _pax(pax_raw)\n\
-          \    pax = max(1, int(pax or 2))\n    budget_n = _f(budget, 0)\n    rooms\
-          \ = (pax + 1) // 2\n\n    def _clean(name):\n        n = str(name or '').strip()\n\
-          \        bad = ('{', '}', '获取', '平台', '升级', '美团旅行', 'Skill', 'http')\n \
-          \       return 2 <= len(n) <= 18 and not any(b in n for b in bad)\n\n  \
-          \  picks = [x for x in sights[:8] if _clean(x.get('name'))\n           \
-          \  and not any(w in str(x.get('ticketNote') or '') for w in SUS)]\n    ticket_total\
-          \ = sum(_f(x.get('ticket'), 0) for x in picks) * pax\n    extra = [x.get('name')\
-          \ for x in sights[:6]\n             if any(w in str(x.get('ticketNote')\
-          \ or '') for w in SUS)]\n\n    costs = sorted(_f(f.get('cost'), 0) for f\
-          \ in foods if _f(f.get('cost'), 0) > 0)\n    meal_pick = costs[len(costs)\
-          \ // 2] if costs else 90.0\n    meal_total = meal_pick * 2 * days_n * pax\n\
-          \n    hp = sorted(_f(h.get('price'), 0) for h in hotels if _f(h.get('price'),\
-          \ 0) > 0)\n    hotel_pick = hp[0] if hp else 300.0\n    hotel_total = hotel_pick\
-          \ * nights * rooms\n\n    local_total = 60.0 * pax * days_n\n    grand =\
-          \ ticket_total + meal_total + hotel_total + local_total\n    gap = budget_n\
-          \ - grand\n\n    lines = ['【硬约束核算：以下数字由代码算出，正文必须直接采用，不得自行重算或改动】',\n    \
-          \         '预算口径：%d 人、%d 天 %d 晚、%d 间房' % (pax, days_n, nights, rooms),\n\
-          \             ] + ([] if pax_ok else ['同行人数未识别（原文：%s），预算按 %d 人估算，正文须如实说明这一假设'\
-          \ % (pax_raw or '未填', pax)]) + [\n             '- 门票合计：约 %d 元（%s）' % (round(ticket_total),\n\
+          \    _CN = {'一': 1, '二': 2, '两': 2, '三': 3, '四': 4, '五': 5, '六': 6, '七':\
+          \ 7, '八': 8, '九': 9, '十': 10}\n    _PAX_WORDS = (('情侣', 2), ('夫妻', 2), ('两口子',\
+          \ 2), ('独自', 1), ('一个人', 1), ('单人', 1),\n                  ('一家三口', 3),\
+          \ ('三口之家', 3), ('一家四口', 4), ('一家五口', 5))\n\n    def _num(v):\n        \"\
+          \"\"用户入参里的数值（预算、天数）：返回 (数值 or None, 口径说明 or '')。\n\n        认 「3000」「3000\
+          \ 元以内」「每人 1500」「2 万」「3000-4000」这类写法；\n        识别不出就返回 None，由调用方在核算段显式声明，不静默落回默认值。\n\
+          \        \"\"\"\n        t = str(v or '').strip()\n        if not t:\n \
+          \           return None, ''\n        t2 = t.replace(',', '').replace('，',\
+          \ '')\n        nums = [float(x) for x in re.findall(r'\\d+(?:\\.\\d+)?',\
+          \ t2)]\n        if not nums:\n            return None, ''\n        val,\
+          \ note = nums[0], ''\n        if len(nums) >= 2 and re.search(r'\\d\\s*[-~到至]\\\
+          s*\\d', t2):\n            val, note = max(nums[:2]), '原文是区间，按上限'\n     \
+          \   if re.search(r'[万wW]', t2):\n            val *= 10000\n            note\
+          \ = (note + '，按万元折算') if note else '按万元折算'\n        if '每人' in t2 or '/人'\
+          \ in t2:\n            note = (note + '，原文是每人') if note else '原文是每人'\n  \
+          \      return val, note\n\n    def _pax(v):\n        \"\"\"同行人数：阿拉伯数字+N人/位\
+          \ → 中文数字+N人/位/口 → 小词表；识别不出返回 (None, False)，不静默补默认值。\"\"\"\n        t = str(v\
+          \ or '')\n        m = re.search(r'(\\d+)\\s*[人位]', t)\n        if m:\n \
+          \           return int(m.group(1)), True\n        for w, n in _PAX_WORDS:\n\
+          \            if w in t:\n                return n, True\n        m = re.search(r'([一二两三四五六七八九十])\\\
+          s*个?\\s*[人位口]', t)\n        if m:\n            return _CN.get(m.group(1)),\
+          \ True\n        return None, False\n\n    def _f(v, d=0.0):\n        \"\"\
+          \"上游数据单元格里的单值（票价、人均、房价）：解析不出就用默认值。\n\n        这些是接口返回的字段，不是用户入参；用户入参（预算、天数、人数）走\
+          \ _num / _pax，解析不出必须显式声明。\n        \"\"\"\n        try:\n            return\
+          \ float(str(v).replace('元', '').replace('人', '').replace(',', '').strip())\n\
+          \        except Exception:\n            return d\n\n    SUS = ('演出', '表演',\
+          \ '夜场', '儿童票', '变脸', '套票', '团购', '亲子票')\n    days_v, days_note = _num(travel_days)\n\
+          \    days_ok = days_v is not None\n    days_n = max(1, int(days_v or 3))\n\
+          \    nights = max(0, days_n - 1)\n    pax_raw = str(companions or '')\n\
+          \    pax, pax_ok = _pax(pax_raw)\n    pax = max(1, int(pax or 2))\n    budget_v,\
+          \ budget_note = _num(budget)\n    budget_ok = budget_v is not None\n   \
+          \ budget_n = float(budget_v or 0)\n    rooms = (pax + 1) // 2\n\n    def\
+          \ _clean(name):\n        n = str(name or '').strip()\n        bad = ('{',\
+          \ '}', '获取', '平台', '升级', '美团旅行', 'Skill', 'http')\n        return 2 <= len(n)\
+          \ <= 18 and not any(b in n for b in bad)\n\n    picks = [x for x in sights[:8]\
+          \ if _clean(x.get('name'))\n             and not any(w in str(x.get('ticketNote')\
+          \ or '') for w in SUS)]\n    ticket_total = sum(_f(x.get('ticket'), 0) for\
+          \ x in picks) * pax\n    extra = [x.get('name') for x in sights[:6]\n  \
+          \           if any(w in str(x.get('ticketNote') or '') for w in SUS)]\n\n\
+          \    costs = sorted(_f(f.get('cost'), 0) for f in foods if _f(f.get('cost'),\
+          \ 0) > 0)\n    meal_pick = costs[len(costs) // 2] if costs else 90.0\n \
+          \   meal_total = meal_pick * 2 * days_n * pax\n\n    hp = sorted(_f(h.get('price'),\
+          \ 0) for h in hotels if _f(h.get('price'), 0) > 0)\n    hotel_pick = hp[0]\
+          \ if hp else 300.0\n    hotel_total = hotel_pick * nights * rooms\n\n  \
+          \  local_total = 60.0 * pax * days_n\n    grand = ticket_total + meal_total\
+          \ + hotel_total + local_total\n    gap = budget_n - grand\n\n    notes =\
+          \ []\n    if not pax_ok:\n        notes.append('同行人数未识别（原文：%s），预算按 %d 人估算，正文须如实说明这一假设'\
+          \ % (pax_raw or '未填', pax))\n    if not days_ok:\n        notes.append('出行天数未识别（原文：%s），按\
+          \ %d 天 %d 晚估算，正文须如实说明这一假设'\n                     % (travel_days or '未填',\
+          \ days_n, nights))\n    if budget_note:\n        notes.append('预算原文「%s」按\
+          \ %d 元核算（%s），正文须写明这个口径' % (budget, round(budget_n), budget_note))\n    elif\
+          \ not budget_ok:\n        notes.append('预算未识别（原文：%s），本单不按预算核算，正文须说明没有采用预算上限的假设'\n\
+          \                     % (budget or '未填'))\n\n    lines = ['【硬约束核算：以下数字由代码算出，正文必须直接采用，不得自行重算或改动】',\n\
+          \             '预算口径：%d 人、%d 天 %d 晚、%d 间房' % (pax, days_n, nights, rooms)]\
+          \ + notes + [\n             '- 门票合计：约 %d 元（%s）' % (round(ticket_total),\n\
           \                                            '、'.join('%s %g 元' % (x.get('name',\
           \ ''), _f(x.get('ticket')))\n                                          \
           \           for x in picks if _f(x.get('ticket'), 0) > 0)\n            \
