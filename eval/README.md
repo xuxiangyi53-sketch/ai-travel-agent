@@ -454,7 +454,7 @@ EVAL_RESULTS=results_round2_transport.csv \
 | 跑通 | **43/43**（T01–T43），单条 71–361.5 秒，中位 98 秒、均值 137 秒，累计 98.1 分钟（1 小时 38 分） |
 | 口径 | `--no-transport`、`start_date` 仍是 2027-01-10、模板=`模板_验证集v4.xlsx` |
 | 过程中断 | 上午两次出境链路中断（`api.dify.ai` 000 / `SSLError`，`baidu.com` 同时 200），断的时段请求 0 秒失败、没进 Dify；下午网络恢复后一条条续跑补齐。日志 `run_v11_32_r1.log`、`resume_32.log`、`drive_32.log` 留本机（`.log` 未入库） |
-| Dify 侧故障 | T01 / T14 / T25 各撞到一次 `Request to Plugin Daemon Service failed-500`，卡 900 秒以上才报错；重跑均通过（T25 第二次 71 秒）。900 秒是脚本的 `EVAL_TIMEOUT`，网页端读超时是 180 秒、返回 504，不会白屏（见主 README 第 8 节） |
+| Dify 侧故障 | T01 / T14 / T25 各撞到一次 `Request to Plugin Daemon Service failed-500`，卡 900 秒以上才报错；重跑均通过（T25 第二次 71 秒）。900 秒是脚本的 `EVAL_TIMEOUT`；网页端主路径是 job 队列 + SSE，读超时 720 秒、流截止 600 秒，期间照常推节点进度，老同步接口才是 180 秒 504（见主 README 第 8 节） |
 
 **规则（脚本 v4.2 冻结，跑的过程中没改）**
 
