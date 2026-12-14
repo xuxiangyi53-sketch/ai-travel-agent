@@ -39,7 +39,7 @@ _TRAVEL_SLOTS = threading.BoundedSemaphore(max(1, TRAVEL_MAX_CONCURRENT))
 _RATE_LOCK = threading.Lock()
 _RATE_BUCKETS = {}
 _CACHE_LOCK = threading.Lock()
-_CACHE_DIR = os.path.join(os.path.dirname(os.path.abspath(__file__)), "static", "cache")
+_CACHE_DIR = os.path.join(os.path.dirname(os.path.abspath(__file__)), "runtime", "cache")   # 不放 static/ 下：static 是公开静态目录，缓存含完整行程
 
 
 def _client_ip():

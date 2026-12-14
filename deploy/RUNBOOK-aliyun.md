@@ -141,7 +141,7 @@ docker compose up -d --build      # 改了代码后重建
 docker compose ps                 # 看状态
 
 # 磁盘（AI 配图缓存会增长）
-du -sh static/generated static/cache
+du -sh static/generated runtime/cache
 find static/generated -type f -mtime +30 -delete   # 清理 30 天前的图
 ```
 

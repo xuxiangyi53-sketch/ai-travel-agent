@@ -6,7 +6,7 @@
 |---|---|---|
 | 生成一次行程 | **100–150 秒** | 不能用 Serverless（Vercel/Netlify 会 10–60 秒超时） |
 | 内存占用 | < 300 MB | 1 核 512 MB 起步就够 |
-| 需要持久化 | `static/generated`（AI 配图缓存）、`static/cache`（行程缓存） | 用卷挂载，或接受重启后重建 |
+| 需要持久化 | `static/generated`（AI 配图缓存）、`runtime/cache`（行程缓存，故意不放在 static 下） | 用卷挂载，或接受重启后重建 |
 | 出网依赖 | Dify Cloud、高德 Web 服务、和风天气 | 服务器需能访问这些公网接口 |
 | 无需数据库 | — | 状态都在内存 + 磁盘缓存 |
 

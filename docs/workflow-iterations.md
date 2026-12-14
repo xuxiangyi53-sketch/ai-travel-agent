@@ -42,4 +42,4 @@
 2. **优化输入不等于优化端到端**。v2 token 降了 96%，端到端反而没快——瓶颈在模型推理，不在数据量。
 3. **失败要能被说出来**。v3 之前所有失败都是 502，这一类"看不见的失败"最容易拖住排查。
 
-完整的前后对照文字见 [`eval/badcase-regression.csv`](../eval/badcase-regression.csv)（18 条，含已修复、未修复与待补测的）。
+完整的前后对照文字见 [`eval/badcase-regression.csv`](../eval/badcase-regression.csv)（19 条，含已修复、未修复与待补测的）。
