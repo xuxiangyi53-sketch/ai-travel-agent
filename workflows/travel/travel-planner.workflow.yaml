@@ -10,7 +10,7 @@ dependencies:
 - current_identifier: null
   type: marketplace
   value:
-    marketplace_plugin_unique_identifier: langgenius/openai_api_compatible:0.0.87@f91aff12eb99ddf7a35c82403f25f086fd65391914c3f5d48ce6f702bc7274ef
+    marketplace_plugin_unique_identifier: langgenius/openai_api_compatible:0.0.89@39464ee3a25f4f446374040655ae35146f4236504f9813b11e55ca4fefc3178f
     version: null
 kind: app
 site:
@@ -1148,7 +1148,7 @@ workflow:
           required: true
           type: select
           variable: transport_scope
-      height: 395
+      height: 397
       id: travel_start_v1
       position:
         x: 60
@@ -1160,7 +1160,7 @@ workflow:
       sourcePosition: right
       targetPosition: left
       type: custom
-      width: 242
+      width: 243
       zIndex: 0
     - data:
         code: "import json\n\ndef main(body: str) -> dict:\n    try:\n        data\
@@ -1205,7 +1205,7 @@ workflow:
           - body
           value_type: string
           variable: body
-      height: 52
+      height: 51
       id: route_summary_v1
       position:
         x: 2340
@@ -1215,7 +1215,7 @@ workflow:
         y: 280
       selected: false
       type: custom
-      width: 242
+      width: 241
       zIndex: 0
     - data:
         code: "def main(origin_city: str, destination_city: str, must_visit: str)\
@@ -1253,7 +1253,7 @@ workflow:
           - must_visit
           value_type: string
           variable: must_visit
-      height: 52
+      height: 51
       id: travel_route_inputs_v1
       position:
         x: 440
@@ -1265,7 +1265,7 @@ workflow:
       sourcePosition: right
       targetPosition: left
       type: custom
-      width: 242
+      width: 241
       zIndex: 0
     - data:
         authorization:
@@ -1299,7 +1299,7 @@ workflow:
         type: http-request
         url: https://restapi.amap.com/v3/geocode/geo
         variables: []
-      height: 137
+      height: 136
       id: travel_geocode_origin_v1
       position:
         x: 820
@@ -1311,7 +1311,7 @@ workflow:
       sourcePosition: right
       targetPosition: left
       type: custom
-      width: 242
+      width: 241
       zIndex: 0
     - data:
         authorization:
@@ -1345,7 +1345,7 @@ workflow:
         type: http-request
         url: https://restapi.amap.com/v3/geocode/geo
         variables: []
-      height: 137
+      height: 136
       id: travel_geocode_destination_v1
       position:
         x: 1200
@@ -1357,7 +1357,7 @@ workflow:
       sourcePosition: right
       targetPosition: left
       type: custom
-      width: 242
+      width: 241
       zIndex: 0
     - data:
         code: "import json\ndef first_location(body):\n    try:\n        data=json.loads(body\
@@ -1388,7 +1388,7 @@ workflow:
           - body
           value_type: string
           variable: destination_body
-      height: 52
+      height: 51
       id: travel_city_coords_v1
       position:
         x: 1580
@@ -1400,7 +1400,7 @@ workflow:
       sourcePosition: right
       targetPosition: left
       type: custom
-      width: 242
+      width: 241
       zIndex: 0
     - data:
         authorization:
@@ -1438,7 +1438,7 @@ workflow:
         type: http-request
         url: https://restapi.amap.com/v3/direction/driving
         variables: []
-      height: 137
+      height: 136
       id: travel_amap_route_v1
       position:
         x: 1960
@@ -1450,7 +1450,7 @@ workflow:
       sourcePosition: right
       targetPosition: left
       type: custom
-      width: 242
+      width: 241
       zIndex: 0
     - data:
         authorization:
@@ -1492,7 +1492,7 @@ workflow:
         type: http-request
         url: https://restapi.amap.com/v5/place/text
         variables: []
-      height: 137
+      height: 136
       id: amap_sights_p1
       position:
         x: 820
@@ -1504,7 +1504,7 @@ workflow:
       sourcePosition: right
       targetPosition: left
       type: custom
-      width: 242
+      width: 241
       zIndex: 0
     - data:
         authorization:
@@ -1546,7 +1546,7 @@ workflow:
         type: http-request
         url: https://restapi.amap.com/v5/place/text
         variables: []
-      height: 137
+      height: 136
       id: amap_sights_p2
       position:
         x: 1200
@@ -1558,7 +1558,7 @@ workflow:
       sourcePosition: right
       targetPosition: left
       type: custom
-      width: 242
+      width: 241
       zIndex: 0
     - data:
         authorization:
@@ -1600,7 +1600,7 @@ workflow:
         type: http-request
         url: https://restapi.amap.com/v5/place/text
         variables: []
-      height: 137
+      height: 136
       id: amap_food_p1
       position:
         x: 1580
@@ -1612,7 +1612,7 @@ workflow:
       sourcePosition: right
       targetPosition: left
       type: custom
-      width: 242
+      width: 241
       zIndex: 0
     - data:
         authorization:
@@ -1654,7 +1654,7 @@ workflow:
         type: http-request
         url: https://restapi.amap.com/v5/place/text
         variables: []
-      height: 137
+      height: 136
       id: amap_food_p2
       position:
         x: 1960
@@ -1666,7 +1666,7 @@ workflow:
       sourcePosition: right
       targetPosition: left
       type: custom
-      width: 242
+      width: 241
       zIndex: 0
     - data:
         code: "from datetime import datetime, timedelta\n\ndef main(origin_city: str,\
@@ -1743,7 +1743,7 @@ workflow:
           - travel_days
           value_type: string
           variable: travel_days
-      height: 52
+      height: 51
       id: travel_meituan_inputs_v1
       position:
         x: 440
@@ -1755,7 +1755,7 @@ workflow:
       sourcePosition: right
       targetPosition: left
       type: custom
-      width: 242
+      width: 241
       zIndex: 0
     - data:
         authorization:
@@ -1793,7 +1793,7 @@ workflow:
         type: http-request
         url: https://mcp-open-cater.meituan.com/v1/api/voyage/openapi/query
         variables: []
-      height: 189
+      height: 188
       id: travel_meituan_sights_v1
       position:
         x: 820
@@ -1805,7 +1805,7 @@ workflow:
       sourcePosition: right
       targetPosition: left
       type: custom
-      width: 242
+      width: 241
       zIndex: 0
     - data:
         authorization:
@@ -1843,7 +1843,7 @@ workflow:
         type: http-request
         url: https://mcp-open-cater.meituan.com/v1/api/voyage/openapi/query
         variables: []
-      height: 189
+      height: 188
       id: travel_meituan_food_v1
       position:
         x: 820
@@ -1855,7 +1855,7 @@ workflow:
       sourcePosition: right
       targetPosition: left
       type: custom
-      width: 242
+      width: 241
       zIndex: 0
     - data:
         code: "import json\n\ndef _read(raw: str):\n    try:\n        data = json.loads(raw\
@@ -1891,7 +1891,7 @@ workflow:
           - body
           value_type: string
           variable: food
-      height: 52
+      height: 51
       id: travel_meituan_merge_v1
       position:
         x: 1200
@@ -1903,7 +1903,7 @@ workflow:
       sourcePosition: right
       targetPosition: left
       type: custom
-      width: 242
+      width: 241
       zIndex: 0
     - data:
         code: "def main(sights_json: str = '') -> dict:\n    import json\n    try:\n\
@@ -1941,7 +1941,7 @@ workflow:
           - sights_json
           value_type: string
           variable: sights_json
-      height: 52
+      height: 51
       id: ticket_prep_v1
       position:
         x: 2720
@@ -1951,7 +1951,7 @@ workflow:
         y: 80
       selected: false
       type: custom
-      width: 242
+      width: 241
       zIndex: 0
     - data:
         default_value:
@@ -1992,7 +1992,7 @@ workflow:
             - ticket_prep_v1
             - t1
         type: tool
-      height: 149
+      height: 148
       id: ticket_q1_v1
       position:
         x: 3100
@@ -2002,7 +2002,7 @@ workflow:
         y: 80
       selected: false
       type: custom
-      width: 242
+      width: 241
       zIndex: 0
     - data:
         default_value:
@@ -2043,7 +2043,7 @@ workflow:
             - ticket_prep_v1
             - t2
         type: tool
-      height: 149
+      height: 148
       id: ticket_q2_v1
       position:
         x: 3100
@@ -2053,7 +2053,7 @@ workflow:
         y: 280
       selected: false
       type: custom
-      width: 242
+      width: 241
       zIndex: 0
     - data:
         default_value:
@@ -2094,7 +2094,7 @@ workflow:
             - ticket_prep_v1
             - t3
         type: tool
-      height: 149
+      height: 148
       id: ticket_q3_v1
       position:
         x: 3100
@@ -2104,7 +2104,7 @@ workflow:
         y: 480
       selected: false
       type: custom
-      width: 242
+      width: 241
       zIndex: 0
     - data:
         default_value:
@@ -2145,7 +2145,7 @@ workflow:
             - ticket_prep_v1
             - t4
         type: tool
-      height: 149
+      height: 148
       id: ticket_q4_v1
       position:
         x: 3100
@@ -2155,7 +2155,7 @@ workflow:
         y: 680
       selected: false
       type: custom
-      width: 242
+      width: 241
       zIndex: 0
     - data:
         default_value:
@@ -2196,7 +2196,7 @@ workflow:
             - ticket_prep_v1
             - t5
         type: tool
-      height: 149
+      height: 148
       id: ticket_q5_v1
       position:
         x: 3100
@@ -2206,7 +2206,7 @@ workflow:
         y: 880
       selected: false
       type: custom
-      width: 242
+      width: 241
       zIndex: 0
     - data:
         default_value:
@@ -2247,7 +2247,7 @@ workflow:
             - ticket_prep_v1
             - t6
         type: tool
-      height: 149
+      height: 148
       id: ticket_q6_v1
       position:
         x: 3100
@@ -2257,7 +2257,7 @@ workflow:
         y: 1080
       selected: false
       type: custom
-      width: 242
+      width: 241
       zIndex: 0
     - data:
         code: "import json, re\n\n\ndef _load(raw):\n    if isinstance(raw, (dict,\
@@ -2354,7 +2354,7 @@ workflow:
           - result
           value_type: string
           variable: t6
-      height: 52
+      height: 51
       id: ticket_merge_v1
       position:
         x: 3480
@@ -2364,7 +2364,7 @@ workflow:
         y: 80
       selected: false
       type: custom
-      width: 242
+      width: 241
       zIndex: 0
     - data:
         code: "import json, re, math\nfrom urllib.parse import quote\n\nFALLBACK =\
@@ -2535,7 +2535,7 @@ workflow:
           - start_date
           value_type: string
           variable: depart_date
-      height: 52
+      height: 51
       id: poi_rank_v1
       position:
         x: 2340
@@ -2545,7 +2545,7 @@ workflow:
         y: 80
       selected: false
       type: custom
-      width: 242
+      width: 241
       zIndex: 0
     - data:
         code: "from datetime import datetime, timedelta\n\ndef _coords(raw):\n   \
@@ -2598,7 +2598,7 @@ workflow:
           - must_visit
           value_type: string
           variable: must_visit
-      height: 52
+      height: 51
       id: travel_weather_inputs_v1
       position:
         x: 1960
@@ -2610,7 +2610,7 @@ workflow:
       sourcePosition: right
       targetPosition: left
       type: custom
-      width: 242
+      width: 241
       zIndex: 0
     - data:
         authorization:
@@ -2660,7 +2660,7 @@ workflow:
       sourcePosition: right
       targetPosition: left
       type: custom
-      width: 242
+      width: 241
       zIndex: 0
     - data:
         authorization:
@@ -2710,7 +2710,7 @@ workflow:
       sourcePosition: right
       targetPosition: left
       type: custom
-      width: 242
+      width: 241
       zIndex: 0
     - data:
         code: "import json\nfrom datetime import datetime, timezone\n\nWEEK = [\"\
@@ -3008,7 +3008,7 @@ workflow:
           - start_date
           value_type: string
           variable: start_date
-      height: 52
+      height: 51
       id: travel_weather_judge_v1
       position:
         x: 3100
@@ -3020,7 +3020,7 @@ workflow:
       sourcePosition: right
       targetPosition: left
       type: custom
-      width: 242
+      width: 241
       zIndex: 0
     - data:
         code: "import json\n\ndef _int(v, default):\n    try:\n        return int(float(str(v).strip()))\n\
@@ -3074,7 +3074,7 @@ workflow:
           - travel_start_v1
           - companions
           variable: companions
-      height: 52
+      height: 51
       id: travel_hotel_inputs_v1
       position:
         x: 440
@@ -3084,7 +3084,7 @@ workflow:
         y: 80
       selected: false
       type: custom
-      width: 242
+      width: 241
       zIndex: 0
     - data:
         desc: ''
@@ -3121,7 +3121,7 @@ workflow:
             type: constant
             value: '10'
         type: tool
-      height: 84
+      height: 83
       id: hotel_mcp_p1
       position:
         x: 820
@@ -3131,7 +3131,7 @@ workflow:
         y: 480
       selected: false
       type: custom
-      width: 242
+      width: 241
       zIndex: 0
     - data:
         code: "import json, re\n\n\ndef _load(raw):\n    if isinstance(raw, (dict,\
@@ -3177,7 +3177,7 @@ workflow:
           - json
           value_type: array[object]
           variable: raw
-      height: 52
+      height: 51
       id: hotel_page_v1
       position:
         x: 1200
@@ -3187,7 +3187,7 @@ workflow:
         y: 480
       selected: false
       type: custom
-      width: 242
+      width: 241
       zIndex: 0
     - data:
         desc: ''
@@ -3229,7 +3229,7 @@ workflow:
             type: constant
             value: '10'
         type: tool
-      height: 84
+      height: 83
       id: hotel_mcp_p2
       position:
         x: 1580
@@ -3239,7 +3239,7 @@ workflow:
         y: 280
       selected: false
       type: custom
-      width: 242
+      width: 241
       zIndex: 0
     - data:
         code: "import json, re\n\n\ndef _load(raw):\n    if isinstance(raw, (dict,\
@@ -3329,7 +3329,7 @@ workflow:
           - destination_city
           value_type: string
           variable: city
-      height: 52
+      height: 51
       id: hotel_merge_v1
       position:
         x: 1960
@@ -3339,7 +3339,7 @@ workflow:
         y: 280
       selected: false
       type: custom
-      width: 242
+      width: 241
       zIndex: 0
     - data:
         code: "import json, datetime\n\ndef _d(s):\n    try:\n        return datetime.date.fromisoformat(str(s).strip())\n\
@@ -3386,7 +3386,7 @@ workflow:
           - travel_start_v1
           - travel_days
           variable: travel_days
-      height: 52
+      height: 51
       id: travel_transport_inputs_v1
       position:
         x: 440
@@ -3396,7 +3396,7 @@ workflow:
         y: 680
       selected: false
       type: custom
-      width: 242
+      width: 241
       zIndex: 0
     - data:
         cases:
@@ -3414,7 +3414,7 @@ workflow:
         selected: false
         title: 是否需要城际交通
         type: if-else
-      height: 148
+      height: 147
       id: gate_need_v1
       position:
         x: 820
@@ -3424,7 +3424,7 @@ workflow:
         y: 280
       selected: false
       type: custom
-      width: 242
+      width: 241
       zIndex: 0
     - data:
         cases:
@@ -3462,7 +3462,7 @@ workflow:
         selected: false
         title: 交通方向
         type: if-else
-      height: 292
+      height: 291
       id: gate_scope_v1
       position:
         x: 1200
@@ -3472,7 +3472,7 @@ workflow:
         y: 280
       selected: false
       type: custom
-      width: 242
+      width: 241
       zIndex: 0
     - data:
         default_value:
@@ -3480,10 +3480,10 @@ workflow:
           type: string
           value: ''
         - key: json
-          type: string
+          type: array[object]
           value: '[]'
-        error_strategy: default-value
         desc: ''
+        error_strategy: default-value
         params: {}
         provider_id: 93f04be4-aa49-43ab-a9d3-89e7159012c4
         provider_name: tuniu-train
@@ -3496,22 +3496,16 @@ workflow:
         tool_node_version: '2'
         tool_parameters:
           arrivalCityName:
-            type: variable
-            value:
-            - travel_transport_inputs_v1
-            - destination
+            type: mixed
+            value: ''
           departureCityName:
-            type: variable
-            value:
-            - travel_transport_inputs_v1
-            - origin
+            type: mixed
+            value: ''
           departureDate:
-            type: variable
-            value:
-            - travel_transport_inputs_v1
-            - depart_date
+            type: mixed
+            value: ''
         type: tool
-      height: 84
+      height: 119
       id: travel_train_out_v1
       position:
         x: 1580
@@ -3521,7 +3515,7 @@ workflow:
         y: 1280
       selected: false
       type: custom
-      width: 242
+      width: 241
       zIndex: 0
     - data:
         default_value:
@@ -3529,10 +3523,10 @@ workflow:
           type: string
           value: ''
         - key: json
-          type: string
+          type: array[object]
           value: '[]'
-        error_strategy: default-value
         desc: ''
+        error_strategy: default-value
         params: {}
         provider_id: 93f04be4-aa49-43ab-a9d3-89e7159012c4
         provider_name: tuniu-train
@@ -3545,10 +3539,8 @@ workflow:
         tool_node_version: '2'
         tool_parameters:
           arrivalCityName:
-            type: variable
-            value:
-            - travel_transport_inputs_v1
-            - origin
+            type: mixed
+            value: ''
           departureCityName:
             type: variable
             value:
@@ -3560,7 +3552,7 @@ workflow:
             - travel_transport_inputs_v1
             - return_date
         type: tool
-      height: 84
+      height: 119
       id: travel_train_back_v1
       position:
         x: 1580
@@ -3570,7 +3562,7 @@ workflow:
         y: 1080
       selected: false
       type: custom
-      width: 242
+      width: 241
       zIndex: 0
     - data:
         default_value:
@@ -3578,10 +3570,10 @@ workflow:
           type: string
           value: ''
         - key: json
-          type: string
+          type: array[object]
           value: '[]'
-        error_strategy: default-value
         desc: ''
+        error_strategy: default-value
         params: {}
         provider_id: eb4c18f8-2acc-45cc-a29a-8fc28b0353b7
         provider_name: tuniu-flight
@@ -3604,12 +3596,10 @@ workflow:
             - travel_transport_inputs_v1
             - origin
           departureDate:
-            type: variable
-            value:
-            - travel_transport_inputs_v1
-            - depart_date
+            type: mixed
+            value: ''
         type: tool
-      height: 84
+      height: 119
       id: travel_flight_out_v1
       position:
         x: 1580
@@ -3619,7 +3609,7 @@ workflow:
         y: 880
       selected: false
       type: custom
-      width: 242
+      width: 241
       zIndex: 0
     - data:
         default_value:
@@ -3627,10 +3617,10 @@ workflow:
           type: string
           value: ''
         - key: json
-          type: string
+          type: array[object]
           value: '[]'
-        error_strategy: default-value
         desc: ''
+        error_strategy: default-value
         params: {}
         provider_id: eb4c18f8-2acc-45cc-a29a-8fc28b0353b7
         provider_name: tuniu-flight
@@ -3643,22 +3633,16 @@ workflow:
         tool_node_version: '2'
         tool_parameters:
           arrivalCityName:
-            type: variable
-            value:
-            - travel_transport_inputs_v1
-            - origin
+            type: mixed
+            value: ''
           departureCityName:
-            type: variable
-            value:
-            - travel_transport_inputs_v1
-            - destination
+            type: mixed
+            value: ''
           departureDate:
-            type: variable
-            value:
-            - travel_transport_inputs_v1
-            - return_date
+            type: mixed
+            value: ''
         type: tool
-      height: 84
+      height: 119
       id: travel_flight_back_v1
       position:
         x: 1580
@@ -3668,7 +3652,7 @@ workflow:
         y: 680
       selected: false
       type: custom
-      width: 242
+      width: 241
       zIndex: 0
     - data:
         code: "import json, re\n\n\ndef _load(raw):\n    if raw is None:\n       \
@@ -3837,7 +3821,7 @@ workflow:
           - transport_scope
           value_type: string
           variable: transport_scope
-      height: 52
+      height: 51
       id: transport_summary_v1
       position:
         x: 1960
@@ -3847,7 +3831,7 @@ workflow:
         y: 480
       selected: false
       type: custom
-      width: 242
+      width: 241
       zIndex: 0
     - data:
         code: "import json\nimport re\n\n\ndef _load(raw, default):\n    if isinstance(raw,\
@@ -3882,18 +3866,29 @@ workflow:
           \ 'route', 'title': '城际路线', 'data': route})\n\n    # ---- 硬约束核算（确定性，不交给模型算）----\n\
           \    def _f(v, d=0.0):\n        try:\n            return float(str(v).replace('元',\
           \ '').replace('人', '').strip())\n        except Exception:\n           \
-          \ return d\n\n    SUS = ('演出', '表演', '夜场', '儿童票', '变脸', '套票', '团购', '亲子票')\n\
+          \ return d\n\n    _CN = {'一': 1, '二': 2, '两': 2, '三': 3, '四': 4, '五': 5,\
+          \ '六': 6, '七': 7, '八': 8, '九': 9, '十': 10}\n    _PAX_WORDS = (('情侣', 2),\
+          \ ('夫妻', 2), ('两口子', 2), ('独自', 1), ('一个人', 1), ('单人', 1),\n           \
+          \       ('一家三口', 3), ('三口之家', 3), ('一家四口', 4), ('一家五口', 5))\n\n    def _pax(v):\n\
+          \        \"\"\"同行人数：阿拉伯数字+N人/位 → 中文数字+N人/位/口 → 小词表；识别不出返回 (None, False)，不静默补默认值。\"\
+          \"\"\n        t = str(v or '')\n        m = re.search(r'(\\d+)\\s*[人位]',\
+          \ t)\n        if m:\n            return int(m.group(1)), True\n        for\
+          \ w, n in _PAX_WORDS:\n            if w in t:\n                return n,\
+          \ True\n        m = re.search(r'([一二两三四五六七八九十])\\s*[人位口]', t)\n        if\
+          \ m:\n            return _CN.get(m.group(1)), True\n        return None,\
+          \ False\n\n    SUS = ('演出', '表演', '夜场', '儿童票', '变脸', '套票', '团购', '亲子票')\n\
           \    days_n = max(1, int(_f(travel_days, 3)))\n    nights = max(0, days_n\
-          \ - 1)\n    pax = max(1, int(_f(companions, 2)))\n    budget_n = _f(budget,\
-          \ 0)\n    rooms = (pax + 1) // 2\n\n    def _clean(name):\n        n = str(name\
-          \ or '').strip()\n        bad = ('{', '}', '获取', '平台', '升级', '美团旅行', 'Skill',\
-          \ 'http')\n        return 2 <= len(n) <= 18 and not any(b in n for b in\
-          \ bad)\n\n    picks = [x for x in sights[:8] if _clean(x.get('name'))\n\
-          \             and not any(w in str(x.get('ticketNote') or '') for w in SUS)]\n\
-          \    ticket_total = sum(_f(x.get('ticket'), 0) for x in picks) * pax\n \
-          \   extra = [x.get('name') for x in sights[:6]\n             if any(w in\
-          \ str(x.get('ticketNote') or '') for w in SUS)]\n\n    costs = sorted(_f(f.get('cost'),\
-          \ 0) for f in foods if _f(f.get('cost'), 0) > 0)\n    meal_pick = costs[len(costs)\
+          \ - 1)\n    pax_raw = str(companions or '')\n    pax, pax_ok = _pax(pax_raw)\n\
+          \    pax = max(1, int(pax or 2))\n    budget_n = _f(budget, 0)\n    rooms\
+          \ = (pax + 1) // 2\n\n    def _clean(name):\n        n = str(name or '').strip()\n\
+          \        bad = ('{', '}', '获取', '平台', '升级', '美团旅行', 'Skill', 'http')\n \
+          \       return 2 <= len(n) <= 18 and not any(b in n for b in bad)\n\n  \
+          \  picks = [x for x in sights[:8] if _clean(x.get('name'))\n           \
+          \  and not any(w in str(x.get('ticketNote') or '') for w in SUS)]\n    ticket_total\
+          \ = sum(_f(x.get('ticket'), 0) for x in picks) * pax\n    extra = [x.get('name')\
+          \ for x in sights[:6]\n             if any(w in str(x.get('ticketNote')\
+          \ or '') for w in SUS)]\n\n    costs = sorted(_f(f.get('cost'), 0) for f\
+          \ in foods if _f(f.get('cost'), 0) > 0)\n    meal_pick = costs[len(costs)\
           \ // 2] if costs else 90.0\n    meal_total = meal_pick * 2 * days_n * pax\n\
           \n    hp = sorted(_f(h.get('price'), 0) for h in hotels if _f(h.get('price'),\
           \ 0) > 0)\n    hotel_pick = hp[0] if hp else 300.0\n    hotel_total = hotel_pick\
@@ -3901,23 +3896,24 @@ workflow:
           \ ticket_total + meal_total + hotel_total + local_total\n    gap = budget_n\
           \ - grand\n\n    lines = ['【硬约束核算：以下数字由代码算出，正文必须直接采用，不得自行重算或改动】',\n    \
           \         '预算口径：%d 人、%d 天 %d 晚、%d 间房' % (pax, days_n, nights, rooms),\n\
-          \             '- 门票合计：约 %d 元（%s）' % (round(ticket_total),\n            \
-          \                                '、'.join('%s %g 元' % (x.get('name', ''),\
-          \ _f(x.get('ticket')))\n                                               \
-          \      for x in picks if _f(x.get('ticket'), 0) > 0)\n                 \
-          \                           or '候选景点都不收门票')]\n    if extra:\n        lines.append('\
-          \  · 这些价目属另收费项目，不计入门票：' + '、'.join(str(n) for n in extra))\n    lines.append('-\
-          \ 餐饮合计：约 %d 元（人均 %d 元 × 2 餐 × %d 天 × %d 人）'\n                 % (round(meal_total),\
-          \ round(meal_pick), days_n, pax))\n    lines.append('- 住宿合计：约 %d 元（%d 元/晚\
-          \ × %d 晚 × %d 间，已在清单里取最便宜档位）'\n                 % (round(hotel_total), round(hotel_pick),\
-          \ nights, rooms))\n    lines.append('- 市内交通：约 %d 元（按 60 元/人/天估）' % round(local_total))\n\
-          \    if budget_n > 0:\n        if gap >= 0:\n            lines.append('-\
-          \ 合计约 %d 元 / 预算 %d 元，余 %d 元：必须在正文写出这个合计与余量。'\n                         %\
-          \ (round(grand), round(budget_n), round(gap)))\n        else:\n        \
-          \    lines.append('- 合计约 %d 元 / 预算 %d 元，缺口约 %d 元：必须在正文写明缺口，'\n         \
-          \                '并给至少两条替代（换成更便宜的酒店、砍掉收费景点、缩短一天、改住郊区）。'\n              \
-          \           % (round(grand), round(budget_n), round(-gap)))\n    else:\n\
-          \        lines.append('- 用户没给预算：给出合计约 %d 元，不要编一个预算出来。' % round(grand))\n\
+          \             ] + ([] if pax_ok else ['同行人数未识别（原文：%s），预算按 %d 人估算，正文须如实说明这一假设'\
+          \ % (pax_raw or '未填', pax)]) + [\n             '- 门票合计：约 %d 元（%s）' % (round(ticket_total),\n\
+          \                                            '、'.join('%s %g 元' % (x.get('name',\
+          \ ''), _f(x.get('ticket')))\n                                          \
+          \           for x in picks if _f(x.get('ticket'), 0) > 0)\n            \
+          \                                or '候选景点都不收门票')]\n    if extra:\n     \
+          \   lines.append('  · 这些价目属另收费项目，不计入门票：' + '、'.join(str(n) for n in extra))\n\
+          \    lines.append('- 餐饮合计：约 %d 元（人均 %d 元 × 2 餐 × %d 天 × %d 人）'\n       \
+          \          % (round(meal_total), round(meal_pick), days_n, pax))\n    lines.append('-\
+          \ 住宿合计：约 %d 元（%d 元/晚 × %d 晚 × %d 间，已在清单里取最便宜档位）'\n                 % (round(hotel_total),\
+          \ round(hotel_pick), nights, rooms))\n    lines.append('- 市内交通：约 %d 元（按\
+          \ 60 元/人/天估）' % round(local_total))\n    if budget_n > 0:\n        if gap\
+          \ >= 0:\n            lines.append('- 合计约 %d 元 / 预算 %d 元，余 %d 元：必须在正文写出这个合计与余量。'\n\
+          \                         % (round(grand), round(budget_n), round(gap)))\n\
+          \        else:\n            lines.append('- 合计约 %d 元 / 预算 %d 元，缺口约 %d 元：必须在正文写明缺口，'\n\
+          \                         '并给至少两条替代（换成更便宜的酒店、砍掉收费景点、缩短一天、改住郊区）。'\n     \
+          \                    % (round(grand), round(budget_n), round(-gap)))\n \
+          \   else:\n        lines.append('- 用户没给预算：给出合计约 %d 元，不要编一个预算出来。' % round(grand))\n\
           \n    feat_hits = [h.get('name') for h in hotels\n                 if ('电梯'\
           \ in str(h.get('amenities') or '') + str(h.get('tags') or '')\n        \
           \             or '无障碍' in str(h.get('amenities') or '') + str(h.get('tags')\
@@ -4005,7 +4001,7 @@ workflow:
           counts:
             children: null
             type: string
-        selected: false
+        selected: true
         title: 生成 cards_json
         type: code
         variables:
@@ -4099,7 +4095,7 @@ workflow:
           - walking_tolerance
           value_type: string
           variable: walking_tolerance
-      height: 52
+      height: 51
       id: cards_v1
       position:
         x: 3860
@@ -4107,9 +4103,9 @@ workflow:
       positionAbsolute:
         x: 3860
         y: 80
-      selected: false
+      selected: true
       type: custom
-      width: 242
+      width: 241
       zIndex: 0
     - data:
         context:
@@ -4181,12 +4177,12 @@ workflow:
 
 
             {{#cards_v1.cards_digest#}}'
-        selected: true
+        selected: false
         title: 整合每日旅行草案
         type: llm
         vision:
           enabled: false
-      height: 88
+      height: 87
       id: travel_plan_llm_v1
       position:
         x: 4240
@@ -4194,11 +4190,11 @@ workflow:
       positionAbsolute:
         x: 4240
         y: 80
-      selected: true
+      selected: false
       sourcePosition: right
       targetPosition: left
       type: custom
-      width: 242
+      width: 241
       zIndex: 0
     - data:
         outputs:
@@ -4220,7 +4216,7 @@ workflow:
         selected: false
         title: 行程草案输出
         type: end
-      height: 140
+      height: 139
       id: travel_end_v1
       position:
         x: 4620
@@ -4232,7 +4228,7 @@ workflow:
       sourcePosition: right
       targetPosition: left
       type: custom
-      width: 242
+      width: 241
       zIndex: 0
     viewport:
       x: 365.75

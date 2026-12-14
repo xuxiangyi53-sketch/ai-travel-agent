@@ -10,8 +10,20 @@ import sys
 
 
 def load(path):
-    """读一张表，返回 {ID: 1/0}。1=通过，0=不通过。"""
+    """读一张表，返回 {ID: 1/0}。1=通过，0=不通过。
+
+    读之前先校验每行字段数：理由列里带裸逗号会让 DictReader 静默错位
+    （曾经发生过，见 RULES-CHANGELOG），错位时宁可报错也不出数。
+    """
     out = {}
+    with open(path, encoding="utf-8-sig") as f:
+        rows = list(csv.reader(f))
+    if not rows:
+        raise SystemExit(f"{path} 是空表")
+    width = len(rows[0])
+    for i, r in enumerate(rows[1:], 2):
+        if len(r) != width:
+            raise SystemExit(f"{path} 第 {i} 行有 {len(r)} 列，表头是 {width} 列——CSV 引号错位，先修文件再算")
     with open(path, encoding="utf-8-sig") as f:
         for row in csv.DictReader(f):
             v = (row.get("判定") or "").strip()
@@ -28,6 +40,7 @@ def kappa(a, b):
     n = len(ids)
     if n == 0:
         return 0.0, 0.0, 0
+    # pe=1 表示两人都全通过或全不通过，kappa 在数学上无定义（分母为 0），按 0 记并提示
     po = sum(a[i] == b[i] for i in ids) / n            # 观测一致率
     pa1 = sum(a[i] for i in ids) / n                   # A 判通过的比例
     pb1 = sum(b[i] for i in ids) / n                   # B 判通过的比例

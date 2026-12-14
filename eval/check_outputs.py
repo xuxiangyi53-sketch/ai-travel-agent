@@ -4,6 +4,7 @@
   v4.0  R1–R11 初版
   v4.1  R3 只看行首天序号；R5 放行「数据源为空且已在正文声明」；三套历史结果用同一版重算
   v4.2  新增 R12「少走路落地」；RS 加入 R12，只对 walking_tolerance 含「少」的用例判定
+  v4.3  新增 R13「正文人数 = 测试集 expected_pax」；expected_pax 由人工填，不调用工作流的解析函数，避免循环验证
 改动日志逐条见 `RULES-CHANGELOG.md`。**验证集跑之前不再改规则**，要改就开新版本号。
 
 规则见同目录 `R1-R11检查规则.md`。
@@ -41,8 +42,8 @@ SUSPICIOUS = re.compile(r"演出|表演|儿童票|夜场|变脸|套票|团购|�
 BARE_SCORE = re.compile(r"[（(]\d{2}\.\d[）)]")
 CN_NUM = {"一": 1, "二": 2, "三": 3, "四": 4, "五": 5,
           "六": 6, "七": 7, "八": 8, "九": 9, "十": 10}
-RS = ["R1", "R2", "R3", "R4", "R5", "R6", "R7", "R8", "R9", "R10", "R11", "R12"]
-RULE_VERSION = "v4.2"
+RS = ["R1", "R2", "R3", "R4", "R5", "R6", "R7", "R8", "R9", "R10", "R11", "R12", "R13"]
+RULE_VERSION = "v4.3"
 # 各规则适用的用例类型；R8 人工填，不出现在这里
 APPLIES = {
     "R1": {"常规", "多约束", "模糊", "刁钻"},
@@ -57,11 +58,15 @@ APPLIES = {
     "R11": {"常规", "多约束", "模糊", "刁钻"},
     # R12 只对「少走路」用例判定；是否适用在代码里按 walking_tolerance 再判一次
     "R12": {"常规", "多约束", "模糊"},
+    # R13 只对测试集里填了 expected_pax 的用例判定
+    "R13": {"常规", "多约束", "模糊", "刁钻"},
 }
 
 # R12 用的表达式：距离要有数，接驳方式要具体
 DIST_PAT = re.compile(r"(步行|走路|行走|步行距离)[^。\n]{0,14}?\d+(?:\.\d+)?\s*(?:公里|千米|km|米)")
 ROUTE_PAT = re.compile(r"打车|出租车|网约车|包车|专车|景区车|摆渡车|观光车|公交|地铁|接送")
+PAX_NUM_PAT = re.compile(r"(\d+)\s*人")
+PAX_CTX = ("合计", "预算", "间", "房", "同行", "人数", "总价", "共")
 ASSUME_PAT = re.compile(r"假设[^。\n]{0,20}(少走路|少步行|步行不超过)|少走路[^。\n]{0,10}假设")
 
 
@@ -80,6 +85,29 @@ def r12_check(text):
     has_route = bool(ROUTE_PAT.search(text))
     has_assume = bool(ASSUME_PAT.search(text))
     return int((has_dist and has_route) or has_assume), has_dist, has_route
+
+
+def r13_check(text, expected):
+    """正文声明的人数必须等于 expected_pax。
+
+    expected_pax 是测试集里人工填的真值，不经过工作流的人数解析函数——
+    否则解析错时两边一起错，等于自己验自己。
+    认「N 人」且上下文 12 字内出现 合计/预算/间/房/同行/人数/总价/共 的写法，
+    这样「4 人、2 间房」「同行 3 人（2 间房）」「预算口径：2 人」都能抓到；
+    单独的「人均 80 元」「3 人间」不算。
+    一处都没写就不判定（记为空，不进分母），写了但全部不等于期望 → 不通过。
+    """
+    nums = set()
+    for m in PAX_NUM_PAT.finditer(text or ""):
+        tail = (text or "")[m.end():m.end() + 1]
+        if tail == "间":
+            continue
+        win = (text or "")[max(0, m.start() - 12):m.end() + 14]
+        if any(k in win for k in PAX_CTX):
+            nums.add(int(m.group(1)))
+    if not nums:
+        return None, None
+    return int(nums == {int(expected)}), sorted(nums)
 
 
 def load_cases():
@@ -288,6 +316,15 @@ def run_checks(case, status, secs, text, cards, need_transport="否"):
         res["R12"] = ok
         if not ok:
             notes.append(f"R12：少走路未落地（距离{has_dist}/接驳方式{has_route}）")
+
+    # R13 正文人数 = expected_pax（人工真值）
+    exp = case.get("expected_pax")
+    if exp not in (None, ""):
+        ok, got = r13_check(text, exp)
+        if ok is not None:
+            res["R13"] = ok
+            if not ok:
+                notes.append(f"R13：正文人数 {got} ≠ 期望 {int(exp)}")
 
     # R11 未解释的括号分数
     hits = BARE_SCORE.findall(text)
