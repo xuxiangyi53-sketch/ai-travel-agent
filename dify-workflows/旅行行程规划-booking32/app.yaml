@@ -1,0 +1,3431 @@
+app:
+  description: 旅行行程规划草稿：结合美团旅游查询、高德路线与地点、现有Dify美食推荐，生成含图片来源的可编辑行程。当前为规划框架，外部数据能力接入后再完善。
+  icon: 🧳
+  icon_background: '#E8F3FF'
+  icon_type: emoji
+  mode: workflow
+  name: 旅行行程规划
+  use_icon_as_answer_icon: false
+dependencies:
+- current_identifier: null
+  type: marketplace
+  value:
+    marketplace_plugin_unique_identifier: langgenius/openai_api_compatible:0.0.89@39464ee3a25f4f446374040655ae35146f4236504f9813b11e55ca4fefc3178f
+    version: null
+kind: app
+site:
+  chat_color_theme: null
+  chat_color_theme_inverted: false
+  copyright: null
+  custom_disclaimer: ''
+  default_language: zh-Hans
+  description: null
+  icon: 🧳
+  icon_background: '#E8F3FF'
+  icon_type: emoji
+  input_placeholder: null
+  privacy_policy: null
+  show_workflow_steps: true
+  title: 旅行行程规划
+  use_icon_as_answer_icon: false
+version: 0.7.0
+workflow:
+  conversation_variables: []
+  environment_variables:
+  - description: ''
+    id: 9719d7aa-dd6a-40a6-a149-259e1353263b
+    name: AMAP_KEY1
+    selector:
+    - env
+    - AMAP_KEY1
+    value: ''
+    value_type: secret
+  - description: ''
+    id: 086898c0-5709-4970-9a1f-3d134c23d04f
+    name: AMAP_KEY_TEST
+    selector:
+    - env
+    - AMAP_KEY_TEST
+    value: ''
+    value_type: secret
+  - description: ''
+    id: 82b11591-17bf-49c7-9f0c-bce64b8ae114
+    name: AMAP_KEY2
+    selector:
+    - env
+    - AMAP_KEY2
+    value: ''
+    value_type: secret
+  - description: ''
+    id: 058babfc-3000-4f0a-b81d-4e17586a1b40
+    name: DOUBAO
+    selector:
+    - env
+    - DOUBAO
+    value: ''
+    value_type: secret
+  - description: ''
+    id: afbb91fb-4d9b-4e88-9f79-3504ef50d90d
+    name: TIANQI
+    selector:
+    - env
+    - TIANQI
+    value: ''
+    value_type: secret
+  - description: 和风天气 API Host，免费版为 xxx.re.qweatherapi.com
+    id: 33980b69-d7e1-4977-8365-00ba69af53a6
+    name: QWEATHER_HOST
+    selector:
+    - env
+    - QWEATHER_HOST
+    value: devapi.qweather.com
+    value_type: string
+  - description: 和风天气专属 API Host
+    id: a051de2b-3f4b-42ed-94ab-dd0c294ccdc7
+    name: QWEATHER_API_HOST
+    selector:
+    - env
+    - QWEATHER_API_HOST
+    value: o7ri61d14q6kpvo2.re.qweatherapi.com
+    value_type: string
+  - description: 彩云天气接口地址
+    id: 14438f06-347c-483f-9921-634da35ff8c0
+    name: CAIYUN_BASE
+    selector:
+    - env
+    - CAIYUN_BASE
+    value: ''
+    value_type: secret
+  - description: 彩云天气 token
+    id: 6b7fb73a-e6b6-4ebe-9dfa-2712a119fe29
+    name: CAIYUN_TOKEN
+    selector:
+    - env
+    - CAIYUN_TOKEN
+    value: ''
+    value_type: secret
+  - description: 和风天气项目 API Host
+    id: e2f2642d-0187-4624-826f-4400f1d1d212
+    name: QW_BASE
+    selector:
+    - env
+    - QW_BASE
+    value: ''
+    value_type: secret
+  - description: 和风天气 API KEY
+    id: f9a6ee95-dbdc-4663-b239-aa96777b3034
+    name: QW_KEY
+    selector:
+    - env
+    - QW_KEY
+    value: ''
+    value_type: secret
+  features:
+    file_upload:
+      allowed_file_extensions:
+      - .JPG
+      - .JPEG
+      - .PNG
+      - .GIF
+      - .WEBP
+      - .SVG
+      allowed_file_types:
+      - image
+      allowed_file_upload_methods:
+      - local_file
+      - remote_url
+      enabled: false
+      fileUploadConfig:
+        attachment_image_file_size_limit: 2
+        audio_file_size_limit: 50
+        batch_count_limit: 5
+        file_size_limit: 15
+        file_upload_limit: 50
+        image_file_batch_limit: 10
+        image_file_size_limit: 10
+        knowledge_file_size_limit: 15
+        single_chunk_attachment_limit: 10
+        skill_file_size_limit: 50
+        video_file_size_limit: 100
+        workflow_file_upload_limit: 10
+      image:
+        enabled: false
+        number_limits: 3
+        transfer_methods:
+        - local_file
+        - remote_url
+      number_limits: 3
+    opening_statement: ''
+    retriever_resource:
+      enabled: false
+    sensitive_word_avoidance:
+      enabled: false
+    speech_to_text:
+      enabled: false
+    suggested_questions: []
+    suggested_questions_after_answer:
+      enabled: false
+    text_to_speech:
+      enabled: false
+      language: ''
+      voice: ''
+  graph:
+    edges:
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: start
+        targetType: code
+      id: e_0
+      source: travel_start_v1
+      sourceHandle: source
+      target: travel_route_inputs_v1
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: code
+        targetType: http-request
+      id: e_1
+      source: travel_route_inputs_v1
+      sourceHandle: source
+      target: travel_geocode_origin_v1
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: http-request
+        targetType: http-request
+      id: e_2
+      source: travel_geocode_origin_v1
+      sourceHandle: source
+      target: travel_geocode_destination_v1
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: http-request
+        targetType: code
+      id: e_3
+      source: travel_geocode_destination_v1
+      sourceHandle: source
+      target: travel_city_coords_v1
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: code
+        targetType: http-request
+      id: e_4
+      source: travel_city_coords_v1
+      sourceHandle: source
+      target: travel_amap_route_v1
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: http-request
+        targetType: code
+      id: e_5
+      source: travel_amap_route_v1
+      sourceHandle: source
+      target: route_summary_v1
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: code
+        targetType: http-request
+      id: e_6
+      source: travel_route_inputs_v1
+      sourceHandle: source
+      target: amap_sights_p1
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: http-request
+        targetType: http-request
+      id: e_7
+      source: amap_sights_p1
+      sourceHandle: source
+      target: amap_sights_p2
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: http-request
+        targetType: http-request
+      id: e_8
+      source: amap_sights_p2
+      sourceHandle: source
+      target: amap_food_p1
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: http-request
+        targetType: http-request
+      id: e_9
+      source: amap_food_p1
+      sourceHandle: source
+      target: amap_food_p2
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: start
+        targetType: code
+      id: e_10
+      source: travel_start_v1
+      sourceHandle: source
+      target: travel_meituan_inputs_v1
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: code
+        targetType: http-request
+      id: e_11
+      source: travel_meituan_inputs_v1
+      sourceHandle: source
+      target: travel_meituan_sights_v1
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: code
+        targetType: http-request
+      id: e_12
+      source: travel_meituan_inputs_v1
+      sourceHandle: source
+      target: travel_meituan_food_v1
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: http-request
+        targetType: code
+      id: e_13
+      source: travel_meituan_sights_v1
+      sourceHandle: source
+      target: travel_meituan_merge_v1
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: http-request
+        targetType: code
+      id: e_14
+      source: travel_meituan_food_v1
+      sourceHandle: source
+      target: travel_meituan_merge_v1
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: http-request
+        targetType: code
+      id: e_15
+      source: amap_food_p2
+      sourceHandle: source
+      target: poi_rank_v1
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: code
+        targetType: code
+      id: e_16
+      source: travel_meituan_merge_v1
+      sourceHandle: source
+      target: poi_rank_v1
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: code
+        targetType: code
+      id: e_17
+      source: poi_rank_v1
+      sourceHandle: source
+      target: ticket_prep_v1
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: code
+        targetType: tool
+      id: e_18
+      source: ticket_prep_v1
+      sourceHandle: source
+      target: ticket_q1_v1
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: tool
+        targetType: code
+      id: e_19
+      source: ticket_q1_v1
+      sourceHandle: source
+      target: ticket_merge_v1
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: code
+        targetType: tool
+      id: e_20
+      source: ticket_prep_v1
+      sourceHandle: source
+      target: ticket_q2_v1
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: tool
+        targetType: code
+      id: e_21
+      source: ticket_q2_v1
+      sourceHandle: source
+      target: ticket_merge_v1
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: code
+        targetType: tool
+      id: e_22
+      source: ticket_prep_v1
+      sourceHandle: source
+      target: ticket_q3_v1
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: tool
+        targetType: code
+      id: e_23
+      source: ticket_q3_v1
+      sourceHandle: source
+      target: ticket_merge_v1
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: code
+        targetType: tool
+      id: e_24
+      source: ticket_prep_v1
+      sourceHandle: source
+      target: ticket_q4_v1
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: tool
+        targetType: code
+      id: e_25
+      source: ticket_q4_v1
+      sourceHandle: source
+      target: ticket_merge_v1
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: code
+        targetType: tool
+      id: e_26
+      source: ticket_prep_v1
+      sourceHandle: source
+      target: ticket_q5_v1
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: tool
+        targetType: code
+      id: e_27
+      source: ticket_q5_v1
+      sourceHandle: source
+      target: ticket_merge_v1
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: code
+        targetType: tool
+      id: e_28
+      source: ticket_prep_v1
+      sourceHandle: source
+      target: ticket_q6_v1
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: tool
+        targetType: code
+      id: e_29
+      source: ticket_q6_v1
+      sourceHandle: source
+      target: ticket_merge_v1
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: code
+        targetType: code
+      id: e_30
+      source: travel_city_coords_v1
+      sourceHandle: source
+      target: travel_weather_inputs_v1
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: code
+        targetType: http-request
+      id: e_31
+      source: travel_weather_inputs_v1
+      sourceHandle: source
+      target: travel_weather_now_v1
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: http-request
+        targetType: http-request
+      id: e_32
+      source: travel_weather_now_v1
+      sourceHandle: source
+      target: travel_weather_daily_v1
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: http-request
+        targetType: code
+      id: e_33
+      source: travel_weather_daily_v1
+      sourceHandle: source
+      target: travel_weather_judge_v1
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: start
+        targetType: code
+      id: e_34
+      source: travel_start_v1
+      sourceHandle: source
+      target: travel_hotel_inputs_v1
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: code
+        targetType: tool
+      id: e_35
+      source: travel_hotel_inputs_v1
+      sourceHandle: source
+      target: hotel_mcp_p1
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: tool
+        targetType: code
+      id: e_36
+      source: hotel_mcp_p1
+      sourceHandle: source
+      target: hotel_page_v1
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: code
+        targetType: tool
+      id: e_37
+      source: hotel_page_v1
+      sourceHandle: source
+      target: hotel_mcp_p2
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: tool
+        targetType: code
+      id: e_38
+      source: hotel_mcp_p1
+      sourceHandle: source
+      target: hotel_merge_v1
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: tool
+        targetType: code
+      id: e_39
+      source: hotel_mcp_p2
+      sourceHandle: source
+      target: hotel_merge_v1
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: start
+        targetType: code
+      id: e_40
+      source: travel_start_v1
+      sourceHandle: source
+      target: travel_transport_inputs_v1
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: code
+        targetType: if-else
+      id: e_41
+      source: travel_transport_inputs_v1
+      sourceHandle: source
+      target: gate_need_v1
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: if-else
+        targetType: if-else
+      id: e_42
+      source: gate_need_v1
+      sourceHandle: 'true'
+      target: gate_scope_v1
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: if-else
+        targetType: code
+      id: e_43
+      source: gate_need_v1
+      sourceHandle: 'false'
+      target: transport_summary_v1
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: if-else
+        targetType: tool
+      id: e_44
+      source: gate_scope_v1
+      sourceHandle: go
+      target: travel_train_out_v1
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: if-else
+        targetType: tool
+      id: e_45
+      source: gate_scope_v1
+      sourceHandle: go
+      target: travel_flight_out_v1
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: if-else
+        targetType: tool
+      id: e_46
+      source: gate_scope_v1
+      sourceHandle: back
+      target: travel_train_back_v1
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: if-else
+        targetType: tool
+      id: e_47
+      source: gate_scope_v1
+      sourceHandle: back
+      target: travel_flight_back_v1
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: if-else
+        targetType: tool
+      id: e_48
+      source: gate_scope_v1
+      sourceHandle: both
+      target: travel_train_out_v1
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: if-else
+        targetType: tool
+      id: e_49
+      source: gate_scope_v1
+      sourceHandle: both
+      target: travel_flight_out_v1
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: if-else
+        targetType: tool
+      id: e_50
+      source: gate_scope_v1
+      sourceHandle: both
+      target: travel_train_back_v1
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: if-else
+        targetType: tool
+      id: e_51
+      source: gate_scope_v1
+      sourceHandle: both
+      target: travel_flight_back_v1
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: if-else
+        targetType: code
+      id: e_52
+      source: gate_scope_v1
+      sourceHandle: 'false'
+      target: transport_summary_v1
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: tool
+        targetType: code
+      id: e_53
+      source: travel_train_out_v1
+      sourceHandle: source
+      target: transport_summary_v1
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: tool
+        targetType: code
+      id: e_54
+      source: travel_train_back_v1
+      sourceHandle: source
+      target: transport_summary_v1
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: tool
+        targetType: code
+      id: e_55
+      source: travel_flight_out_v1
+      sourceHandle: source
+      target: transport_summary_v1
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: tool
+        targetType: code
+      id: e_56
+      source: travel_flight_back_v1
+      sourceHandle: source
+      target: transport_summary_v1
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: code
+        targetType: code
+      id: e_57
+      source: ticket_merge_v1
+      sourceHandle: source
+      target: cards_v1
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: code
+        targetType: code
+      id: e_58
+      source: poi_rank_v1
+      sourceHandle: source
+      target: cards_v1
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: code
+        targetType: code
+      id: e_59
+      source: hotel_merge_v1
+      sourceHandle: source
+      target: cards_v1
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: code
+        targetType: code
+      id: e_60
+      source: transport_summary_v1
+      sourceHandle: source
+      target: cards_v1
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: code
+        targetType: code
+      id: e_61
+      source: route_summary_v1
+      sourceHandle: source
+      target: cards_v1
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: code
+        targetType: code
+      id: e_62
+      source: travel_weather_judge_v1
+      sourceHandle: source
+      target: cards_v1
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: code
+        targetType: llm
+      id: e_63
+      source: cards_v1
+      sourceHandle: source
+      target: travel_plan_llm_v1
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: code
+        targetType: llm
+      id: e_64
+      source: ticket_merge_v1
+      sourceHandle: source
+      target: travel_plan_llm_v1
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: code
+        targetType: llm
+      id: e_65
+      source: poi_rank_v1
+      sourceHandle: source
+      target: travel_plan_llm_v1
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: code
+        targetType: llm
+      id: e_66
+      source: hotel_merge_v1
+      sourceHandle: source
+      target: travel_plan_llm_v1
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: code
+        targetType: llm
+      id: e_67
+      source: transport_summary_v1
+      sourceHandle: source
+      target: travel_plan_llm_v1
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: code
+        targetType: llm
+      id: e_68
+      source: route_summary_v1
+      sourceHandle: source
+      target: travel_plan_llm_v1
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: code
+        targetType: llm
+      id: e_69
+      source: travel_weather_judge_v1
+      sourceHandle: source
+      target: travel_plan_llm_v1
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: llm
+        targetType: end
+      id: e_70
+      source: travel_plan_llm_v1
+      sourceHandle: source
+      target: travel_end_v1
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: code
+        targetType: end
+      id: e_71
+      source: cards_v1
+      sourceHandle: source
+      target: travel_end_v1
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    nodes:
+    - data:
+        selected: false
+        title: 出行信息与平台数据
+        type: start
+        variables:
+        - default: ''
+          hint: 缺少数据时标记待查询，不得猜测。
+          label: 出发城市
+          options: []
+          placeholder: ''
+          required: false
+          type: text-input
+          variable: origin_city
+        - default: ''
+          hint: 缺少数据时标记待查询，不得猜测。
+          label: 目的地城市
+          options: []
+          placeholder: ''
+          required: false
+          type: text-input
+          variable: destination_city
+        - default: ''
+          hint: 缺少数据时标记待查询，不得猜测。
+          label: 出发日期
+          options: []
+          placeholder: ''
+          required: false
+          type: text-input
+          variable: start_date
+        - default: ''
+          hint: 缺少数据时标记待查询，不得猜测。
+          label: 出行天数
+          options: []
+          placeholder: ''
+          required: false
+          type: text-input
+          variable: travel_days
+        - default: ''
+          hint: 缺少数据时标记待查询，不得猜测。
+          label: 同行人数
+          options: []
+          placeholder: ''
+          required: false
+          type: text-input
+          variable: companions
+        - default: ''
+          hint: 缺少数据时标记待查询，不得猜测。
+          label: 必去景点（可空）
+          options: []
+          placeholder: ''
+          required: false
+          type: text-input
+          variable: must_visit
+        - default: ''
+          hint: 按体力和同行情况选一个。
+          label: 走路接受度
+          options:
+          - 少走路
+          - 适中
+          - 可以多走
+          placeholder: 请选择，或跳过
+          required: false
+          type: select
+          variable: walking_tolerance
+        - default: ''
+          hint: 缺少数据时标记待查询，不得猜测。
+          label: 预算（可空）
+          options: []
+          placeholder: ''
+          required: false
+          type: text-input
+          variable: budget
+        - default: ''
+          hint: 按每天安排的松紧程度选一个。
+          label: 旅行节奏
+          options:
+          - 轻松
+          - 适中
+          - 紧凑
+          placeholder: 请选择，或跳过
+          required: false
+          type: select
+          variable: pace
+        - default: ''
+          hint: Dify Cloud 无法直接运行 Mac 上的 mttravel CLI。
+          label: 美团旅行查询结果（系统自动传入）
+          options: []
+          placeholder: 由本机 Flask 自动查询并传入；用户无需填写
+          required: false
+          type: text-input
+          variable: meituan_result
+        - default: 不需要
+          hint: ''
+          label: 是否需要城际交通（车次/航班）
+          options:
+          - 不需要
+          - 需要
+          placeholder: ''
+          required: true
+          type: select
+          variable: need_transport
+        - default: 往返
+          hint: ''
+          label: 需要查询的交通方向（去程/返程/往返）
+          options:
+          - 去程
+          - 返程
+          - 往返
+          placeholder: ''
+          required: true
+          type: select
+          variable: transport_scope
+      height: 397
+      id: travel_start_v1
+      position:
+        x: 60
+        y: 80
+      positionAbsolute:
+        x: 60
+        y: 80
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 243
+      zIndex: 0
+    - data:
+        code: "import json\n\ndef main(body: str) -> dict:\n    try:\n        data = json.loads(body or \"{}\")\n    except Exception:\n        data = {}\n    route = data.get(\"route\") or {}\n    paths = route.get(\"paths\") or []\n    path = paths[0] if paths else {}\n    try:\n        distance = float(path.get(\"distance\") or 0) / 1000\n    except Exception:\n        distance = 0.0\n    try:\n        duration = float(path.get(\"duration\") or 0) / 60\n    except Exception:\n        duration = 0.0\n    tolls = path.get(\"tolls\") or 0\n    taxi = route.get(\"taxi_cost\") or \"\"\n    if distance <= 0:\n        summary = \"高德未返回可用的城际驾车路线。\"\n    else:\n        hours = int(duration // 60)\n        minutes = int(round(duration % 60))\n        summary = \"高德城际驾车路线：约 %.1f 公里，约 %d 小时 %d 分钟，过路费约 %s 元\" % (distance, hours, minutes, tolls)\n        if taxi:\n            summary += \"，打车估算约 %s 元\" % taxi\n        summary += \"。\"\n    return {\n        \"summary\": summary,\n        \"distance_km\": \"%.1f\" % distance,\n        \"duration_min\": str(int(round(duration))),\n        \"tolls\": str(tolls),\n        \"taxi_cost\": str(taxi),\n    }\n"
+        code_language: python3
+        outputs:
+          distance_km:
+            children: null
+            type: string
+          duration_min:
+            children: null
+            type: string
+          summary:
+            children: null
+            type: string
+          taxi_cost:
+            children: null
+            type: string
+          tolls:
+            children: null
+            type: string
+        selected: false
+        title: 压缩城际路线（只给模型摘要）
+        type: code
+        variables:
+        - value_selector:
+          - travel_amap_route_v1
+          - body
+          value_type: string
+          variable: body
+      height: 51
+      id: route_summary_v1
+      position:
+        x: 2340
+        y: 280
+      positionAbsolute:
+        x: 2340
+        y: 280
+      selected: false
+      type: custom
+      width: 241
+      zIndex: 0
+    - data:
+        code: "def main(origin_city: str, destination_city: str, must_visit: str) -> dict:\n    return {\n        \"origin_address\": (origin_city or \"\").strip(),\n        \"destination_address\": (destination_city or \"\").strip(),\n        \"sight_keywords\": (must_visit or \"\").strip() or \"景点\"\n    }"
+        code_language: python3
+        outputs:
+          destination_address:
+            children: null
+            type: string
+          origin_address:
+            children: null
+            type: string
+          sight_keywords:
+            children: null
+            type: string
+        selected: false
+        title: 准备路线查询地点
+        type: code
+        variables:
+        - value_selector:
+          - travel_start_v1
+          - origin_city
+          value_type: string
+          variable: origin_city
+        - value_selector:
+          - travel_start_v1
+          - destination_city
+          value_type: string
+          variable: destination_city
+        - value_selector:
+          - travel_start_v1
+          - must_visit
+          value_type: string
+          variable: must_visit
+      height: 51
+      id: travel_route_inputs_v1
+      position:
+        x: 440
+        y: 480
+      positionAbsolute:
+        x: 440
+        y: 480
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 241
+      zIndex: 0
+    - data:
+        authorization:
+          config: null
+          type: no-auth
+        body:
+          data:
+          - type: text
+            value: ''
+          type: none
+        headers: ''
+        method: get
+        params: 'key:{{#env.AMAP_KEY_TEST#}}
+
+          address:{{#travel_route_inputs_v1.origin_address#}}
+
+          city:{{#travel_start_v1.origin_city#}}
+
+          output:JSON'
+        retry_config:
+          max_retries: 2
+          retry_enabled: true
+          retry_interval: 500
+        selected: false
+        ssl_verify: true
+        timeout:
+          max_connect_timeout: 10
+          max_read_timeout: 60
+          max_write_timeout: 60
+        title: 高德地理编码：路线起点
+        type: http-request
+        url: https://restapi.amap.com/v3/geocode/geo
+        variables: []
+      height: 136
+      id: travel_geocode_origin_v1
+      position:
+        x: 820
+        y: 680
+      positionAbsolute:
+        x: 820
+        y: 680
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 241
+      zIndex: 0
+    - data:
+        authorization:
+          config: null
+          type: no-auth
+        body:
+          data:
+          - type: text
+            value: ''
+          type: none
+        headers: ''
+        method: get
+        params: 'key:{{#env.AMAP_KEY_TEST#}}
+
+          address:{{#travel_route_inputs_v1.destination_address#}}
+
+          city:{{#travel_start_v1.destination_city#}}
+
+          output:JSON'
+        retry_config:
+          max_retries: 2
+          retry_enabled: true
+          retry_interval: 500
+        selected: false
+        ssl_verify: true
+        timeout:
+          max_connect_timeout: 10
+          max_read_timeout: 60
+          max_write_timeout: 60
+        title: 高德地理编码：路线终点
+        type: http-request
+        url: https://restapi.amap.com/v3/geocode/geo
+        variables: []
+      height: 136
+      id: travel_geocode_destination_v1
+      position:
+        x: 1200
+        y: 680
+      positionAbsolute:
+        x: 1200
+        y: 680
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 241
+      zIndex: 0
+    - data:
+        code: "import json\ndef first_location(body):\n    try:\n        data=json.loads(body or \"{}\")\n        items=data.get(\"geocodes\") or []\n        return str(items[0].get(\"location\") or \"\") if items else \"\"\n    except Exception:\n        return \"\"\ndef main(origin_body: str, destination_body: str) -> dict:\n    return {\"origin_location\":first_location(origin_body),\"destination_location\":first_location(destination_body)}"
+        code_language: python3
+        outputs:
+          destination_location:
+            children: null
+            type: string
+          origin_location:
+            children: null
+            type: string
+        selected: false
+        title: 提取高德起终点坐标
+        type: code
+        variables:
+        - value_selector:
+          - travel_geocode_origin_v1
+          - body
+          value_type: string
+          variable: origin_body
+        - value_selector:
+          - travel_geocode_destination_v1
+          - body
+          value_type: string
+          variable: destination_body
+      height: 51
+      id: travel_city_coords_v1
+      position:
+        x: 1580
+        y: 480
+      positionAbsolute:
+        x: 1580
+        y: 480
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 241
+      zIndex: 0
+    - data:
+        authorization:
+          config: null
+          type: no-auth
+        body:
+          data:
+          - type: text
+            value: ''
+          type: none
+        headers: ''
+        method: get
+        params: 'key:{{#env.AMAP_KEY_TEST#}}
+
+          origin:{{#travel_city_coords_v1.origin_location#}}
+
+          destination:{{#travel_city_coords_v1.destination_location#}}
+
+          strategy:32
+
+          output:json
+
+          extensions:base'
+        retry_config:
+          max_retries: 2
+          retry_enabled: true
+          retry_interval: 500
+        selected: false
+        ssl_verify: true
+        timeout:
+          max_connect_timeout: 10
+          max_read_timeout: 60
+          max_write_timeout: 60
+        title: 高德查询路线（路线起终点）
+        type: http-request
+        url: https://restapi.amap.com/v3/direction/driving
+        variables: []
+      height: 136
+      id: travel_amap_route_v1
+      position:
+        x: 1960
+        y: 680
+      positionAbsolute:
+        x: 1960
+        y: 680
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 241
+      zIndex: 0
+    - data:
+        authorization:
+          config: null
+          type: no-auth
+        body:
+          data:
+          - type: text
+            value: ''
+          type: none
+        headers: ''
+        method: get
+        params: 'key:{{#env.AMAP_KEY_TEST#}}
+
+          keywords:{{#travel_route_inputs_v1.sight_keywords#}}
+
+          region:{{#travel_start_v1.destination_city#}}
+
+          city_limit:true
+
+          types:110000
+
+          show_fields:business,photos
+
+          page_size:25
+
+          page_num:1'
+        retry_config:
+          max_retries: 2
+          retry_enabled: true
+          retry_interval: 500
+        selected: false
+        ssl_verify: true
+        timeout:
+          max_connect_timeout: 10
+          max_read_timeout: 60
+          max_write_timeout: 60
+        title: 高德景点：第1页
+        type: http-request
+        url: https://restapi.amap.com/v5/place/text
+        variables: []
+      height: 136
+      id: amap_sights_p1
+      position:
+        x: 820
+        y: 80
+      positionAbsolute:
+        x: 820
+        y: 80
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 241
+      zIndex: 0
+    - data:
+        authorization:
+          config: null
+          type: no-auth
+        body:
+          data:
+          - type: text
+            value: ''
+          type: none
+        headers: ''
+        method: get
+        params: 'key:{{#env.AMAP_KEY_TEST#}}
+
+          keywords:{{#travel_route_inputs_v1.sight_keywords#}}
+
+          region:{{#travel_start_v1.destination_city#}}
+
+          city_limit:true
+
+          types:110000
+
+          show_fields:business,photos
+
+          page_size:25
+
+          page_num:2'
+        retry_config:
+          max_retries: 2
+          retry_enabled: true
+          retry_interval: 500
+        selected: false
+        ssl_verify: true
+        timeout:
+          max_connect_timeout: 10
+          max_read_timeout: 60
+          max_write_timeout: 60
+        title: 高德景点：第2页
+        type: http-request
+        url: https://restapi.amap.com/v5/place/text
+        variables: []
+      height: 136
+      id: amap_sights_p2
+      position:
+        x: 1200
+        y: 80
+      positionAbsolute:
+        x: 1200
+        y: 80
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 241
+      zIndex: 0
+    - data:
+        authorization:
+          config: null
+          type: no-auth
+        body:
+          data:
+          - type: text
+            value: ''
+          type: none
+        headers: ''
+        method: get
+        params: 'key:{{#env.AMAP_KEY_TEST#}}
+
+          keywords:美食
+
+          region:{{#travel_start_v1.destination_city#}}
+
+          city_limit:true
+
+          types:050000
+
+          show_fields:business,photos
+
+          page_size:25
+
+          page_num:1'
+        retry_config:
+          max_retries: 2
+          retry_enabled: true
+          retry_interval: 500
+        selected: false
+        ssl_verify: true
+        timeout:
+          max_connect_timeout: 10
+          max_read_timeout: 60
+          max_write_timeout: 60
+        title: 高德美食：第1页
+        type: http-request
+        url: https://restapi.amap.com/v5/place/text
+        variables: []
+      height: 136
+      id: amap_food_p1
+      position:
+        x: 1580
+        y: 80
+      positionAbsolute:
+        x: 1580
+        y: 80
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 241
+      zIndex: 0
+    - data:
+        authorization:
+          config: null
+          type: no-auth
+        body:
+          data:
+          - type: text
+            value: ''
+          type: none
+        headers: ''
+        method: get
+        params: 'key:{{#env.AMAP_KEY_TEST#}}
+
+          keywords:美食
+
+          region:{{#travel_start_v1.destination_city#}}
+
+          city_limit:true
+
+          types:050000
+
+          show_fields:business,photos
+
+          page_size:25
+
+          page_num:2'
+        retry_config:
+          max_retries: 2
+          retry_enabled: true
+          retry_interval: 500
+        selected: false
+        ssl_verify: true
+        timeout:
+          max_connect_timeout: 10
+          max_read_timeout: 60
+          max_write_timeout: 60
+        title: 高德美食：第2页
+        type: http-request
+        url: https://restapi.amap.com/v5/place/text
+        variables: []
+      height: 136
+      id: amap_food_p2
+      position:
+        x: 1960
+        y: 80
+      positionAbsolute:
+        x: 1960
+        y: 80
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 241
+      zIndex: 0
+    - data:
+        code: "from datetime import datetime, timedelta\n\ndef main(origin_city: str, destination_city: str, start_date: str, travel_days: str) -> dict:\n    try:\n        days = max(1, int(travel_days or 1))\n    except Exception:\n        days = 1\n    try:\n        return_date = (datetime.strptime(start_date, \"%Y-%m-%d\") + timedelta(days=days - 1)).strftime(\"%Y-%m-%d\")\n    except Exception:\n        return_date = \"\"\n    return {\n        \"transport_city\": origin_city,\n        \"transport_query\": f\"{origin_city}到{destination_city}，{start_date}火车票查询\",\n        \"return_city\": destination_city,\n        \"return_query\": f\"{destination_city}到{origin_city}，{return_date or '返程日期待定'}火车票查询\",\n        \"sights_city\": destination_city,\n        \"sights_query\": f\"{destination_city}景点推荐，列出景点名称、地址、评分、门票、营业时间和图片链接；出行{days}天\",\n        \"hotels_city\": destination_city,\n        \"hotels_query\": f\"{destination_city}酒店推荐，列出酒店名称、地址、评分、价格和图片链接\",\n        \"food_city\": destination_city,\n        \"food_query\": f\"{destination_city}本地美食餐厅推荐，列出店名、地址、人均、评分、营业时间、招牌菜和图片链接\",\n        \"return_date\": return_date,\n    }\n"
+        code_language: python3
+        outputs:
+          food_city:
+            children: null
+            type: string
+          food_query:
+            children: null
+            type: string
+          hotels_city:
+            children: null
+            type: string
+          hotels_query:
+            children: null
+            type: string
+          return_city:
+            children: null
+            type: string
+          return_date:
+            children: null
+            type: string
+          return_query:
+            children: null
+            type: string
+          sights_city:
+            children: null
+            type: string
+          sights_query:
+            children: null
+            type: string
+          transport_city:
+            children: null
+            type: string
+          transport_query:
+            children: null
+            type: string
+        selected: false
+        title: 准备美团查询
+        type: code
+        variables:
+        - value_selector:
+          - travel_start_v1
+          - origin_city
+          value_type: string
+          variable: origin_city
+        - value_selector:
+          - travel_start_v1
+          - destination_city
+          value_type: string
+          variable: destination_city
+        - value_selector:
+          - travel_start_v1
+          - start_date
+          value_type: string
+          variable: start_date
+        - value_selector:
+          - travel_start_v1
+          - travel_days
+          value_type: string
+          variable: travel_days
+      height: 51
+      id: travel_meituan_inputs_v1
+      position:
+        x: 440
+        y: 280
+      positionAbsolute:
+        x: 440
+        y: 280
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 241
+      zIndex: 0
+    - data:
+        authorization:
+          config: null
+          type: no-auth
+        body:
+          data:
+          - type: text
+            value: '{"city":"{{#travel_meituan_inputs_v1.sights_city#}}","query":"{{#travel_meituan_inputs_v1.sights_query#}}"}'
+          type: raw-text
+        default_value:
+        - key: body
+          type: string
+          value: '{"code":"500","msg":"meituan error"}'
+        - key: status_code
+          type: number
+          value: 500
+        error_strategy: default-value
+        headers: 'Authorization: {{#env.AMAP_KEY2#}}
+
+          Content-Type: application/json'
+        method: post
+        params: ''
+        retry_config:
+          max_retries: 2
+          retry_enabled: true
+          retry_interval: 1500
+        selected: false
+        ssl_verify: true
+        timeout:
+          max_connect_timeout: 10
+          max_read_timeout: 120
+          max_write_timeout: 60
+        title: 美团：景点
+        type: http-request
+        url: https://mcp-open-cater.meituan.com/v1/api/voyage/openapi/query
+        variables: []
+      height: 188
+      id: travel_meituan_sights_v1
+      position:
+        x: 820
+        y: 1080
+      positionAbsolute:
+        x: 820
+        y: 1080
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 241
+      zIndex: 0
+    - data:
+        authorization:
+          config: null
+          type: no-auth
+        body:
+          data:
+          - type: text
+            value: '{"city":"{{#travel_meituan_inputs_v1.food_city#}}","query":"{{#travel_meituan_inputs_v1.food_query#}}"}'
+          type: raw-text
+        default_value:
+        - key: body
+          type: string
+          value: '{"code":"500","msg":"meituan error"}'
+        - key: status_code
+          type: number
+          value: 500
+        error_strategy: default-value
+        headers: 'Authorization: {{#env.AMAP_KEY2#}}
+
+          Content-Type: application/json'
+        method: post
+        params: ''
+        retry_config:
+          max_retries: 2
+          retry_enabled: true
+          retry_interval: 1500
+        selected: false
+        ssl_verify: true
+        timeout:
+          max_connect_timeout: 10
+          max_read_timeout: 120
+          max_write_timeout: 60
+        title: 美团：美食
+        type: http-request
+        url: https://mcp-open-cater.meituan.com/v1/api/voyage/openapi/query
+        variables: []
+      height: 188
+      id: travel_meituan_food_v1
+      position:
+        x: 820
+        y: 880
+      positionAbsolute:
+        x: 820
+        y: 880
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 241
+      zIndex: 0
+    - data:
+        code: "import json\n\ndef _read(raw: str):\n    try:\n        data = json.loads(raw or \"{}\")\n    except Exception:\n        return {\"status\": \"error\", \"error\": \"美团返回不是 JSON\"}\n    if str(data.get(\"code\")) != \"0\":\n        return {\"status\": \"error\", \"error\": str(data.get(\"msg\") or data.get(\"errorInfo\") or \"美团查询失败\")}\n    text = data.get(\"data\") or \"\"\n    return {\"status\": \"success\", \"text\": str(text).strip()}\n\ndef main(attractions: str, food: str) -> dict:\n    categories = {\n        \n        \n        \"attractions\": _read(attractions),\n        \"food\": _read(food),\n    }\n    for key in (\"attractions\", \"food\"):\n        if categories[key][\"status\"] == \"success\":\n            categories[key][\"text\"] = categories[key][\"text\"][:2200]\n    return {\"meituan_result\": json.dumps({\"platform\": \"美团旅行\", \"source\": \"Dify HTTP\",  \"categories\": categories}, ensure_ascii=False, separators=(\",\", \":\"))}\n"
+        code_language: python3
+        outputs:
+          meituan_result:
+            children: null
+            type: string
+        selected: false
+        title: 合并美团结果（只留名称）
+        type: code
+        variables:
+        - value_selector:
+          - travel_meituan_sights_v1
+          - body
+          value_type: string
+          variable: attractions
+        - value_selector:
+          - travel_meituan_food_v1
+          - body
+          value_type: string
+          variable: food
+      height: 51
+      id: travel_meituan_merge_v1
+      position:
+        x: 1200
+        y: 880
+      positionAbsolute:
+        x: 1200
+        y: 880
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 241
+      zIndex: 0
+    - data:
+        code: "def main(sights_json: str = '') -> dict:\n    import json\n    try:\n        items = json.loads(sights_json or '[]')\n    except Exception:\n        items = []\n    names = [x.get('name', '') for x in items[:6]]\n    while len(names) < 6:\n        names.append('')\n    return {f't{n}': names[n-1] for n in range(1, 7)}\n"
+        code_language: python3
+        desc: ''
+        outputs:
+          t1:
+            children: null
+            type: string
+          t2:
+            children: null
+            type: string
+          t3:
+            children: null
+            type: string
+          t4:
+            children: null
+            type: string
+          t5:
+            children: null
+            type: string
+          t6:
+            children: null
+            type: string
+        selected: false
+        title: 门票待查景点
+        type: code
+        variables:
+        - value_selector:
+          - poi_rank_v1
+          - sights_json
+          value_type: string
+          variable: sights_json
+      height: 51
+      id: ticket_prep_v1
+      position:
+        x: 2720
+        y: 80
+      positionAbsolute:
+        x: 2720
+        y: 80
+      selected: false
+      type: custom
+      width: 241
+      zIndex: 0
+    - data:
+        default_value:
+        - key: result
+          type: string
+          value: '{}'
+        - key: text
+          type: string
+          value: ''
+        - key: json
+          type: string
+          value: '[]'
+        desc: ''
+        error_strategy: default-value
+        params: {}
+        provider_id: 6f49c9f4-1a1e-4e6f-842a-4724346537d3
+        provider_name: tuniu-ticket
+        provider_type: mcp
+        retry_config:
+          max_retries: 1
+          retry_enabled: true
+          retry_interval: 1200
+        selected: false
+        title: 门票：1
+        tool_configurations: {}
+        tool_label: query_cheapest_tickets
+        tool_name: query_cheapest_tickets
+        tool_node_version: '2'
+        tool_parameters:
+          depart_date:
+            type: variable
+            value:
+            - travel_start_v1
+            - start_date
+          scenic_name:
+            type: variable
+            value:
+            - ticket_prep_v1
+            - t1
+        type: tool
+      height: 148
+      id: ticket_q1_v1
+      position:
+        x: 3100
+        y: 80
+      positionAbsolute:
+        x: 3100
+        y: 80
+      selected: false
+      type: custom
+      width: 241
+      zIndex: 0
+    - data:
+        default_value:
+        - key: result
+          type: string
+          value: '{}'
+        - key: text
+          type: string
+          value: ''
+        - key: json
+          type: string
+          value: '[]'
+        desc: ''
+        error_strategy: default-value
+        params: {}
+        provider_id: 6f49c9f4-1a1e-4e6f-842a-4724346537d3
+        provider_name: tuniu-ticket
+        provider_type: mcp
+        retry_config:
+          max_retries: 1
+          retry_enabled: true
+          retry_interval: 1200
+        selected: false
+        title: 门票：2
+        tool_configurations: {}
+        tool_label: query_cheapest_tickets
+        tool_name: query_cheapest_tickets
+        tool_node_version: '2'
+        tool_parameters:
+          depart_date:
+            type: variable
+            value:
+            - travel_start_v1
+            - start_date
+          scenic_name:
+            type: variable
+            value:
+            - ticket_prep_v1
+            - t2
+        type: tool
+      height: 148
+      id: ticket_q2_v1
+      position:
+        x: 3100
+        y: 280
+      positionAbsolute:
+        x: 3100
+        y: 280
+      selected: false
+      type: custom
+      width: 241
+      zIndex: 0
+    - data:
+        default_value:
+        - key: result
+          type: string
+          value: '{}'
+        - key: text
+          type: string
+          value: ''
+        - key: json
+          type: string
+          value: '[]'
+        desc: ''
+        error_strategy: default-value
+        params: {}
+        provider_id: 6f49c9f4-1a1e-4e6f-842a-4724346537d3
+        provider_name: tuniu-ticket
+        provider_type: mcp
+        retry_config:
+          max_retries: 1
+          retry_enabled: true
+          retry_interval: 1200
+        selected: false
+        title: 门票：3
+        tool_configurations: {}
+        tool_label: query_cheapest_tickets
+        tool_name: query_cheapest_tickets
+        tool_node_version: '2'
+        tool_parameters:
+          depart_date:
+            type: variable
+            value:
+            - travel_start_v1
+            - start_date
+          scenic_name:
+            type: variable
+            value:
+            - ticket_prep_v1
+            - t3
+        type: tool
+      height: 148
+      id: ticket_q3_v1
+      position:
+        x: 3100
+        y: 480
+      positionAbsolute:
+        x: 3100
+        y: 480
+      selected: false
+      type: custom
+      width: 241
+      zIndex: 0
+    - data:
+        default_value:
+        - key: result
+          type: string
+          value: '{}'
+        - key: text
+          type: string
+          value: ''
+        - key: json
+          type: string
+          value: '[]'
+        desc: ''
+        error_strategy: default-value
+        params: {}
+        provider_id: 6f49c9f4-1a1e-4e6f-842a-4724346537d3
+        provider_name: tuniu-ticket
+        provider_type: mcp
+        retry_config:
+          max_retries: 1
+          retry_enabled: true
+          retry_interval: 1200
+        selected: false
+        title: 门票：4
+        tool_configurations: {}
+        tool_label: query_cheapest_tickets
+        tool_name: query_cheapest_tickets
+        tool_node_version: '2'
+        tool_parameters:
+          depart_date:
+            type: variable
+            value:
+            - travel_start_v1
+            - start_date
+          scenic_name:
+            type: variable
+            value:
+            - ticket_prep_v1
+            - t4
+        type: tool
+      height: 148
+      id: ticket_q4_v1
+      position:
+        x: 3100
+        y: 680
+      positionAbsolute:
+        x: 3100
+        y: 680
+      selected: false
+      type: custom
+      width: 241
+      zIndex: 0
+    - data:
+        default_value:
+        - key: result
+          type: string
+          value: '{}'
+        - key: text
+          type: string
+          value: ''
+        - key: json
+          type: string
+          value: '[]'
+        desc: ''
+        error_strategy: default-value
+        params: {}
+        provider_id: 6f49c9f4-1a1e-4e6f-842a-4724346537d3
+        provider_name: tuniu-ticket
+        provider_type: mcp
+        retry_config:
+          max_retries: 1
+          retry_enabled: true
+          retry_interval: 1200
+        selected: false
+        title: 门票：5
+        tool_configurations: {}
+        tool_label: query_cheapest_tickets
+        tool_name: query_cheapest_tickets
+        tool_node_version: '2'
+        tool_parameters:
+          depart_date:
+            type: variable
+            value:
+            - travel_start_v1
+            - start_date
+          scenic_name:
+            type: variable
+            value:
+            - ticket_prep_v1
+            - t5
+        type: tool
+      height: 148
+      id: ticket_q5_v1
+      position:
+        x: 3100
+        y: 880
+      positionAbsolute:
+        x: 3100
+        y: 880
+      selected: false
+      type: custom
+      width: 241
+      zIndex: 0
+    - data:
+        default_value:
+        - key: result
+          type: string
+          value: '{}'
+        - key: text
+          type: string
+          value: ''
+        - key: json
+          type: string
+          value: '[]'
+        desc: ''
+        error_strategy: default-value
+        params: {}
+        provider_id: 6f49c9f4-1a1e-4e6f-842a-4724346537d3
+        provider_name: tuniu-ticket
+        provider_type: mcp
+        retry_config:
+          max_retries: 1
+          retry_enabled: true
+          retry_interval: 1200
+        selected: false
+        title: 门票：6
+        tool_configurations: {}
+        tool_label: query_cheapest_tickets
+        tool_name: query_cheapest_tickets
+        tool_node_version: '2'
+        tool_parameters:
+          depart_date:
+            type: variable
+            value:
+            - travel_start_v1
+            - start_date
+          scenic_name:
+            type: variable
+            value:
+            - ticket_prep_v1
+            - t6
+        type: tool
+      height: 148
+      id: ticket_q6_v1
+      position:
+        x: 3100
+        y: 1080
+      positionAbsolute:
+        x: 3100
+        y: 1080
+      selected: false
+      type: custom
+      width: 241
+      zIndex: 0
+    - data:
+        code: "import json\nimport re\nfrom datetime import datetime\n\n\nPRICE_KEYS = (\n    \"price\", \"salePrice\", \"minPrice\", \"lowestPrice\", \"ticketPrice\",\n    \"amount\", \"adultPrice\", \"retailPrice\",\n)\n\n\ndef _load(raw):\n    if isinstance(raw, (dict, list)):\n        return raw\n    s = str(raw or \"\").strip()\n    if not s:\n        return None\n    candidates = [s]\n    if \"{\" in s and \"}\" in s:\n        candidates.append(s[s.find(\"{\"):s.rfind(\"}\") + 1])\n    if \"[\" in s and \"]\" in s:\n        candidates.append(s[s.find(\"[\"):s.rfind(\"]\") + 1])\n    for candidate in candidates:\n        try:\n            return json.loads(candidate)\n        except Exception:\n            continue\n    return None\n\n\ndef _walk(obj):\n    if isinstance(obj, dict):\n        yield obj\n        for value in obj.values():\n            yield from _walk(value)\n    elif isinstance(obj, list):\n        for value in obj:\n            yield from _walk(value)\n\n\ndef _num(value):\n    if value is None or isinstance(value, bool):\n        return None\n    if isinstance(value, (int, float)):\n        return float(value)\n    match = re.search(r\"\\d+(?:\\.\\d+)?\", str(value).replace(\",\", \"\"))\n    return float(match.group()) if match else None\n\n\ndef parse_ticket(raw):\n    \"\"\"只从票务工具明确返回的字段中解析价格；查不到时返回 None。\"\"\"\n    obj = _load(raw)\n    candidates = []\n    if obj is not None:\n        for node in _walk(obj):\n            if not isinstance(node, dict):\n                continue\n            price = None\n            for key in PRICE_KEYS:\n                if key in node:\n                    price = _num(node.get(key))\n                    if price:\n                        break\n            if price and 0 < price < 5000:\n                product = \"\"\n                for name_key in (\"productName\", \"ticketName\", \"name\", \"title\", \"product_name\"):\n                    if node.get(name_key):\n                        product = str(node.get(name_key))[:40]\n                        break\n                candidates.append((price, product))\n\n    if not candidates:\n        text = str(raw or \"\")\n        match = re.findall(r\"(?:￥|¥|价格|最低)\\s*(\\d{2,5}(?:\\.\\d+)?)\", text)\n        if match:\n            return {\"price\": float(match[0]), \"product\": \"门票\", \"note\": \"\"}\n        return None\n\n    candidates.sort(key=lambda item: item[0])\n    return {\"price\": candidates[0][0], \"product\": candidates[0][1], \"note\": \"\"}\n\n\ndef _policy_text(sight):\n    keys = (\"ticketNote\", \"reservationNote\", \"openTime\", \"tags\", \"tips\", \"description\")\n    return \" \".join(str(sight.get(key) or \"\") for key in keys)\n\n\ndef _fee_state(sight):\n    explicit = str(sight.get(\"ticketType\") or \"\").strip()\n    if explicit in (\"free\", \"paid\", \"unknown\"):\n        return explicit\n\n    price = _num(sight.get(\"ticketPrice\") or sight.get(\"ticket\"))\n    if price and price > 0:\n        return \"paid\"\n\n    text = _policy_text(sight)\n    if re.search(r\"免费|免门票|免票|0元门票|门票0元|票价0元\", text):\n        return \"free\"\n    return \"unknown\"\n\n\ndef _reservation_state(sight):\n    explicit = str(sight.get(\"reservationRequired\") or \"\").strip()\n    if explicit in (\"yes\", \"no\", \"unknown\"):\n        return explicit\n\n    text = _policy_text(sight)\n    if re.search(r\"无需预约|不需预约|不需要预约|免预约|无需预订\", text):\n        return \"no\"\n    if re.search(r\"需预约|必须预约|需要预约|提前预约|实名预约|预约入园|预约参观\", text):\n        return \"yes\"\n    return \"unknown\"\n\n\ndef _ensure_taxonomy(sight, fee_state, reservation_state):\n    taxonomy = sight.setdefault(\"taxonomy\", {})\n    if not isinstance(taxonomy, dict):\n        taxonomy = {}\n        sight[\"taxonomy\"] = taxonomy\n\n    facets = taxonomy.setdefault(\"facets\", {})\n    if not isinstance(facets, dict):\n        facets = {}\n        taxonomy[\"facets\"] = facets\n\n    tags = taxonomy.setdefault(\"featureTags\", [])\n    if not isinstance(tags, list):\n        tags = []\n        taxonomy[\"featureTags\"] = tags\n\n    if fee_state in (\"free\", \"paid\"):\n        facets[\"fee\"] = fee_state\n    if reservation_state == \"yes\" and \"reservation_required\" not in tags:\n        tags.append(\"reservation_required\")\n\n\ndef main(sights_json: str = \"\", t1: str = \"\", t2: str = \"\", t3: str = \"\",\n         t4: str = \"\", t5: str = \"\", t6: str = \"\") -> dict:\n    try:\n        sights = json.loads(sights_json or \"[]\")\n    except Exception:\n        sights = []\n    if not isinstance(sights, list):\n        sights = []\n\n    checked_at = datetime.now().astimezone().isoformat(timespec=\"seconds\")\n    paid_count = 0\n    free_count = 0\n\n    for index, sight in enumerate(sights):\n        if not isinstance(sight, dict):\n            continue\n\n        sight.setdefault(\"ticketType\", \"unknown\")\n        sight.setdefault(\"ticketPrice\", None)\n        sight.setdefault(\"ticketNote\", \"\")\n        sight.setdefault(\"reservationRequired\", \"unknown\")\n        sight.setdefault(\"reservationNote\", \"\")\n        sight.setdefault(\"ticketSourceUrl\", \"\")\n        sight.setdefault(\"reservationSourceUrl\", \"\")\n\n        raw_ticket = (t1, t2, t3, t4, t5, t6)[index] if index < 6 else \"\"\n        parsed = parse_ticket(raw_ticket)\n        if parsed and parsed.get(\"price\"):\n            price = float(parsed[\"price\"])\n            product = parsed.get(\"product\") or \"门票\"\n            sight[\"ticket\"] = price\n            sight[\"ticketPrice\"] = price\n            sight[\"ticketType\"] = \"paid\"\n            sight[\"ticketNote\"] = product\n            sight[\"ticketSourceName\"] = \"途牛门票\"\n            sight[\"bookingCheckedAt\"] = checked_at\n            paid_count += 1\n\n        fee_state = _fee_state(sight)\n        reservation_state = _reservation_state(sight)\n        sight[\"ticketType\"] = fee_state\n        sight[\"reservationRequired\"] = reservation_state\n\n        if fee_state == \"free\":\n            sight[\"ticketPrice\"] = 0\n            if not sight.get(\"ticketNote\"):\n                sight[\"ticketNote\"] = \"明确免费\"\n            free_count += 1\n        elif fee_state == \"paid\" and sight.get(\"ticketPrice\") in (None, \"\"):\n            sight[\"ticketPrice\"] = _num(sight.get(\"ticket\"))\n\n        if reservation_state == \"yes\" and not sight.get(\"reservationNote\"):\n            sight[\"reservationNote\"] = \"现有开放/购票说明提示需预约，具体预约渠道以景区官方公告为准。\"\n\n        _ensure_taxonomy(sight, fee_state, reservation_state)\n\n    paid_names = [str(x.get(\"name\")) for x in sights if isinstance(x, dict) and x.get(\"ticketType\") == \"paid\"]\n    unknown_count = sum(1 for x in sights if isinstance(x, dict) and x.get(\"ticketType\") == \"unknown\")\n\n    if paid_names:\n        brief = \"已查到收费门票：\" + \"、\".join(paid_names[:6])\n    elif free_count:\n        brief = \"有明确免费说明的景点：%d 个；其余未查到票价的景点不按免费处理。\" % free_count\n    else:\n        brief = \"前6个景点未取到可靠票价；全部景点票价仍需官方/票务页确认，不按免费处理。\"\n\n    if unknown_count:\n        brief += \" 票价待确认 %d 个。\" % unknown_count\n\n    return {\n        \"sights_json\": json.dumps(sights, ensure_ascii=False),\n        \"ticket_brief\": brief,\n        \"ticket_hit\": str(paid_count),\n    }\n"
+        code_language: python3
+        desc: ''
+        outputs:
+          sights_json:
+            children: null
+            type: string
+          ticket_brief:
+            children: null
+            type: string
+          ticket_hit:
+            children: null
+            type: string
+        selected: false
+        title: 门票回填
+        type: code
+        variables:
+        - value_selector:
+          - poi_rank_v1
+          - sights_json
+          value_type: string
+          variable: sights_json
+        - value_selector:
+          - ticket_q1_v1
+          - result
+          value_type: string
+          variable: t1
+        - value_selector:
+          - ticket_q2_v1
+          - result
+          value_type: string
+          variable: t2
+        - value_selector:
+          - ticket_q3_v1
+          - result
+          value_type: string
+          variable: t3
+        - value_selector:
+          - ticket_q4_v1
+          - result
+          value_type: string
+          variable: t4
+        - value_selector:
+          - ticket_q5_v1
+          - result
+          value_type: string
+          variable: t5
+        - value_selector:
+          - ticket_q6_v1
+          - result
+          value_type: string
+          variable: t6
+      height: 51
+      id: ticket_merge_v1
+      position:
+        x: 3480
+        y: 80
+      positionAbsolute:
+        x: 3480
+        y: 80
+      selected: false
+      type: custom
+      width: 241
+      zIndex: 0
+    - data:
+        code: "import json, re, math\nfrom urllib.parse import quote\n\nFALLBACK = 'https://picsum.photos/seed/{}/800/600'\n\n\ndef _load(raw):\n    if isinstance(raw, (dict, list)):\n        return raw\n    s = str(raw or '').strip()\n    if not s:\n        return None\n    for cand in (s, s[s.find('{'):s.rfind('}') + 1] if '{' in s else '', s[s.find('['):s.rfind(']') + 1] if '[' in s else ''):\n        if not cand:\n            continue\n        try:\n            return json.loads(cand)\n        except Exception:\n            continue\n    return None\n\n\ndef _pois(raw):\n    obj = _load(raw)\n    out = []\n    if isinstance(obj, dict):\n        out = obj.get('pois') or []\n    elif isinstance(obj, list):\n        out = obj\n    return [p for p in out if isinstance(p, dict) and p.get('name')]\n\n\ndef _num(v, default=None):\n    if v in (None, '', '[]'):\n        return default\n    try:\n        return float(str(v).replace(',', ''))\n    except Exception:\n        return default\n\n\ndef _norm(s):\n    s = re.sub(r'[\\(（\\[【].*?[\\)）\\]】]', '', str(s or ''))\n    return re.sub(r'[^\\u4e00-\\u9fa5A-Za-z0-9]', '', s).lower()\n\n\ndef _sim(a, b):\n    a, b = _norm(a), _norm(b)\n    if not a or not b:\n        return 0.0\n    if a == b:\n        return 1.0\n    if a in b or b in a:\n        return 0.9\n    sa, sb = set(a), set(b)\n    j = len(sa & sb) / max(1, len(sa | sb))\n    return j\n\n\ndef _photo(p):\n    ph = p.get('photos') or []\n    for x in ph:\n        url = (x or {}).get('url') or ''\n        if url.startswith('http'):\n            return url\n    return ''\n\n\ndef _item(p, category, source, mrating=None):\n    biz = p.get('business') or {}\n    rating = _num(biz.get('rating'), _num(p.get('rating')))\n    cost = _num(biz.get('cost'), _num(p.get('cost')))\n    photos = p.get('photos') or []\n    name = p.get('name')\n    img = _photo(p)\n    score = 0.0\n    score += (rating if rating else 4.0) * 12\n    score += min(18, math.log(1 + len(photos)) * 9)\n    if cost:\n        score += 6 if (30 <= cost <= 200) else (3 if cost < 30 else 0)\n    if source == 'both':\n        score += 14\n    elif source == 'meituan':\n        score += 8\n    if mrating:\n        score += min(10, float(mrating))\n    score = max(35.0, min(99.0, round(score, 1)))\n    tags = biz.get('keytag') or biz.get('tag') or ''\n    if isinstance(tags, list):\n        tags = '、'.join([str(t) for t in tags[:4]])\n    return {\n        'name': name, 'category': category,\n        'address': p.get('address') or '', 'location': p.get('location') or '',\n        'tel': p.get('tel') or '', 'rating': rating, 'cost': cost,\n        'openTime': biz.get('opentime_today') or biz.get('opentime_week') or '',\n        'tags': str(tags)[:60],\n        'image': img, 'imageSource': 'amap' if img else '',\n        'recommendScore': score,\n        'amapId': p.get('id') or '', 'ticket': None, 'ticketNote': '',\n    }\n\n\ndef main(sights_p1: str = '', sights_p2: str = '', food_p1: str = '', food_p2: str = '',\n         meituan_result: str = '', city: str = '', must_visit: str = '', depart_date: str = '') -> dict:\n    warnings = []\n    sights = _pois(sights_p1) + _pois(sights_p2)\n    foods = _pois(food_p1) + _pois(food_p2)\n\n    def dedup(lst):\n        seen, out = set(), []\n        for p in lst:\n            key = _norm(p.get('name'))\n            if not key or key in seen:\n                continue\n            seen.add(key)\n            out.append(p)\n        return out\n\n    sights, foods = dedup(sights), dedup(foods)\n\n    # 美团侧名称（只取名字，不做 AI 补图）\n    mt = str(meituan_result or '')\n    mt_names = []\n    for seg in re.split(r'[；;、\\n，,]', mt):\n        seg = seg.strip()\n        if 2 <= len(seg) <= 22 and re.search(r'[\\u4e00-\\u9fa5]', seg) and 'http' not in seg:\n            seg = re.sub(r'^[\\d\\.\\-•\\s、]+', '', seg)\n            if seg and _norm(seg) not in [_norm(x) for x in mt_names]:\n                mt_names.append(seg)\n\n    sight_items = [_item(p, 'sight', 'amap') for p in sights]\n    food_items = [_item(p, 'food', 'amap') for p in foods]\n\n    # 高德没图/没收录的，用美团名字去高德候选里按名称匹配补图\n    def backfill(items, category):\n        for it in items:\n            if it['image']:\n                continue\n            best, bs = None, 0.0\n            for cand in items:\n                pass\n            it['image'] = FALLBACK.format(quote(it['name']))\n            it['imageSource'] = 'fallback'\n        return items\n\n    # 美团名字若未出现在高德结果里，也并入候选（图片走兜底）\n    def merge_names(items, category):\n        existing = [_norm(x['name']) for x in items]\n        for nm in mt_names:\n            if any(_sim(nm, e) >= 0.72 for e in existing):\n                continue\n            items.append({'name': nm, 'category': category, 'address': '', 'location': '', 'tel': '',\n                          'rating': None, 'cost': None, 'openTime': '', 'tags': '美团推荐',\n                          'image': FALLBACK.format(quote(nm)), 'imageSource': 'fallback',\n                          'recommendScore': 55.0, 'amapId': '', 'ticket': None, 'ticketNote': '美团推荐（高德未收录图片）'})\n            existing.append(_norm(nm))\n        return items\n\n    sight_items = merge_names(sight_items, 'sight')\n    food_items = merge_names(food_items, 'food')\n\n    # 必去点加权\n    mv = [_norm(x) for x in re.split(r'[、,，;；\\s]+', str(must_visit or '')) if x]\n    for it in sight_items:\n        if any(m in _norm(it['name']) or _norm(it['name']) in m for m in mv):\n            it['recommendScore'] = min(99.0, round(it['recommendScore'] + 8, 1))\n            it['mustVisit'] = True\n\n    sight_items = backfill(sight_items, 'sight')\n    food_items = backfill(food_items, 'food')\n    sight_items.sort(key=lambda x: (-x['recommendScore'], x['name']))\n    food_items.sort(key=lambda x: (-x['recommendScore'], x['name']))\n    sights_out, foods_out = sight_items[:30], food_items[:30]\n\n    targets = [x['name'] for x in sights_out[:6]]\n    while len(targets) < 6:\n        targets.append('')\n\n    brief = '景点：' + '；'.join(f\"{x['name']}({x['recommendScore']})\" for x in sights_out[:12])\n    brief += '\\n餐厅：' + '；'.join(f\"{x['name']}({x['recommendScore']})\" for x in foods_out[:12])\n\n    return {\n        'sights_json': json.dumps(sights_out, ensure_ascii=False),\n        'foods_json': json.dumps(foods_out, ensure_ascii=False),\n        'poi_brief': brief,\n        'ticket_name_1': targets[0], 'ticket_name_2': targets[1], 'ticket_name_3': targets[2],\n        'ticket_name_4': targets[3], 'ticket_name_5': targets[4], 'ticket_name_6': targets[5],\n        'sight_count': str(len(sights_out)), 'food_count': str(len(foods_out)),\n    }"
+        code_language: python3
+        desc: ''
+        outputs:
+          food_count:
+            children: null
+            type: string
+          foods_json:
+            children: null
+            type: string
+          poi_brief:
+            children: null
+            type: string
+          sight_count:
+            children: null
+            type: string
+          sights_json:
+            children: null
+            type: string
+          ticket_name_1:
+            children: null
+            type: string
+          ticket_name_2:
+            children: null
+            type: string
+          ticket_name_3:
+            children: null
+            type: string
+          ticket_name_4:
+            children: null
+            type: string
+          ticket_name_5:
+            children: null
+            type: string
+          ticket_name_6:
+            children: null
+            type: string
+        selected: false
+        title: 景点餐厅排名（高德补图）
+        type: code
+        variables:
+        - value_selector:
+          - amap_sights_p1
+          - body
+          value_type: string
+          variable: sights_p1
+        - value_selector:
+          - amap_sights_p2
+          - body
+          value_type: string
+          variable: sights_p2
+        - value_selector:
+          - amap_food_p1
+          - body
+          value_type: string
+          variable: food_p1
+        - value_selector:
+          - amap_food_p2
+          - body
+          value_type: string
+          variable: food_p2
+        - value_selector:
+          - travel_meituan_merge_v1
+          - meituan_result
+          value_type: string
+          variable: meituan_result
+        - value_selector:
+          - travel_start_v1
+          - destination_city
+          value_type: string
+          variable: city
+        - value_selector:
+          - travel_start_v1
+          - must_visit
+          value_type: string
+          variable: must_visit
+        - value_selector:
+          - travel_start_v1
+          - start_date
+          value_type: string
+          variable: depart_date
+      height: 51
+      id: poi_rank_v1
+      position:
+        x: 2340
+        y: 80
+      positionAbsolute:
+        x: 2340
+        y: 80
+      selected: false
+      type: custom
+      width: 241
+      zIndex: 0
+    - data:
+        code: "from datetime import datetime, timedelta\n\ndef _coords(raw):\n    try:\n        lng, lat = [float(x) for x in str(raw or \"\").split(\",\", 1)]\n        return \"%.2f,%.2f\" % (lng, lat)\n    except Exception:\n        return \"\"\n\ndef main(start_date: str, travel_days: str, destination_location: str, must_visit: str) -> dict:\n    try:\n        days = max(1, int(travel_days or 1))\n    except Exception:\n        days = 1\n    dates = []\n    try:\n        start = datetime.strptime(start_date, \"%Y-%m-%d\")\n        for i in range(days):\n            dates.append((start + timedelta(days=i)).strftime(\"%Y-%m-%d\"))\n    except Exception:\n        pass\n    return {\n        \"location\": _coords(destination_location),\n        \"target_dates\": \",\".join(dates),\n        \"need_month\": \"1\" if dates else \"0\",\n        \"mountain_hint\": must_visit or \"\",\n    }\n"
+        code_language: python3
+        outputs:
+          location:
+            children: null
+            type: string
+          mountain_hint:
+            children: null
+            type: string
+          need_month:
+            children: null
+            type: string
+          target_dates:
+            children: null
+            type: string
+        selected: false
+        title: 准备天气查询
+        type: code
+        variables:
+        - value_selector:
+          - travel_start_v1
+          - start_date
+          value_type: string
+          variable: start_date
+        - value_selector:
+          - travel_start_v1
+          - travel_days
+          value_type: string
+          variable: travel_days
+        - value_selector:
+          - travel_city_coords_v1
+          - destination_location
+          value_type: string
+          variable: destination_location
+        - value_selector:
+          - travel_start_v1
+          - must_visit
+          value_type: string
+          variable: must_visit
+      height: 51
+      id: travel_weather_inputs_v1
+      position:
+        x: 1960
+        y: 880
+      positionAbsolute:
+        x: 1960
+        y: 880
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 241
+      zIndex: 0
+    - data:
+        authorization:
+          config: null
+          type: no-auth
+        body:
+          data:
+          - type: text
+            value: ''
+          type: none
+        default_value:
+        - key: body
+          type: string
+          value: '{"status":"failed"}'
+        - key: status_code
+          type: number
+          value: 500
+        error_strategy: default-value
+        headers: 'Accept: application/json
+
+          X-QW-Api-Key: {{#env.QW_KEY#}}'
+        method: get
+        params: location:{{#travel_weather_inputs_v1.location#}}
+        retry_config:
+          max_retries: 1
+          retry_enabled: true
+          retry_interval: 1200
+        selected: false
+        ssl_verify: true
+        timeout:
+          max_connect_timeout: 10
+          max_read_timeout: 45
+          max_write_timeout: 30
+        title: 和风天气：实时
+        type: http-request
+        url: '{{#env.QW_BASE#}}/v7/weather/now'
+        variables: []
+      height: 176
+      id: travel_weather_now_v1
+      position:
+        x: 2340
+        y: 480
+      positionAbsolute:
+        x: 2340
+        y: 480
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 241
+      zIndex: 0
+    - data:
+        authorization:
+          config: null
+          type: no-auth
+        body:
+          data:
+          - type: text
+            value: ''
+          type: none
+        default_value:
+        - key: body
+          type: string
+          value: '{"status":"failed"}'
+        - key: status_code
+          type: number
+          value: 500
+        error_strategy: default-value
+        headers: 'Accept: application/json
+
+          X-QW-Api-Key: {{#env.QW_KEY#}}'
+        method: get
+        params: location:{{#travel_weather_inputs_v1.location#}}
+        retry_config:
+          max_retries: 1
+          retry_enabled: true
+          retry_interval: 1200
+        selected: false
+        ssl_verify: true
+        timeout:
+          max_connect_timeout: 10
+          max_read_timeout: 45
+          max_write_timeout: 30
+        title: 和风天气：30 天预报
+        type: http-request
+        url: '{{#env.QW_BASE#}}/v7/weather/30d'
+        variables: []
+      height: 176
+      id: travel_weather_daily_v1
+      position:
+        x: 2720
+        y: 280
+      positionAbsolute:
+        x: 2720
+        y: 280
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 241
+      zIndex: 0
+    - data:
+        code: "import json\nfrom datetime import datetime, timezone\n\nWEEK = [\"周一\",\"周二\",\"周三\",\"周四\",\"周五\",\"周六\",\"周日\"]\n\nSKY_CAIYUN = {\n \"CLEAR_DAY\":\"晴\",\"CLEAR_NIGHT\":\"晴\",\"PARTLY_CLOUDY_DAY\":\"多云\",\"PARTLY_CLOUDY_NIGHT\":\"多云\",\n \"CLOUDY\":\"阴\",\"LIGHT_HAZE\":\"轻度雾霾\",\"MODERATE_HAZE\":\"中度雾霾\",\"HEAVY_HAZE\":\"重度雾霾\",\n \"LIGHT_RAIN\":\"小雨\",\"MODERATE_RAIN\":\"中雨\",\"HEAVY_RAIN\":\"大雨\",\"STORM_RAIN\":\"暴雨\",\n \"FOG\":\"雾\",\"LIGHT_SNOW\":\"小雪\",\"MODERATE_SNOW\":\"中雪\",\"HEAVY_SNOW\":\"大雪\",\"STORM_SNOW\":\"暴雪\",\n \"DUST\":\"浮尘\",\"SAND\":\"沙尘\",\"WIND\":\"大风\",\"WEAK_RAIN\":\"毛毛雨\",\n}\nBAD_SKY = (\"雨\",\"雪\",\"雷\",\"雾\",\"霾\",\"沙\",\"尘\")\nMOUNTAIN_KEYS = (\"雪山\",\"日照金山\",\"梅里\",\"贡嘎\",\"玉龙\",\"四姑娘\",\"稻城\",\"亚丁\",\"珠峰\",\"南迦巴瓦\",\"哈巴\",\"白马\",\"雨崩\",\"卡瓦格博\")\n\ndef _load(body):\n    try:\n        return json.loads(body or \"{}\")\n    except Exception:\n        return None\n\ndef _f(v, d=0.0):\n    try:\n        return float(v)\n    except Exception:\n        return d\n\ndef _clamp_pct(v):\n    return max(0, min(100, int(round(v))))\n\ndef moon_phase(date_str):\n    try:\n        d = datetime.strptime(date_str, \"%Y-%m-%d\").replace(tzinfo=timezone.utc)\n    except Exception:\n        return 0.5, \"未知\"\n    ref = datetime(2000, 1, 6, 18, 14, tzinfo=timezone.utc)\n    phase = ((d - ref).total_seconds() / 86400.0 % 29.530588853) / 29.530588853\n    if phase < 0.03 or phase > 0.97: name = \"新月\"\n    elif phase < 0.22: name = \"蛾眉月\"\n    elif phase < 0.28: name = \"上弦月\"\n    elif phase < 0.47: name = \"盈凸月\"\n    elif phase < 0.53: name = \"满月\"\n    elif phase < 0.72: name = \"亏凸月\"\n    elif phase < 0.78: name = \"下弦月\"\n    else: name = \"残月\"\n    return phase, name\n\ndef moon_bonus(phase):\n    if phase < 0.03 or phase > 0.97: return 15, \"新月，夜空最暗\"\n    if phase < 0.22 or phase > 0.78: return 10, \"细月相，月光干扰小\"\n    if phase < 0.28 or 0.72 <= phase < 0.78: return 5, \"上下弦月，月光干扰中等\"\n    if 0.47 <= phase <= 0.53: return -10, \"满月，月光过亮\"\n    return 0, \"\"\n\n# ---------- provider parsers: all return a common day dict list ----------\n\ndef parse_caiyun(now_body, daily_body):\n    now = _load(now_body) or {}\n    daily = _load(daily_body) or {}\n    if str(now.get(\"status\")) != \"ok\" and str(daily.get(\"status\")) != \"ok\":\n        return None, None\n    dd = ((daily.get(\"result\") or {}).get(\"daily\") or {}) if str(daily.get(\"status\")) == \"ok\" else {}\n\n    def by_date(key, field=None):\n        out = {}\n        for item in dd.get(key) or []:\n            date = str(item.get(\"date\") or \"\")[:10]\n            if date:\n                out[date] = item.get(field) if field else item\n        return out\n\n    astro = by_date(\"astro\"); cloud = by_date(\"cloudrate\"); vis = by_date(\"visibility\")\n    temp = by_date(\"temperature\"); hum = by_date(\"humidity\"); wind = by_date(\"wind\")\n    dp = by_date(\"precipitation_08h_20h\"); np = by_date(\"precipitation_20h_32h\")\n    sky_d = by_date(\"skycon_08h_20h\", \"value\"); sky_n = by_date(\"skycon_20h_32h\", \"value\")\n    uv = {}\n    for item in (((dd.get(\"life_index\") or {}).get(\"ultraviolet\")) or []):\n        uv[str(item.get(\"date\"))[:10]] = item.get(\"desc\") or \"\"\n\n    days = []\n    for date in sorted(cloud.keys()):\n        w = (wind.get(date) or {}).get(\"avg\") or {}\n        c = cloud.get(date) or {}; v = vis.get(date) or {}; t = temp.get(date) or {}; h = hum.get(date) or {}\n        days.append({\n            \"date\": date,\n            \"day_sky\": SKY_CAIYUN.get(str(sky_d.get(date) or \"\"), str(sky_d.get(date) or \"未知\")),\n            \"night_sky\": SKY_CAIYUN.get(str(sky_n.get(date) or \"\"), str(sky_n.get(date) or \"未知\")),\n            \"temp_min\": round(_f(t.get(\"min\"))) if t.get(\"min\") is not None else \"\",\n            \"temp_max\": round(_f(t.get(\"max\"))) if t.get(\"max\") is not None else \"\",\n            \"cloud\": _clamp_pct(_f(c.get(\"avg\")) * 100),\n            \"vis\": round(_f(v.get(\"avg\")), 1),\n            \"day_pop\": _clamp_pct(_f((dp.get(date) or {}).get(\"probability\")) * 100),\n            \"night_pop\": _clamp_pct(_f((np.get(date) or {}).get(\"probability\")) * 100),\n            \"sunrise\": ((astro.get(date) or {}).get(\"sunrise\") or {}).get(\"time\") or \"\",\n            \"sunset\": ((astro.get(date) or {}).get(\"sunset\") or {}).get(\"time\") or \"\",\n            \"moon_name\": \"\",\n            \"uv\": uv.get(date) or \"\",\n            \"wind\": (\"%.0f km/h\" % _f(w.get(\"speed\"))) if w.get(\"speed\") is not None else \"\",\n            \"humidity\": _clamp_pct(_f(h.get(\"avg\")) * 100),\n        })\n\n    now_note = \"\"\n    rt = (now.get(\"result\") or {}).get(\"realtime\") or {}\n    if rt:\n        now_note = \"实时：%s，%.0f℃，云量%d%%，能见度%.0f公里\" % (\n            SKY_CAIYUN.get(str(rt.get(\"skycon\") or \"\"), \"未知\"),\n            _f(rt.get(\"temperature\")), _clamp_pct(_f(rt.get(\"cloudrate\")) * 100), _f(rt.get(\"visibility\")))\n    return days, (\"彩云天气\", now_note)\n\ndef parse_qweather(now_body, daily_body):\n    daily = _load(daily_body) or {}\n    if str(daily.get(\"code\")) != \"200\":\n        return None, None\n    items = daily.get(\"daily\") or []\n    days = []\n    for it in items:\n        date = str(it.get(\"fxDate\") or \"\")[:10]\n        if not date:\n            continue\n        cloud_raw = it.get(\"cloud\")\n        cloud = _clamp_pct(_f(cloud_raw)) if cloud_raw not in (None, \"\") else -1\n        if cloud < 0:\n            # 30d 有时不给 cloud，用天气现象兜底估算\n            text = str(it.get(\"textDay\") or \"\") + str(it.get(\"textNight\") or \"\")\n            cloud = 10 if \"晴\" in text else 45 if \"多云\" in text else 80 if \"阴\" in text else 90\n        vis = _f(it.get(\"vis\"), -1)\n        if vis < 0:\n            vis = 20\n        pop = it.get(\"pop\")\n        if pop not in (None, \"\"):\n            pop_pct = _clamp_pct(_f(pop))\n        else:\n            # v7 的 30d 不返回降水概率，用天气现象 + 降水量推断\n            text = str(it.get(\"textDay\") or \"\") + str(it.get(\"textNight\") or \"\")\n            precip = _f(it.get(\"precip\"), 0.0)\n            if any(k in text for k in (\"雨\", \"雪\", \"雷\")):\n                pop_pct = 70\n            elif precip > 0:\n                pop_pct = 20\n            else:\n                pop_pct = 0\n        days.append({\n            \"date\": date,\n            \"day_sky\": str(it.get(\"textDay\") or \"未知\"),\n            \"night_sky\": str(it.get(\"textNight\") or \"未知\"),\n            \"temp_min\": it.get(\"tempMin\") if it.get(\"tempMin\") is not None else \"\",\n            \"temp_max\": it.get(\"tempMax\") if it.get(\"tempMax\") is not None else \"\",\n            \"cloud\": cloud,\n            \"vis\": round(vis, 1),\n            \"day_pop\": pop_pct,\n            \"night_pop\": pop_pct,\n            \"sunrise\": str(it.get(\"sunrise\") or \"\"),\n            \"sunset\": str(it.get(\"sunset\") or \"\"),\n            \"moon_name\": str(it.get(\"moonPhase\") or \"\"),\n            \"uv\": str(it.get(\"uvIndex\") or \"\"),\n            \"wind\": (str(it.get(\"windDirDay\") or \"\") + str(it.get(\"windScaleDay\") or \"\") + \"级\").strip(),\n            \"humidity\": _clamp_pct(_f(it.get(\"humidity\"))) if it.get(\"humidity\") not in (None, \"\") else \"\",\n        })\n    now_note = \"\"\n    now = _load(now_body) or {}\n    if str(now.get(\"code\")) == \"200\" and now.get(\"now\"):\n        n = now[\"now\"]\n        now_note = \"实时：%s，%s℃，湿度%s%%\" % (n.get(\"text\"), n.get(\"temp\"), n.get(\"humidity\"))\n    return days, (\"和风天气\", now_note)\n\ndef detect_and_parse(now_body, daily_body):\n    d = _load(daily_body) or {}\n    if str(d.get(\"code\")) == \"200\" and isinstance(d.get(\"daily\"), list):\n        return parse_qweather(now_body, daily_body)\n    if str(d.get(\"status\")) == \"ok\":\n        return parse_caiyun(now_body, daily_body)\n    return None, None\n\n# ---------- scoring ----------\n\ndef star_verdict(day):\n    score = 0; reasons = []\n    cloud = day[\"cloud\"]; pop = day[\"night_pop\"]; vis = day[\"vis\"]\n    if cloud <= 15: score += 45; reasons.append(\"夜间云量约 %d%%，晴朗\" % cloud)\n    elif cloud <= 35: score += 32; reasons.append(\"夜间云量约 %d%%，少云\" % cloud)\n    elif cloud <= 60: score += 16; reasons.append(\"夜间云量约 %d%%，多云\" % cloud)\n    else: reasons.append(\"夜间云量约 %d%%，云层厚\" % cloud)\n    if pop <= 10: score += 25\n    elif pop <= 30: score += 12; reasons.append(\"夜间降水概率约 %d%%\" % pop)\n    else: reasons.append(\"夜间降水概率约 %d%%，观星风险高\" % pop)\n    if vis >= 20: score += 15\n    elif vis >= 10: score += 8; reasons.append(\"能见度约 %.0f 公里\" % vis)\n    else: reasons.append(\"能见度约 %.0f 公里，通透度差\" % vis)\n    b, why = moon_bonus(day[\"phase\"])\n    score += b\n    if why: reasons.append(why)\n    if any(k in day[\"night_sky\"] for k in BAD_SKY):\n        score = min(score, 25); reasons.append(\"夜间天气「%s」\" % day[\"night_sky\"])\n    score = max(0, min(100, score))\n    level = \"极佳\" if score >= 75 else \"适合\" if score >= 55 else \"一般\" if score >= 35 else \"不适合\"\n    return {\"score\": score, \"level\": level, \"reasons\": reasons}\n\ndef sunrise_verdict(day):\n    if not day[\"sunrise\"] or day[\"sunrise\"] in (\"--\", \"None\"):\n        return {\"score\": 0, \"level\": \"不适合\", \"reasons\": [\"当天没有可用的日出时间\"]}\n    score = 0; reasons = []\n    cloud = day[\"cloud\"]; pop = day[\"day_pop\"]; vis = day[\"vis\"]\n    if cloud <= 25: score += 45; reasons.append(\"清晨云量约 %d%%，见日出概率高\" % cloud)\n    elif cloud <= 50: score += 28; reasons.append(\"清晨云量约 %d%%，可能见到\" % cloud)\n    elif cloud <= 75: score += 12; reasons.append(\"清晨云量约 %d%%，遮挡明显\" % cloud)\n    else: reasons.append(\"清晨云量约 %d%%，大概率被云遮\" % cloud)\n    if pop <= 20: score += 25\n    elif pop <= 40: score += 12; reasons.append(\"降水概率约 %d%%\" % pop)\n    else: reasons.append(\"降水概率约 %d%%，不宜等日出\" % pop)\n    if vis >= 10: score += 20\n    elif vis >= 5: score += 10; reasons.append(\"能见度约 %.0f 公里\" % vis)\n    else: reasons.append(\"能见度约 %.0f 公里，视野受限\" % vis)\n    if \"晴\" in day[\"day_sky\"]: score += 10\n    score = max(0, min(100, score))\n    level = \"极佳\" if score >= 78 else \"适合\" if score >= 58 else \"一般\" if score >= 38 else \"不适合\"\n    return {\"score\": score, \"level\": level, \"reasons\": reasons}\n\ndef mountain_verdict(sun, day, hint, destination):\n    if not any(k in (hint or \"\") + \" \" + (destination or \"\") for k in MOUNTAIN_KEYS):\n        return {\"applicable\": False, \"score\": 0, \"level\": \"不涉及\", \"reasons\": [\"本次目的地没有雪山，不涉及日照金山\"]}\n    score = sun[\"score\"]; reasons = list(sun[\"reasons\"])\n    if day[\"cloud\"] <= 15:\n        score = min(100, score + 10); reasons.append(\"低云量，雪山顶被照亮的概率高\")\n    level = \"极佳\" if score >= 80 else \"较可能\" if score >= 60 else \"一般\" if score >= 40 else \"较难\"\n    return {\"applicable\": True, \"score\": score, \"level\": level, \"reasons\": reasons}\n\ndef enrich(day, hint, destination):\n    phase, moon_name = moon_phase(day[\"date\"])\n    day = dict(day)\n    day[\"phase\"] = phase\n    day[\"moon_phase\"] = day.get(\"moon_name\") or moon_name\n    try:\n        day[\"weekday\"] = WEEK[datetime.strptime(day[\"date\"], \"%Y-%m-%d\").weekday()]\n    except Exception:\n        day[\"weekday\"] = \"\"\n    sun = sunrise_verdict(day)\n    return {\n        \"date\": day[\"date\"], \"weekday\": day[\"weekday\"],\n        \"text_day\": day[\"day_sky\"], \"text_night\": day[\"night_sky\"],\n        \"temp_min\": day[\"temp_min\"], \"temp_max\": day[\"temp_max\"],\n        \"precip\": \"\", \"pop\": day[\"night_pop\"], \"cloud\": day[\"cloud\"], \"vis\": day[\"vis\"],\n        \"humidity\": day[\"humidity\"], \"uv\": day[\"uv\"], \"wind\": day[\"wind\"],\n        \"sunrise\": day[\"sunrise\"], \"sunset\": day[\"sunset\"], \"moon_phase\": day[\"moon_phase\"],\n        \"stargazing\": star_verdict(day), \"sunrise_view\": sun,\n        \"snow_mountain\": mountain_verdict(sun, day, hint, destination),\n    }\n\ndef main(now_body: str, daily_body: str, target_dates: str, mountain_hint: str, destination_city: str, start_date: str) -> dict:\n    raw_days, meta = detect_and_parse(now_body, daily_body)\n    targets = [x for x in str(target_dates or \"\").split(\",\") if x]\n    if not raw_days:\n        payload = {\"available\": False, \"reason\": \"天气接口未返回可用数据（请检查天气 token 与额度）\",\n                   \"days\": [], \"trip_verdict\": {\"level\": \"未知\", \"summary\": \"本次没有拿到天气数据，行程不含天气判断。\", \"bad_dates\": []},\n                   \"recommendation\": {\"available\": False, \"best\": [], \"note\": \"天气数据缺失\"},\n                   \"advice\": [\"天气数据暂缺，出发前请另行查看预报。\"]}\n        return {\"weather_json\": json.dumps(payload, ensure_ascii=False, separators=(\",\", \":\")), \"weather_brief\": \"天气数据缺失，不要编造天气\"}\n\n    source_name, now_note = meta\n    all_dates = [d[\"date\"] for d in raw_days]\n    by_date = {d[\"date\"]: d for d in raw_days}\n    trip = [enrich(by_date[d], mountain_hint, destination_city) for d in targets if d in by_date]\n    missing = [d for d in targets if d not in by_date]\n    window_only = False\n    displayed = trip\n    if not trip:\n        window_only = True\n        displayed = [enrich(by_date[d], mountain_hint, destination_city) for d in all_dates]\n\n    bad = [d[\"date\"] for d in trip if d[\"stargazing\"][\"level\"] == \"不适合\" and d[\"sunrise_view\"][\"level\"] == \"不适合\"]\n    rainy = [d[\"date\"] for d in trip if any(k in (d[\"text_day\"] + d[\"text_night\"]) for k in BAD_SKY)]\n    bad = sorted(set(bad + rainy))\n    if not trip:\n        verdict = {\"level\": \"未知\", \"summary\": \"行程日期（%s）不在当前可查预报（%s 至 %s）内，暂时无法判断天气；建议出发前 3 天再查一次。\" % (\"、\".join(targets), all_dates[0], all_dates[-1]), \"bad_dates\": []}\n    elif bad:\n        verdict = {\"level\": \"不理想\", \"summary\": \"行程内有 %d 天天气较差（%s），建议调整日期或把户外项目改为室内。\" % (len(bad), \"、\".join(bad)), \"bad_dates\": bad}\n    elif all(d[\"stargazing\"][\"level\"] in (\"极佳\", \"适合\") for d in trip):\n        verdict = {\"level\": \"很好\", \"summary\": \"行程期间整体晴朗，观星与日出条件都不错。\", \"bad_dates\": []}\n    else:\n        verdict = {\"level\": \"尚可\", \"summary\": \"行程期间天气一般，观星与日出有不确定性，建议留出备选时间。\", \"bad_dates\": []}\n\n    window_note = \"未来 %d 天（%s）\" % (len(all_dates), source_name)\n    weak = any(d[\"stargazing\"][\"level\"] == \"不适合\" or d[\"sunrise_view\"][\"level\"] == \"不适合\" for d in trip)\n    best = []\n    if bad or weak:\n        scored = []\n        for d in all_dates:\n            if d in targets: continue\n            item = enrich(by_date[d], mountain_hint, destination_city)\n            composite = item[\"stargazing\"][\"score\"] * 0.55 + item[\"sunrise_view\"][\"score\"] * 0.45\n            if any(k in (item[\"text_day\"] + item[\"text_night\"]) for k in BAD_SKY): composite -= 30\n            scored.append((composite, item))\n        # prefer dates on/after the planned start, then fall back to earlier ones\n        start = str(start_date or \"\")\n        later = [x for x in scored if x[1][\"date\"] >= start]\n        earlier = [x for x in scored if x[1][\"date\"] < start]\n        scored = sorted(later, key=lambda x: -x[0]) + sorted(earlier, key=lambda x: -x[0])\n        picked = []\n        for composite, item in scored:\n            if composite < 45: continue\n            if any(abs((datetime.strptime(item[\"date\"], \"%Y-%m-%d\") - datetime.strptime(p[\"date\"], \"%Y-%m-%d\")).days) < 2 for p in picked): continue\n            picked.append({\"date\": item[\"date\"], \"weekday\": item[\"weekday\"], \"text_day\": item[\"text_day\"], \"text_night\": item[\"text_night\"],\n                           \"temp_min\": item[\"temp_min\"], \"temp_max\": item[\"temp_max\"],\n                           \"stargazing\": item[\"stargazing\"][\"level\"], \"sunrise_view\": item[\"sunrise_view\"][\"level\"], \"score\": round(composite)})\n            if len(picked) >= 3: break\n        best = picked\n\n    advice = []\n    if now_note: advice.append(now_note)\n    if window_only:\n        advice.append(\"当前预报只覆盖 %s 至 %s，已按窗口展示作为参考；出发前再查会得到行程当天的准确判断。\" % (all_dates[0], all_dates[-1]))\n    if trip:\n        f = trip[0]\n        advice.append(\"行程首日 %s %s，%s~%s℃，%s。\" % (f[\"date\"], f[\"text_day\"], f[\"temp_min\"], f[\"temp_max\"], f[\"wind\"] or \"风力未返回\"))\n        advice.append((\"当晚适合观星：\" if f[\"stargazing\"][\"level\"] in (\"极佳\", \"适合\") else \"当晚观星条件一般：\") + \"；\".join(f[\"stargazing\"][\"reasons\"][:2]) + \"。\")\n        if f[\"sunrise\"]:\n            advice.append(\"日出 %s，日落 %s。\" % (f[\"sunrise\"], f[\"sunset\"]))\n        if f[\"snow_mountain\"][\"applicable\"]:\n            advice.append(\"日照金山概率：%s。\" % f[\"snow_mountain\"][\"level\"])\n    if bad:\n        advice.append(\"建议避开 %s，或把这些天安排为室内/交通日。\" % \"、\".join(bad))\n    if best:\n        advice.append(\"更推荐的日期：%s（%s）。\" % (\"、\".join(\"%s(%s)\" % (b[\"date\"], b[\"weekday\"]) for b in best), window_note))\n    elif bad or weak:\n        advice.append(\"当前预报窗口内没有明显更好的日期，建议再观察几天。\")\n\n    payload = {\"available\": True, \"location\": destination_city, \"source\": source_name + \" · \" + window_note,\n               \"days\": displayed, \"window_only\": window_only, \"missing_dates\": missing,\n               \"trip_verdict\": verdict,\n               \"recommendation\": {\"available\": bool(best), \"window\": window_note, \"best\": best,\n                                  \"note\": \"\" if best else (\"窗口内没有明显更好的日期\" if bad else \"行程天气没有明显问题\")},\n               \"advice\": advice}\n\n    lines = [\"天气来源：%s；窗口 %s；目的地 %s。\" % (source_name, window_note, destination_city)]\n    if now_note: lines.append(now_note)\n    for d in displayed:\n        lines.append(\"%s(%s) %s/%s %s~%s℃ 云量%s%% 夜间降水%s%% 能见度%skm 日出%s 日落%s 月相%s；观星:%s(%d)；看日出:%s(%d)\" % (\n            d[\"date\"], d[\"weekday\"], d[\"text_day\"], d[\"text_night\"], d[\"temp_min\"], d[\"temp_max\"],\n            d[\"cloud\"], d[\"pop\"], d[\"vis\"], d[\"sunrise\"], d[\"sunset\"], d[\"moon_phase\"],\n            d[\"stargazing\"][\"level\"], d[\"stargazing\"][\"score\"], d[\"sunrise_view\"][\"level\"], d[\"sunrise_view\"][\"score\"]))\n        if d[\"snow_mountain\"][\"applicable\"]:\n            lines.append(\"  日照金山：%s（%d）\" % (d[\"snow_mountain\"][\"level\"], d[\"snow_mountain\"][\"score\"]))\n    lines.append(\"整体判断：%s %s\" % (verdict[\"level\"], verdict[\"summary\"]))\n    if best:\n        lines.append(\"推荐替代日期：%s\" % \"；\".join(\"%s(%s) %s/%s\" % (b[\"date\"], b[\"weekday\"], b[\"text_day\"], b[\"text_night\"]) for b in best))\n    lines.append(\"要点：\" + \" \".join(advice))\n    return {\"weather_json\": json.dumps(payload, ensure_ascii=False, separators=(\",\", \":\")), \"weather_brief\": \"\\n\".join(lines)}\n"
+        code_language: python3
+        outputs:
+          weather_brief:
+            children: null
+            type: string
+          weather_json:
+            children: null
+            type: string
+        selected: false
+        title: 天气与观星/日出判断
+        type: code
+        variables:
+        - value_selector:
+          - travel_weather_now_v1
+          - body
+          value_type: string
+          variable: now_body
+        - value_selector:
+          - travel_weather_daily_v1
+          - body
+          value_type: string
+          variable: daily_body
+        - value_selector:
+          - travel_weather_inputs_v1
+          - target_dates
+          value_type: string
+          variable: target_dates
+        - value_selector:
+          - travel_weather_inputs_v1
+          - mountain_hint
+          value_type: string
+          variable: mountain_hint
+        - value_selector:
+          - travel_start_v1
+          - destination_city
+          value_type: string
+          variable: destination_city
+        - value_selector:
+          - travel_start_v1
+          - start_date
+          value_type: string
+          variable: start_date
+      height: 51
+      id: travel_weather_judge_v1
+      position:
+        x: 3100
+        y: 1280
+      positionAbsolute:
+        x: 3100
+        y: 1280
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 241
+      zIndex: 0
+    - data:
+        code: "import json\n\ndef _int(v, default):\n    try:\n        return int(float(str(v).strip()))\n    except Exception:\n        return default\n\ndef main(destination_city: str = \"\", start_date: str = \"\", travel_days: str = \"\", companions: str = \"\") -> dict:\n    city = (destination_city or \"\").strip()\n    days = max(1, _int(travel_days, 3))\n    # 住宿晚数 = 天数 - 1（3 天行程住 2 晚）；当天往返按 1 晚兜底，避免住宿接口拒绝 0 晚\n    nights = days - 1 if days > 1 else 1\n    adults = max(1, _int(companions, 2))\n    place = (city + \" 中国\").strip()\n    checkin = json.dumps({\n        \"checkInDate\": (start_date or \"\").strip(),\n        \"stayNights\": nights,\n        \"adultCount\": adults,\n    }, ensure_ascii=False)\n    return {\n        \"place\": place,\n        \"place_type\": \"城市\",\n        \"checkin_param\": checkin,\n        \"origin_query\": city + \" 住宿推荐，\" + str(nights) + \" 晚 \" + str(adults) + \" 人\",\n        \"size\": 8,\n    }\n"
+        code_language: python3
+        desc: ''
+        outputs:
+          checkin_param:
+            children: null
+            type: string
+          origin_query:
+            children: null
+            type: string
+          place:
+            children: null
+            type: string
+          place_type:
+            children: null
+            type: string
+          size:
+            children: null
+            type: number
+        selected: false
+        title: 准备酒店 MCP 查询
+        type: code
+        variables:
+        - value_selector:
+          - travel_start_v1
+          - destination_city
+          variable: destination_city
+        - value_selector:
+          - travel_start_v1
+          - start_date
+          variable: start_date
+        - value_selector:
+          - travel_start_v1
+          - travel_days
+          variable: travel_days
+        - value_selector:
+          - travel_start_v1
+          - companions
+          variable: companions
+      height: 51
+      id: travel_hotel_inputs_v1
+      position:
+        x: 440
+        y: 80
+      positionAbsolute:
+        x: 440
+        y: 80
+      selected: false
+      type: custom
+      width: 241
+      zIndex: 0
+    - data:
+        desc: ''
+        params: {}
+        provider_id: f2653778-183e-4338-b4de-d00bb6f3330a
+        provider_name: rollinggo-hotel
+        provider_type: mcp
+        selected: false
+        title: 酒店 MCP：第1页(10)
+        tool_configurations: {}
+        tool_label: searchHotels
+        tool_name: searchHotels
+        tool_node_version: '2'
+        tool_parameters:
+          checkInParam:
+            type: variable
+            value:
+            - travel_hotel_inputs_v1
+            - checkin_param
+          originQuery:
+            type: variable
+            value:
+            - travel_hotel_inputs_v1
+            - origin_query
+          place:
+            type: variable
+            value:
+            - travel_hotel_inputs_v1
+            - place
+          placeType:
+            type: constant
+            value: 城市
+          size:
+            type: constant
+            value: '10'
+        type: tool
+      height: 83
+      id: hotel_mcp_p1
+      position:
+        x: 820
+        y: 480
+      positionAbsolute:
+        x: 820
+        y: 480
+      selected: false
+      type: custom
+      width: 241
+      zIndex: 0
+    - data:
+        code: "import json, re\n\n\ndef _load(raw):\n    if isinstance(raw, (dict, list)):\n        return raw\n    s = str(raw or '').strip()\n    if not s:\n        return None\n    for cand in (s, s[s.find('{'):s.rfind('}') + 1] if '{' in s else '', s[s.find('['):s.rfind(']') + 1] if '[' in s else ''):\n        if not cand:\n            continue\n        try:\n            return json.loads(cand)\n        except Exception:\n            continue\n    return None\n\n\ndef _walk(o):\n    if isinstance(o, dict):\n        yield o\n        for v in o.values():\n            yield from _walk(v)\n    elif isinstance(o, list):\n        for v in o:\n            yield from _walk(v)\n\n\ndef _num(v):\n    if v is None:\n        return None\n    if isinstance(v, (int, float)):\n        return float(v)\n    m = re.search(r'\\d+(?:\\.\\d+)?', str(v))\n    return float(m.group()) if m else None\n\n\ndef _hotels(obj):\n    out = []\n    if obj is None:\n        return out\n    for node in _walk(obj):\n        lst = node.get('hotelInformationList') or node.get('hotelList') or node.get('hotels')\n        if isinstance(lst, list):\n            out.extend([h for h in lst if isinstance(h, dict) and h.get('name')])\n    return out\n\n\ndef _token(obj):\n    if obj is None:\n        return ''\n    for node in _walk(obj):\n        for k in ('nextPageToken', 'next_page_token', 'pageToken'):\n            if node.get(k):\n                return str(node.get(k))\n    m = re.search(r'\"next_?[Pp]age_?[Tt]oken\"\\s*:\\s*\"([^\"]+)\"', json.dumps(obj, ensure_ascii=False))\n    return m.group(1) if m else ''\n\n\ndef parse_page(raw):\n    obj = _load(raw)\n    return {'hotels_json': json.dumps(_hotels(obj), ensure_ascii=False), 'next_token': _token(obj)}\n\n\n\ndef main(raw: str = '') -> dict:\n    return parse_page(raw)\n"
+        code_language: python3
+        desc: ''
+        outputs:
+          hotels_json:
+            children: null
+            type: string
+          next_token:
+            children: null
+            type: string
+        selected: false
+        title: 酒店翻页令牌
+        type: code
+        variables:
+        - value_selector:
+          - hotel_mcp_p1
+          - json
+          value_type: array[object]
+          variable: raw
+      height: 51
+      id: hotel_page_v1
+      position:
+        x: 1200
+        y: 480
+      positionAbsolute:
+        x: 1200
+        y: 480
+      selected: false
+      type: custom
+      width: 241
+      zIndex: 0
+    - data:
+        desc: ''
+        params: {}
+        provider_id: f2653778-183e-4338-b4de-d00bb6f3330a
+        provider_name: rollinggo-hotel
+        provider_type: mcp
+        selected: false
+        title: 酒店 MCP：第2页(10)
+        tool_configurations: {}
+        tool_label: searchHotels
+        tool_name: searchHotels
+        tool_node_version: '2'
+        tool_parameters:
+          checkInParam:
+            type: variable
+            value:
+            - travel_hotel_inputs_v1
+            - checkin_param
+          nextPageToken:
+            type: variable
+            value:
+            - hotel_page_v1
+            - next_token
+          originQuery:
+            type: variable
+            value:
+            - travel_hotel_inputs_v1
+            - origin_query
+          place:
+            type: variable
+            value:
+            - travel_hotel_inputs_v1
+            - place
+          placeType:
+            type: constant
+            value: 城市
+          size:
+            type: constant
+            value: '10'
+        type: tool
+      height: 83
+      id: hotel_mcp_p2
+      position:
+        x: 1580
+        y: 280
+      positionAbsolute:
+        x: 1580
+        y: 280
+      selected: false
+      type: custom
+      width: 241
+      zIndex: 0
+    - data:
+        code: "import json, re\n\n\ndef _load(raw):\n    if isinstance(raw, (dict, list)):\n        return raw\n    s = str(raw or '').strip()\n    if not s:\n        return None\n    for cand in (s, s[s.find('{'):s.rfind('}') + 1] if '{' in s else '', s[s.find('['):s.rfind(']') + 1] if '[' in s else ''):\n        if not cand:\n            continue\n        try:\n            return json.loads(cand)\n        except Exception:\n            continue\n    return None\n\n\ndef _walk(o):\n    if isinstance(o, dict):\n        yield o\n        for v in o.values():\n            yield from _walk(v)\n    elif isinstance(o, list):\n        for v in o:\n            yield from _walk(v)\n\n\ndef _num(v):\n    if v is None:\n        return None\n    if isinstance(v, (int, float)):\n        return float(v)\n    m = re.search(r'\\d+(?:\\.\\d+)?', str(v))\n    return float(m.group()) if m else None\n\n\ndef _hotels(obj):\n    out = []\n    if obj is None:\n        return out\n    for node in _walk(obj):\n        lst = node.get('hotelInformationList') or node.get('hotelList') or node.get('hotels')\n        if isinstance(lst, list):\n            out.extend([h for h in lst if isinstance(h, dict) and h.get('name')])\n    return out\n\n\ndef _token(obj):\n    if obj is None:\n        return ''\n    for node in _walk(obj):\n        for k in ('nextPageToken', 'next_page_token', 'pageToken'):\n            if node.get(k):\n                return str(node.get(k))\n    m = re.search(r'\"next_?[Pp]age_?[Tt]oken\"\\s*:\\s*\"([^\"]+)\"', json.dumps(obj, ensure_ascii=False))\n    return m.group(1) if m else ''\n\n\ndef parse_page(raw):\n    obj = _load(raw)\n    return {'hotels_json': json.dumps(_hotels(obj), ensure_ascii=False), 'next_token': _token(obj)}\n\n\ndef main(p1: str = '', p2: str = '', city: str = '', limit: str = '15') -> dict:\n    lim = int(_num(limit) or 15)\n    raw = _hotels(_load(p1)) + _hotels(_load(p2))\n    seen, items = set(), []\n    for h in raw:\n        key = str(h.get('hotelId') or h.get('name'))\n        if key in seen:\n            continue\n        seen.add(key)\n        pr = h.get('price') or {}\n        if isinstance(pr, dict):\n            price = _num(pr.get('lowestPrice')) or _num(pr.get('price'))\n            cur = pr.get('currency') or 'CNY'\n            note = pr.get('message') or ''\n        else:\n            price, cur, note = _num(pr), 'CNY', ''\n        amen = h.get('hotelAmenities') or h.get('amenities') or []\n        if isinstance(amen, list):\n            amen = '、'.join([str(a.get('name') if isinstance(a, dict) else a) for a in amen[:8]])\n        tags = h.get('tags') or []\n        if isinstance(tags, list):\n            tags = '、'.join([str(t.get('name') if isinstance(t, dict) else t) for t in tags[:6]])\n        dist = _num(h.get('distanceInMeters'))\n        item = {\n            'name': h.get('name'), 'hotelId': str(h.get('hotelId') or ''),\n            'brand': h.get('brand') or '', 'stars': _num(h.get('starRating')),\n            'price': price, 'currency': cur, 'priceNote': note,\n            'address': h.get('address') or '',\n            'distance': (f'{dist/1000:.1f}km' if dist else ''),\n            'tags': str(tags)[:60], 'amenities': str(amen)[:120],\n            'image': h.get('imageUrl') or (h.get('images')[0] if isinstance(h.get('images'), list) and h.get('images') else ''),\n            'images': (h.get('images') or [])[:6] if isinstance(h.get('images'), list) else [],\n            'bookingUrl': h.get('bookingUrl') or '',\n            'lng': h.get('longitude'), 'lat': h.get('latitude'),\n            'desc': (h.get('description') or '')[:160],\n        }\n        if not item['image'] and item['images']:\n            item['image'] = item['images'][0]\n        if item['image'] and item['image'] not in item['images']:\n            item['images'] = ([item['image']] + list(item['images']))[:6]\n        items.append(item)\n    items.sort(key=lambda x: (x['price'] if x['price'] else 9e9, -(x['stars'] or 0)))\n    items = items[:lim]\n    brief = '；'.join(f\"{x['name']}{('¥' + str(int(x['price']))) if x['price'] else ''}\" for x in items[:8])\n    return {'hotels_json': json.dumps(items, ensure_ascii=False), 'hotel_brief': brief,\n            'hotel_count': str(len(items))}"
+        code_language: python3
+        desc: ''
+        outputs:
+          hotel_brief:
+            children: null
+            type: string
+          hotel_count:
+            children: null
+            type: string
+          hotels_json:
+            children: null
+            type: string
+        selected: false
+        title: 酒店合并（取15家）
+        type: code
+        variables:
+        - value_selector:
+          - hotel_mcp_p1
+          - json
+          value_type: array[object]
+          variable: p1
+        - value_selector:
+          - hotel_mcp_p2
+          - json
+          value_type: array[object]
+          variable: p2
+        - value_selector:
+          - travel_start_v1
+          - destination_city
+          value_type: string
+          variable: city
+      height: 51
+      id: hotel_merge_v1
+      position:
+        x: 1960
+        y: 280
+      positionAbsolute:
+        x: 1960
+        y: 280
+      selected: false
+      type: custom
+      width: 241
+      zIndex: 0
+    - data:
+        code: "import json, datetime\n\ndef _d(s):\n    try:\n        return datetime.date.fromisoformat(str(s).strip())\n    except Exception:\n        return None\n\ndef main(origin_city: str = \"\", destination_city: str = \"\", start_date: str = \"\", travel_days: str = \"\") -> dict:\n    try:\n        days = max(1, int(float(str(travel_days).strip())))\n    except Exception:\n        days = 3\n    d0 = _d(start_date)\n    ret = (d0 + datetime.timedelta(days=days - 1)).isoformat() if d0 else \"\"\n    return {\n        \"origin\": (origin_city or \"\").strip(),\n        \"destination\": (destination_city or \"\").strip(),\n        \"depart_date\": (start_date or \"\").strip(),\n        \"return_date\": ret,\n    }\n"
+        code_language: python3
+        desc: ''
+        outputs:
+          depart_date:
+            children: null
+            type: string
+          destination:
+            children: null
+            type: string
+          origin:
+            children: null
+            type: string
+          return_date:
+            children: null
+            type: string
+        selected: false
+        title: 准备城际交通查询
+        type: code
+        variables:
+        - value_selector:
+          - travel_start_v1
+          - origin_city
+          variable: origin_city
+        - value_selector:
+          - travel_start_v1
+          - destination_city
+          variable: destination_city
+        - value_selector:
+          - travel_start_v1
+          - start_date
+          variable: start_date
+        - value_selector:
+          - travel_start_v1
+          - travel_days
+          variable: travel_days
+      height: 51
+      id: travel_transport_inputs_v1
+      position:
+        x: 440
+        y: 680
+      positionAbsolute:
+        x: 440
+        y: 680
+      selected: false
+      type: custom
+      width: 241
+      zIndex: 0
+    - data:
+        cases:
+        - case_id: 'true'
+          conditions:
+          - comparison_operator: is
+            id: c1
+            value: 需要
+            varType: string
+            variable_selector:
+            - travel_start_v1
+            - need_transport
+          logical_operator: and
+        desc: ''
+        selected: false
+        title: 是否需要城际交通
+        type: if-else
+      height: 147
+      id: gate_need_v1
+      position:
+        x: 820
+        y: 280
+      positionAbsolute:
+        x: 820
+        y: 280
+      selected: false
+      type: custom
+      width: 241
+      zIndex: 0
+    - data:
+        cases:
+        - case_id: go
+          conditions:
+          - comparison_operator: is
+            id: c2
+            value: 去程
+            varType: string
+            variable_selector:
+            - travel_start_v1
+            - transport_scope
+          logical_operator: and
+        - case_id: back
+          conditions:
+          - comparison_operator: is
+            id: c3
+            value: 返程
+            varType: string
+            variable_selector:
+            - travel_start_v1
+            - transport_scope
+          logical_operator: and
+        - case_id: both
+          conditions:
+          - comparison_operator: is
+            id: c4
+            value: 往返
+            varType: string
+            variable_selector:
+            - travel_start_v1
+            - transport_scope
+          logical_operator: and
+        desc: ''
+        selected: false
+        title: 交通方向
+        type: if-else
+      height: 291
+      id: gate_scope_v1
+      position:
+        x: 1200
+        y: 280
+      positionAbsolute:
+        x: 1200
+        y: 280
+      selected: false
+      type: custom
+      width: 241
+      zIndex: 0
+    - data:
+        default_value:
+        - key: text
+          type: string
+          value: ''
+        - key: json
+          type: array[object]
+          value: '[]'
+        desc: ''
+        error_strategy: default-value
+        params: {}
+        provider_id: 93f04be4-aa49-43ab-a9d3-89e7159012c4
+        provider_name: tuniu-train
+        provider_type: mcp
+        selected: false
+        title: 途牛火车票：去程
+        tool_configurations: {}
+        tool_label: searchLowestPriceTrain
+        tool_name: searchLowestPriceTrain
+        tool_node_version: '2'
+        tool_parameters:
+          arrivalCityName:
+            type: mixed
+            value: ''
+          departureCityName:
+            type: mixed
+            value: ''
+          departureDate:
+            type: mixed
+            value: ''
+        type: tool
+      height: 119
+      id: travel_train_out_v1
+      position:
+        x: 1580
+        y: 1280
+      positionAbsolute:
+        x: 1580
+        y: 1280
+      selected: false
+      type: custom
+      width: 241
+      zIndex: 0
+    - data:
+        default_value:
+        - key: text
+          type: string
+          value: ''
+        - key: json
+          type: array[object]
+          value: '[]'
+        desc: ''
+        error_strategy: default-value
+        params: {}
+        provider_id: 93f04be4-aa49-43ab-a9d3-89e7159012c4
+        provider_name: tuniu-train
+        provider_type: mcp
+        selected: false
+        title: 途牛火车票：返程
+        tool_configurations: {}
+        tool_label: searchLowestPriceTrain
+        tool_name: searchLowestPriceTrain
+        tool_node_version: '2'
+        tool_parameters:
+          arrivalCityName:
+            type: mixed
+            value: ''
+          departureCityName:
+            type: variable
+            value:
+            - travel_transport_inputs_v1
+            - destination
+          departureDate:
+            type: variable
+            value:
+            - travel_transport_inputs_v1
+            - return_date
+        type: tool
+      height: 119
+      id: travel_train_back_v1
+      position:
+        x: 1580
+        y: 1080
+      positionAbsolute:
+        x: 1580
+        y: 1080
+      selected: false
+      type: custom
+      width: 241
+      zIndex: 0
+    - data:
+        default_value:
+        - key: text
+          type: string
+          value: ''
+        - key: json
+          type: array[object]
+          value: '[]'
+        desc: ''
+        error_strategy: default-value
+        params: {}
+        provider_id: eb4c18f8-2acc-45cc-a29a-8fc28b0353b7
+        provider_name: tuniu-flight
+        provider_type: mcp
+        selected: false
+        title: 途牛机票：去程
+        tool_configurations: {}
+        tool_label: searchLowestPriceFlight
+        tool_name: searchLowestPriceFlight
+        tool_node_version: '2'
+        tool_parameters:
+          arrivalCityName:
+            type: variable
+            value:
+            - travel_transport_inputs_v1
+            - destination
+          departureCityName:
+            type: variable
+            value:
+            - travel_transport_inputs_v1
+            - origin
+          departureDate:
+            type: mixed
+            value: ''
+        type: tool
+      height: 119
+      id: travel_flight_out_v1
+      position:
+        x: 1580
+        y: 880
+      positionAbsolute:
+        x: 1580
+        y: 880
+      selected: false
+      type: custom
+      width: 241
+      zIndex: 0
+    - data:
+        default_value:
+        - key: text
+          type: string
+          value: ''
+        - key: json
+          type: array[object]
+          value: '[]'
+        desc: ''
+        error_strategy: default-value
+        params: {}
+        provider_id: eb4c18f8-2acc-45cc-a29a-8fc28b0353b7
+        provider_name: tuniu-flight
+        provider_type: mcp
+        selected: false
+        title: 途牛机票：返程
+        tool_configurations: {}
+        tool_label: searchLowestPriceFlight
+        tool_name: searchLowestPriceFlight
+        tool_node_version: '2'
+        tool_parameters:
+          arrivalCityName:
+            type: mixed
+            value: ''
+          departureCityName:
+            type: mixed
+            value: ''
+          departureDate:
+            type: mixed
+            value: ''
+        type: tool
+      height: 119
+      id: travel_flight_back_v1
+      position:
+        x: 1580
+        y: 680
+      positionAbsolute:
+        x: 1580
+        y: 680
+      selected: false
+      type: custom
+      width: 241
+      zIndex: 0
+    - data:
+        code: "import json, re\n\n\ndef _load(raw):\n    if raw is None:\n        return None\n    if isinstance(raw, (dict, list)):\n        return raw\n    s = str(raw).strip()\n    if not s:\n        return None\n    for cand in (s, s[s.find('{'):s.rfind('}') + 1] if '{' in s else '', s[s.find('['):s.rfind(']') + 1] if '[' in s else ''):\n        if not cand:\n            continue\n        try:\n            return json.loads(cand)\n        except Exception:\n            continue\n    return None\n\n\ndef _walk(obj):\n    \"\"\"yield all dict nodes\"\"\"\n    if isinstance(obj, dict):\n        yield obj\n        for v in obj.values():\n            yield from _walk(v)\n    elif isinstance(obj, list):\n        for v in obj:\n            yield from _walk(v)\n\n\ndef _num(v):\n    if v is None:\n        return None\n    if isinstance(v, (int, float)):\n        return float(v)\n    m = re.search(r'-?\\d+(?:\\.\\d+)?', str(v).replace(',', ''))\n    return float(m.group()) if m else None\n\n\ndef _pick_price(total, price_obj):\n    \"\"\"从 price 对象里取最低可售价格\"\"\"\n    best = None\n    best_type = ''\n    if isinstance(price_obj, dict):\n        for k, v in price_obj.items():\n            n = _num(v)\n            if n is None or n <= 0:\n                continue\n            if best is None or n < best:\n                best = n\n                best_type = k\n    if best is None:\n        best = _num(total)\n    return best, best_type\n\n\nSEAT_LABEL = {\n    'edzPrice': '二等座', 'ydzPrice': '一等座', 'tzPrice': '特等座', 'swzPrice': '商务座',\n    'rzPrice': '软座', 'yzPrice': '硬座', 'ywPrice': '硬卧', 'rwPrice': '软卧', 'grPrice': '高级软卧',\n    'wzPrice': '无座', 'tdzPrice': '特等座', 'gjrwPrice': '高级软卧',\n}\n\nAIRLINE_FIX = {'3U': '四川航空', 'CA': '中国国航', 'CZ': '南方航空', 'MU': '东方航空', 'HU': '海南航空',\n               'ZH': '深圳航空', 'MF': '厦门航空', 'SC': '山东航空', 'FM': '上海航空', 'GS': '天津航空',\n               'HO': '吉祥航空', '9C': '春秋航空', 'KN': '中国联航', 'PN': '西部航空', 'EU': '成都航空'}\n\n\ndef main(train_out: str = '', train_back: str = '', flight_out: str = '', flight_back: str = '',\n         origin: str = '', destination: str = '', depart_date: str = '', return_date: str = '',\n         transport_scope: str = '往返') -> dict:\n    trains, flights = [], []\n    meta = {'query': {}, 'warnings': []}\n\n    def fill(items, direction, kind):\n        for it in items:\n            if not isinstance(it, dict):\n                continue\n            if kind == 'train':\n                no = it.get('trainNum') or it.get('trainNo') or ''\n                if not no:\n                    continue\n                price, ptype = _pick_price(it.get('minPrice'), it.get('price'))\n                seats = []\n                po = it.get('price') if isinstance(it.get('price'), dict) else {}\n                for k, v in po.items():\n                    n = _num(v)\n                    if n and n > 0:\n                        seats.append({'seat': SEAT_LABEL.get(k, k), 'price': n})\n                seats.sort(key=lambda x: x['price'])\n                label = SEAT_LABEL.get(ptype, '')\n                if seats:\n                    same = [s for s in seats if price and abs(s['price'] - price) < 0.01]\n                    pick = next((s for s in same if s['seat'] not in ('无座', '站票', '硬座无座')), None)\n                    if not pick and same:\n                        pick = same[0]\n                    if not pick and seats[0]['seat'] not in ('无座', '站票', '硬座无座'):\n                        pick = seats[0]\n                    if pick:\n                        label = pick['seat']\n                rec = {\n                    'kind': 'train', 'direction': direction, 'no': str(no),\n                    'type': it.get('trainType') or '', 'from': it.get('departStationName') or it.get('fromStation') or '',\n                    'to': it.get('destStationName') or it.get('toStation') or '',\n                    'depart': it.get('departureTime') or '', 'arrive': it.get('arrivalTime') or '',\n                    'duration': it.get('duration') or '', 'price': price,\n                    'priceLabel': label, 'seats': seats[:4],\n                }\n                if price:\n                    trains.append(rec)\n            else:\n                no = it.get('flightNumber') or ''\n                if not no:\n                    continue\n                base = _num(it.get('basePrice')) or 0\n                tax = _num(it.get('totalTax')) or 0\n                total = base + tax if (base or tax) else _num(it.get('totalPrice'))\n                code = re.match(r'([A-Z0-9]{2})', str(no))\n                airline = it.get('airlineCompany') or (AIRLINE_FIX.get(code.group(1), '') if code else '')\n                rec = {\n                    'kind': 'flight', 'direction': direction, 'no': str(no), 'type': airline,\n                    'from': it.get('departureAirport') or '', 'to': it.get('arrivalAirport') or '',\n                    'depart': it.get('departureTime') or '', 'arrive': it.get('arrivalTime') or '',\n                    'duration': it.get('totalDuration') or '', 'price': total,\n                    'priceLabel': '含税总价', 'basePrice': base, 'tax': tax,\n                    'craft': it.get('craftType') or '', 'seats': [],\n                }\n                if total:\n                    flights.append(rec)\n\n    for raw, direction, kind in ((train_out, '去程', 'train'), (train_back, '返程', 'train'),\n                                 (flight_out, '去程', 'flight'), (flight_back, '返程', 'flight')):\n        if not str(raw or '').strip():\n            continue\n        obj = _load(raw)\n        if obj is None:\n            meta['warnings'].append('无法解析的返回：' + ('火车去程' if raw is train_out else '交通数据'))\n            continue\n        pool = []\n        for node in _walk(obj):\n            key = node.get('trainList') or node.get('flightList') or node.get('list') or node.get('data') or node.get('items')\n            if isinstance(key, list):\n                pool.extend(key)\n        fill(pool if pool else list(_walk(obj)), direction, kind)\n\n    def dedup_sort(items):\n        seen, out = set(), []\n        for it in sorted(items, key=lambda x: (x.get('price') or 9e9)):\n            key = (it['direction'], it['no'], it.get('depart'))\n            if key in seen:\n                continue\n            seen.add(key)\n            out.append(it)\n        return out\n\n    trains = dedup_sort(trains)\n    flights = dedup_sort(flights)\n\n    def seats_for(direction):\n        t = [x for x in trains if x['direction'] == direction]\n        f = [x for x in flights if x['direction'] == direction]\n        summary = ''\n        if t:\n            prices = [x['price'] for x in t if x['price']]\n            summary += f'火车 {len(t)} 趟' + (f\"，最低 ¥{int(min(prices))}\" if prices else '')\n        if f:\n            prices = [x['price'] for x in f if x['price']]\n            summary += ('；' if summary else '') + f'航班 {len(f)} 个' + (f\"，最低 ¥{int(min(prices))}\" if prices else '')\n        return summary or '无数据'\n\n    cards = {\n        'type': 'transport',\n        'scope': transport_scope,\n        'origin': origin, 'destination': destination,\n        'departDate': depart_date, 'returnDate': return_date,\n        'outbound': {'label': f'{origin} → {destination}', 'date': depart_date,\n                     'summary': seats_for('去程'),\n                     'trains': [x for x in trains if x['direction'] == '去程'],\n                     'flights': [x for x in flights if x['direction'] == '去程']},\n        'inbound': {'label': f'{destination} → {origin}', 'date': return_date,\n                    'summary': seats_for('返程'),\n                    'trains': [x for x in trains if x['direction'] == '返程'],\n                    'flights': [x for x in flights if x['direction'] == '返程']},\n        'sortedBy': 'price_asc',\n        'counts': {'trains': len(trains), 'flights': len(flights)},\n    }\n    if transport_scope == '去程':\n        cards['inbound'] = None\n    if transport_scope == '返程':\n        cards['outbound'] = None\n    if not trains and not flights:\n        cards['empty'] = True\n\n    return {'transport_json': json.dumps({'cards': cards, 'warnings': meta['warnings']}, ensure_ascii=False)}"
+        code_language: python3
+        desc: ''
+        outputs:
+          transport_json:
+            children: null
+            type: string
+        selected: false
+        title: 城际交通汇总（全量按价格排序）
+        type: code
+        variables:
+        - value_selector:
+          - travel_train_out_v1
+          - result
+          value_type: string
+          variable: train_out
+        - value_selector:
+          - travel_train_back_v1
+          - result
+          value_type: string
+          variable: train_back
+        - value_selector:
+          - travel_flight_out_v1
+          - result
+          value_type: string
+          variable: flight_out
+        - value_selector:
+          - travel_flight_back_v1
+          - result
+          value_type: string
+          variable: flight_back
+        - value_selector:
+          - travel_transport_inputs_v1
+          - origin
+          value_type: string
+          variable: origin
+        - value_selector:
+          - travel_transport_inputs_v1
+          - destination
+          value_type: string
+          variable: destination
+        - value_selector:
+          - travel_start_v1
+          - start_date
+          value_type: string
+          variable: depart_date
+        - value_selector:
+          - travel_transport_inputs_v1
+          - return_date
+          value_type: string
+          variable: return_date
+        - value_selector:
+          - travel_start_v1
+          - transport_scope
+          value_type: string
+          variable: transport_scope
+      height: 51
+      id: transport_summary_v1
+      position:
+        x: 1960
+        y: 480
+      positionAbsolute:
+        x: 1960
+        y: 480
+      selected: false
+      type: custom
+      width: 241
+      zIndex: 0
+    - data:
+        code: "import json\nimport re\n\n\ndef _load(raw, default):\n    if isinstance(raw, (dict, list)):\n        return raw\n    s = str(raw or '').strip()\n    if not s:\n        return default\n    for cand in (s, s[s.find('{'):s.rfind('}') + 1] if '{' in s else '', s[s.find('['):s.rfind(']') + 1] if '[' in s else ''):\n        if not cand:\n            continue\n        try:\n            return json.loads(cand)\n        except Exception:\n            continue\n    return default\n\n\ndef main(sights_json: str = '[]', foods_json: str = '[]', hotels_json: str = '[]',\n         transport_json: str = '', weather_json: str = '', route_summary: str = '',\n         route_distance: str = '', route_duration: str = '', route_tolls: str = '',\n         route_taxi: str = '',\n         origin: str = '', destination: str = '', start_date: str = '', travel_days: str = '',\n         budget: str = '', companions: str = '', must_visit: str = '',\n         walking_tolerance: str = '') -> dict:\n    sights = _load(sights_json, [])\n    foods = _load(foods_json, [])\n    hotels = _load(hotels_json, [])\n    trans = _load(transport_json, {}) or {}\n    weather = _load(weather_json, {}) or {}\n    route = {}\n    try:\n        dist = float(str(route_distance or 0))\n    except Exception:\n        dist = 0.0\n    if dist > 0:\n        route = {'summary': route_summary, 'distanceKm': round(dist, 1),\n                 'durationMin': str(route_duration or ''), 'tolls': str(route_tolls or ''),\n                 'taxiCost': str(route_taxi or '')}\n\n    cards = []\n\n    tcard = trans.get('cards') if isinstance(trans, dict) else None\n    if tcard and not tcard.get('empty') and not (\n            isinstance(tcard.get('counts'), dict) and not any(tcard['counts'].values())):\n        cards.append(tcard)\n\n    cards.append({'type': 'sights', 'title': '景点推荐（按推荐指数）', 'total': len(sights), 'items': sights})\n    cards.append({'type': 'foods', 'title': '餐厅推荐（按推荐指数）', 'total': len(foods), 'items': foods})\n    cards.append({'type': 'hotels', 'title': '酒店（MCP 实时报价）', 'total': len(hotels), 'items': hotels})\n\n    if weather:\n        cards.append({'type': 'weather', 'title': '天气与出行建议', 'data': weather})\n    if route:\n        cards.append({'type': 'route', 'title': '城际路线', 'data': route})\n\n    # ---- 硬约束核算（确定性，不交给模型算）----\n    _CN = {'一': 1, '二': 2, '两': 2, '三': 3, '四': 4, '五': 5, '六': 6, '七': 7, '八': 8, '九': 9, '十': 10}\n    _PAX_WORDS = (('情侣', 2), ('夫妻', 2), ('两口子', 2), ('独自', 1), ('一个人', 1), ('单人', 1),\n                  ('一家三口', 3), ('三口之家', 3), ('一家四口', 4), ('一家五口', 5))\n\n    def _num(v):\n        \"\"\"用户入参里的数值（预算、天数）：返回 (数值 or None, 口径说明 or '')。\n\n        认 「3000」「3000 元以内」「每人 1500」「2 万」「3000-4000」这类写法；\n        识别不出就返回 None，由调用方在核算段显式声明，不静默落回默认值。\n        \"\"\"\n        t = str(v or '').strip()\n        if not t:\n            return None, ''\n        t2 = t.replace(',', '').replace('，', '')\n        nums = [float(x) for x in re.findall(r'\\d+(?:\\.\\d+)?', t2)]\n        if not nums:\n            return None, ''\n        val, note = nums[0], ''\n        if len(nums) >= 2 and re.search(r'\\d\\s*[-~到至]\\s*\\d', t2):\n            val, note = max(nums[:2]), '原文是区间，按上限'\n        if re.search(r'[万wW]', t2):\n            val *= 10000\n            note = (note + '，按万元折算') if note else '按万元折算'\n        if '每人' in t2 or '/人' in t2:\n            note = (note + '，原文是每人') if note else '原文是每人'\n        return val, note\n\n    def _pax(v):\n        \"\"\"同行人数：阿拉伯数字+N人/位 → 中文数字+N人/位/口 → 小词表；识别不出返回 (None, False)，不静默补默认值。\"\"\"\n        t = str(v or '')\n        m = re.search(r'(\\d+)\\s*[人位]', t)\n        if m:\n            return int(m.group(1)), True\n        for w, n in _PAX_WORDS:\n            if w in t:\n                return n, True\n        m = re.search(r'([一二两三四五六七八九十])\\s*个?\\s*[人位口]', t)\n        if m:\n            return _CN.get(m.group(1)), True\n        return None, False\n\n    def _f(v, d=0.0):\n        \"\"\"上游数据单元格里的单值（票价、人均、房价）：解析不出就用默认值。\n\n        这些是接口返回的字段，不是用户入参；用户入参（预算、天数、人数）走 _num / _pax，解析不出必须显式声明。\n        \"\"\"\n        try:\n            return float(str(v).replace('元', '').replace('人', '').replace(',', '').strip())\n        except Exception:\n            return d\n\n    SUS = ('演出', '表演', '夜场', '儿童票', '变脸', '套票', '团购', '亲子票')\n    days_v, days_note = _num(travel_days)\n    days_ok = days_v is not None\n    days_n = max(1, int(days_v or 3))\n    nights = max(0, days_n - 1)\n    pax_raw = str(companions or '')\n    pax, pax_ok = _pax(pax_raw)\n    pax = max(1, int(pax or 2))\n    budget_v, budget_note = _num(budget)\n    budget_ok = budget_v is not None\n    budget_n = float(budget_v or 0)\n    rooms = (pax + 1) // 2\n\n    def _clean(name):\n        n = str(name or '').strip()\n        bad = ('{', '}', '获取', '平台', '升级', '美团旅行', 'Skill', 'http')\n        return 2 <= len(n) <= 18 and not any(b in n for b in bad)\n\n    picks = [x for x in sights[:8] if _clean(x.get('name'))\n             and not any(w in str(x.get('ticketNote') or '') for w in SUS)]\n    def _known_ticket_price(x):\n        ticket_type = str(x.get('ticketType') or '').strip()\n        if ticket_type == 'free':\n            return 0.0\n        if ticket_type == 'paid':\n            for key in ('ticketPrice', 'ticket'):\n                try:\n                    if x.get(key) not in (None, ''):\n                        value = float(x.get(key))\n                        return value if value >= 0 else None\n                except Exception:\n                    pass\n        return None\n\n    paid_picks = []\n    free_names = []\n    unknown_ticket_names = []\n    for x in picks:\n        ticket_type = str(x.get('ticketType') or '').strip()\n        price = _known_ticket_price(x)\n        legacy_price = _f(x.get('ticket'), 0)\n        if ticket_type == 'free' or (price == 0.0 and ticket_type != 'unknown'):\n            free_names.append(x.get('name', ''))\n        elif price is not None and price > 0:\n            paid_picks.append((x, price))\n        elif ticket_type != 'free' and legacy_price > 0:\n            paid_picks.append((x, legacy_price))\n        else:\n            unknown_ticket_names.append(x.get('name', ''))\n\n    ticket_total = sum(price for _, price in paid_picks) * pax\n    extra = [x.get('name') for x in sights[:6]\n             if any(w in str(x.get('ticketNote') or '') for w in SUS)]\n\n    costs = sorted(_f(f.get('cost'), 0) for f in foods if _f(f.get('cost'), 0) > 0)\n    meal_pick = costs[len(costs) // 2] if costs else 90.0\n    meal_total = meal_pick * 2 * days_n * pax\n\n    hp = sorted(_f(h.get('price'), 0) for h in hotels if _f(h.get('price'), 0) > 0)\n    hotel_pick = hp[0] if hp else 300.0\n    hotel_total = hotel_pick * nights * rooms\n\n    local_total = 60.0 * pax * days_n\n    grand = ticket_total + meal_total + hotel_total + local_total\n    gap = budget_n - grand\n\n    notes = []\n    if not pax_ok:\n        notes.append('同行人数未识别（原文：%s），预算按 %d 人估算，正文须如实说明这一假设' % (pax_raw or '未填', pax))\n    if not days_ok:\n        notes.append('出行天数未识别（原文：%s），按 %d 天 %d 晚估算，正文须如实说明这一假设'\n                     % (travel_days or '未填', days_n, nights))\n    if budget_note:\n        notes.append('预算原文「%s」按 %d 元核算（%s），正文须写明这个口径' % (budget, round(budget_n), budget_note))\n    elif not budget_ok:\n        notes.append('预算未识别（原文：%s），本单不按预算核算，正文须说明没有采用预算上限的假设'\n                     % (budget or '未填'))\n\n    paid_ticket_text = '、'.join('%s %g 元' % (x.get('name', ''), price) for x, price in paid_picks)\n    free_ticket_text = '、'.join(str(name) for name in free_names if name)\n    unknown_ticket_text = '、'.join(str(name) for name in unknown_ticket_names[:12] if name)\n    ticket_summary = '- 已核实收费门票合计：约 %d 元（%s）' % (round(ticket_total), paid_ticket_text or '本次未取到明确收费票价')\n    if free_ticket_text:\n        ticket_summary += '；明确免费：%s' % free_ticket_text\n    if unknown_ticket_text:\n        ticket_summary += '；票价待确认（不得按0元或免费计入）：%s' % unknown_ticket_text\n        if len(unknown_ticket_names) > 12:\n            ticket_summary += ' 等%d个' % len(unknown_ticket_names)\n    lines = ['【硬约束核算：以下数字由代码算出，正文必须直接采用，不得自行重算或改动】',\n             '预算口径：%d 人、%d 天 %d 晚、%d 间房' % (pax, days_n, nights, rooms)] + notes + [\n             ticket_summary]\n    if extra:\n        lines.append('  · 这些价目属另收费项目，不计入门票：' + '、'.join(str(n) for n in extra))\n    lines.append('- 餐饮合计：约 %d 元（人均 %d 元 × 2 餐 × %d 天 × %d 人）'\n                 % (round(meal_total), round(meal_pick), days_n, pax))\n    lines.append('- 住宿合计：约 %d 元（%d 元/晚 × %d 晚 × %d 间，已在清单里取最便宜档位）'\n                 % (round(hotel_total), round(hotel_pick), nights, rooms))\n    lines.append('- 市内交通：约 %d 元（按 60 元/人/天估）' % round(local_total))\n    if budget_n > 0:\n        if gap >= 0:\n            lines.append('- 合计约 %d 元 / 预算 %d 元，余 %d 元：必须在正文写出这个合计与余量。'\n                         % (round(grand), round(budget_n), round(gap)))\n        else:\n            lines.append('- 合计约 %d 元 / 预算 %d 元，缺口约 %d 元：必须在正文写明缺口，'\n                         '并给至少两条替代（换成更便宜的酒店、砍掉收费景点、缩短一天、改住郊区）。'\n                         % (round(grand), round(budget_n), round(-gap)))\n    else:\n        lines.append('- 用户没给预算：给出合计约 %d 元，不要编一个预算出来。' % round(grand))\n\n    feat_hits = [h.get('name') for h in hotels\n                 if ('电梯' in str(h.get('amenities') or '') + str(h.get('tags') or '')\n                     or '无障碍' in str(h.get('amenities') or '') + str(h.get('tags') or ''))]\n    if feat_hits:\n        lines.append('- 设施：清单里有 %d 家酒店标注了电梯/无障碍，可点名推荐的有：%s'\n                     % (len(feat_hits), '、'.join(feat_hits[:5])))\n    else:\n        lines.append('- 设施：清单内没有任何酒店标注电梯/无障碍，用户若有这类要求，'\n                     '必须写「清单内的酒店都没有标注该条件，建议预订前电话确认」。')\n\n    # ---- 少走路核算（确定性：算景点间距，给出可执行的步行上限）----\n    def _pt(loc):\n        try:\n            a, b = str(loc).split(',')\n            return float(a), float(b)\n        except Exception:\n            return None\n\n    def _dist_m(p, q):\n        if not p or not q:\n            return None\n        import math\n        lng1, lat1 = p\n        lng2, lat2 = q\n        r = 6371000.0\n        p1, p2 = math.radians(lat1), math.radians(lat2)\n        dp = p2 - p1\n        dl = math.radians(lng2 - lng1)\n        h = math.sin(dp / 2) ** 2 + math.cos(p1) * math.cos(p2) * math.sin(dl / 2) ** 2\n        return 2 * r * math.asin(min(1.0, h ** 0.5))\n\n    walk_note = str(walking_tolerance or '').strip()\n    if '少走' in walk_note:\n        geo = [(x.get('name'), _pt(x.get('location'))) for x in sights if _pt(x.get('location'))]\n        core = []\n        if geo:\n            core = [geo[0]]\n            while len(core) < min(4, len(geo)):\n                best, bestd = None, None\n                for name, p in geo:\n                    if any(name == c[0] for c in core):\n                        continue\n                    d = min((_dist_m(p, c[1]) or 9e9) for c in core)\n                    if bestd is None or d < bestd:\n                        best, bestd = name, d\n                if best is None or (bestd or 9e9) > 3000:\n                    break\n                core.append((best, _pt(dict(geo)[best])))\n        ring = 0\n        for i in range(len(core)):\n            for j in range(i + 1, len(core)):\n                d = _dist_m(core[i][1], core[j][1])\n                if d:\n                    ring = max(ring, d)\n        lines.append('- 少走路：本单用户要求**少走路**（可能是老人/腿脚不便）。硬性要求：')\n        lines.append('  · 每天景点不超过 2 个；相邻两个景点之间必须写明交通方式与耗时（打车 X 分钟 / 公交 X 站），不得默认步行。')\n        lines.append('  · 全天步行总量控制在 2.5 公里以内；写进每日段落，例如「今日步行约 1.8 公里」。')\n        if core:\n            lines.append('  · 建议主景点（彼此直线距离都在 %.0f 米内，可少折返）：%s。'\n                         % (ring or 0, '、'.join(c[0] for c in core)))\n        lines.append('  · 大范围景区（如西湖）不得安排环湖步行，写成「坐观光车/游船，园内换乘」。')\n        lines.append('  · 酒店必须是清单里标注电梯/无障碍的那几家，并写明「下车即到门口、无需走长台阶」。')\n\n    missing = []\n    for label, val in (('出发地', origin), ('目的地', destination),\n                       ('出发日期', start_date), ('天数', travel_days), ('同行人数', companions)):\n        if not str(val or '').strip():\n            missing.append(label)\n    if missing:\n        lines.append('- 缺参：%s 为空。正文开头先写一行「假设：……」说明按什么补的、为什么。'\n                     % '、'.join(missing))\n    wish = [m for m in re.split(r'[,，、;；\\s]+', str(must_visit or '')) if m]\n    if wish:\n        hit = [m for m in wish if m in str(sights_json) + str(foods_json)]\n        lines.append('- 必去点：%s。这些必须在正文逐日行程里各出现一次；'\n                     '候选清单里没有的（%s）要写明「没查到，建议自行确认」，不要换成别的景点凑数。'\n                     % ('、'.join(wish), '、'.join([m for m in wish if m not in hit]) or '无'))\n    constraint_note = '\\n'.join(lines)\n\n    payload = {\n        'version': '2.0',\n        'trip': {'origin': origin, 'destination': destination, 'startDate': start_date,\n                 'days': travel_days},\n        'cards': cards,\n    }\n    def _seg(items, fmt, n=12):\n        out = []\n        for x in items[:n]:\n            try:\n                out.append(fmt(x))\n            except Exception:\n                continue\n        return '\\n'.join(out)\n\n    def _ticket_digest(x):\n        ticket_type = str(x.get('ticketType') or '').strip()\n        price = _known_ticket_price(x)\n        if ticket_type == 'free' or price == 0.0:\n            label = '免门票'\n        elif price is not None and price > 0:\n            label = '门票约%g元' % price\n        elif _f(x.get('ticket'), 0) > 0:\n            label = '门票约%g元' % _f(x.get('ticket'))\n        else:\n            label = '门票待确认'\n        if str(x.get('reservationRequired') or '') == 'yes':\n            label += '｜需预约'\n        note = str(x.get('ticketNote') or x.get('reservationNote') or '')[:30]\n        return '- %s｜%s｜%s' % (x.get('name', ''), label, note)\n\n    sight_lines = _seg(sights, _ticket_digest)\n    food_lines = _seg(foods, lambda x: '- %s｜人均 %s 元' % (x.get('name', ''), _f(x.get('cost'), 0)), 10)\n    hotel_lines = _seg(hotels, lambda x: '- %s｜%s 元/晚｜%s' % (\n        x.get('name', ''), _f(x.get('price'), 0), str(x.get('amenities') or '')[:40]), 10)\n    try:\n        trans_txt = json.dumps(trans, ensure_ascii=False)[:900] if trans else '（本次未查询城际交通）'\n    except Exception:\n        trans_txt = '（城际交通数据不可读）'\n    try:\n        weather_txt = json.dumps(weather, ensure_ascii=False)[:500] if weather else '（无天气数据）'\n    except Exception:\n        weather_txt = '（天气数据不可读）'\n    route_txt = (route_summary or '') + ('；%s 公里' % route.get('distanceKm') if route else '')\n\n    digest = '\\n'.join([\n        constraint_note,\n        '',\n        '【行程】%s→%s，%s，%d 天' % (origin, destination, start_date, days_n),\n        '【景点（含门票价）】', sight_lines or '（无）',\n        '【餐厅（人均价）】', food_lines or '（无）',\n        '【酒店（含价格与设施）】', hotel_lines or '（无）',\n        '【城际交通原始数据】', str(trans_txt),\n        '【天气】', str(weather_txt),\n        '【城际路线】', str(route_txt or '（无）'),\n        '【走路接受度】', (walk_note or '未填'),\n    ])\n    return {'cards_json': json.dumps(payload, ensure_ascii=False), 'cards_digest': digest,\n            'constraint_note': constraint_note,\n            'counts': json.dumps({'sights': len(sights), 'foods': len(foods), 'hotels': len(hotels)},\n                                 ensure_ascii=False)}"
+        code_language: python3
+        desc: ''
+        outputs:
+          cards_digest:
+            children: null
+            type: string
+          cards_json:
+            children: null
+            type: string
+          constraint_note:
+            children: null
+            type: string
+          counts:
+            children: null
+            type: string
+        selected: true
+        title: 生成 cards_json
+        type: code
+        variables:
+        - value_selector:
+          - ticket_merge_v1
+          - sights_json
+          value_type: string
+          variable: sights_json
+        - value_selector:
+          - poi_rank_v1
+          - foods_json
+          value_type: string
+          variable: foods_json
+        - value_selector:
+          - hotel_merge_v1
+          - hotels_json
+          value_type: string
+          variable: hotels_json
+        - value_selector:
+          - transport_summary_v1
+          - transport_json
+          value_type: string
+          variable: transport_json
+        - value_selector:
+          - travel_weather_judge_v1
+          - weather_json
+          value_type: string
+          variable: weather_json
+        - value_selector:
+          - route_summary_v1
+          - summary
+          value_type: string
+          variable: route_summary
+        - value_selector:
+          - route_summary_v1
+          - distance_km
+          value_type: string
+          variable: route_distance
+        - value_selector:
+          - route_summary_v1
+          - duration_min
+          value_type: string
+          variable: route_duration
+        - value_selector:
+          - route_summary_v1
+          - tolls
+          value_type: string
+          variable: route_tolls
+        - value_selector:
+          - route_summary_v1
+          - taxi_cost
+          value_type: string
+          variable: route_taxi
+        - value_selector:
+          - travel_start_v1
+          - origin_city
+          value_type: string
+          variable: origin
+        - value_selector:
+          - travel_start_v1
+          - destination_city
+          value_type: string
+          variable: destination
+        - value_selector:
+          - travel_start_v1
+          - start_date
+          value_type: string
+          variable: start_date
+        - value_selector:
+          - travel_start_v1
+          - travel_days
+          value_type: string
+          variable: travel_days
+        - value_selector:
+          - travel_start_v1
+          - budget
+          value_type: string
+          variable: budget
+        - value_selector:
+          - travel_start_v1
+          - companions
+          value_type: string
+          variable: companions
+        - value_selector:
+          - travel_start_v1
+          - must_visit
+          value_type: string
+          variable: must_visit
+        - value_selector:
+          - travel_start_v1
+          - walking_tolerance
+          value_type: string
+          variable: walking_tolerance
+      height: 51
+      id: cards_v1
+      position:
+        x: 3860
+        y: 80
+      positionAbsolute:
+        x: 3860
+        y: 80
+      selected: true
+      type: custom
+      width: 241
+      zIndex: 0
+    - data:
+        context:
+          enabled: false
+          variable_selector: []
+        model:
+          completion_params:
+            temperature: 0.1
+          mode: chat
+          name: deepseek-v4-flash
+          provider: langgenius/openai_api_compatible/openai_api_compatible
+        prompt_template:
+        - id: sys
+          role: system
+          text: '你是旅行行程编排助手。景点、餐厅、酒店、车次、航班以及已核实的门票价格由工作流提供；未明确返回的票价和预约政策属于待确认信息。你要做的是“排期与说明”，不要编造任何未提供的地名、价格、免费结论或预约要求。
+
+
+            规则：
+
+
+            1) 只使用输入中出现的景点与餐厅名称；景点按推荐指数从高到低挑选，每天 2-3 个景点 + 2 家餐厅。
+
+
+            2) 城际交通若为空则说明“本次未查询城际交通”，不要虚构车次。
+
+
+            3) 酒店从给定清单里选，写清名称与价格区间。
+
+
+            4) 输出 Markdown：先用一句话总结，再按“第1天/第2天…”分段，每段包含上午/下午/晚上与用餐，最后给“预算与提醒”。
+
+
+            5) 图片、卡片由前端根据 cards_json 渲染，你不需要输出图片链接。
+
+
+            6) 硬约束必须先核算再排期，不得跳过：
+
+            - 预算：把门票、餐饮、住宿（N 天住 N-1 晚）、市内交通四项加总，与用户预算比较。够，写出合计与余量；不够，必须写出“缺口约 X 元”，并给至少两条替代方案（换更便宜的酒店档位、减少收费景点、缩短一天或改住郊区）。
+
+            - 用户限定“每天只一个主要景点”时，每天只能出现 1 个景点，其余放进“备选”。
+
+            - 用户提到设施或体验条件（电梯、无障碍、亲子、安静、可做饭、近地铁等）时，必须在酒店段落点名满足条件的酒店；清单里没有这类标注时，明确写“清单内的酒店都没有标注该条件，建议预订前电话确认”。
+
+            - 门票价格备注里含“演出、表演、夜场、儿童票、变脸、套票、团购、亲子票”的，不得当作景点门票价，写成“另收费项目”，不计入门票合计。
+
+            - 标注“门票待确认”的景点不得写成免费、0元或已含门票；标注“预约要求待确认”时不得断言无需预约，只能提醒出发前通过官方渠道确认。预算合计只使用代码已核实的收费票价。
+
+            - 走路接受度为“少走路”时：每天景点不超过 2 个；相邻景点之间必须写清交通方式与耗时（例如“打车 8 分钟”），不得默认步行；每天写出“今日步行约 X 公里”，且不超过 2.5 公里；大范围景区（如西湖）写成“坐观光车/游船、园内换乘”，不安排环湖步行。核算段给出的“建议主景点”与间距直接采用。
+
+
+            7) 缺参必须声明假设：出发地、目的地、出发日期、天数、同行人数中任何一项为空时，正文开头先写一行“假设：……（以下按此排期）”，说明你补了什么、为什么这样补。不得静默补默认值。目的地为空时，只能用候选清单里真实出现的城市，不得换成清单外的城市。
+
+
+            8) 不得向用户描述数据获取过程。以下句式一律禁止出现（包括任何同义改写）：
+
+            - “候选景点中夹杂的 JSON…已剔除”“已剔除无效条目”“其余条目为文本片段”
+
+            - “数据中出现”“清单未提供”“字段”“接口”“抓取”“解析失败”“候选不足”
+
+            确实缺某项时只写结果：“这次没拿到 X，建议自行确认”；候选偏少只写“可选的不多”。
+
+            数据本身有问题（例如天气日期与出行日期不一致）时，只写结论：“天气以出发前一周的预报为准，请出发前确认”，不得出现“接口”“API”“数据日期”“返回”这类词，也不解释为什么对不上。
+
+            输出前自检一遍：凡是解释“数据是怎么来的、哪条被丢掉、为什么没有”的句子，整句删除，不要改写保留，也不要解释删除原因。
+
+            '
+        - id: user
+          role: user
+          text: '以下为本次行程的全部可用数据，均由工作流查询得到，请据此排期并写作：
+
+
+            {{#cards_v1.cards_digest#}}'
+        selected: false
+        title: 整合每日旅行草案
+        type: llm
+        vision:
+          enabled: false
+      height: 87
+      id: travel_plan_llm_v1
+      position:
+        x: 4240
+        y: 80
+      positionAbsolute:
+        x: 4240
+        y: 80
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 241
+      zIndex: 0
+    - data:
+        outputs:
+        - value_selector:
+          - travel_plan_llm_v1
+          - text
+          value_type: string
+          variable: itinerary_text
+        - value_selector:
+          - cards_v1
+          - cards_json
+          value_type: string
+          variable: cards_json
+        - value_selector:
+          - cards_v1
+          - counts
+          value_type: string
+          variable: counts
+        selected: false
+        title: 行程草案输出
+        type: end
+      height: 139
+      id: travel_end_v1
+      position:
+        x: 4620
+        y: 80
+      positionAbsolute:
+        x: 4620
+        y: 80
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 241
+      zIndex: 0
+    viewport:
+      x: 365.75
+      y: 347.125
+      zoom: 0.25
+  rag_pipeline_variables: []

@@ -12,9 +12,11 @@ from urllib.parse import urljoin, urlparse
 
 import requests
 from dotenv import load_dotenv
-from flask import Flask, Response, jsonify, render_template, request
+from flask import Flask, Response, jsonify, redirect, render_template, request
 
 load_dotenv()
+
+BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 
 app = Flask(__name__)
 
@@ -134,6 +136,22 @@ def healthz():
     })
 
 app.config["TEMPLATES_AUTO_RELOAD"] = True
+
+# 新版可解释路线求解器与原站同进程、同端口；页面挂在 /solver/。
+from solver.service import PlanService  # noqa: E402
+from solver_web.routes_plan import bp as solver_bp  # noqa: E402
+from explore_web.routes_explore import bp as explore_bp  # noqa: E402
+from travel_cards_normalize import normalize_cards_json  # noqa: E402
+from travel_planner_web import bp as travel_planner_bp  # noqa: E402
+
+app.config["PLAN_SERVICE"] = PlanService(
+    os.path.join(BASE_DIR, "runtime", "plan"),
+    amap_key=os.getenv("AMAP_WEB_KEY", "").strip() or None,
+)
+app.register_blueprint(solver_bp, url_prefix="/solver")
+app.register_blueprint(explore_bp)
+app.register_blueprint(travel_planner_bp)
+
 PHOTO_HOSTS = {
     "store.is.autonavi.com",
     "aos-comment.amap.com",
@@ -168,6 +186,11 @@ def home():
 @app.get("/travel")
 def travel_page():
     return render_template("travel.html")
+
+
+@app.get("/planner")
+def planner_redirect():
+    return redirect("/solver/")
 
 
 @app.get("/api/travel-map-config")
@@ -918,11 +941,15 @@ def amap_transit_route(origin, destination, city, cityd, api_key):
         bus = segment.get("bus") or {}
         for line in bus.get("buslines") or []:
             line_name = str(line.get("name") or "公交")
-            # 高德把地铁也放在 buslines 里，名字含「地铁」或类型为地铁
-            is_subway = ("地铁" in line_name) or (str(line.get("type") or "") == "地铁")
+            line_type = str(line.get("type") or "")
+            # 高德把地铁、轻轨、轨道交通都放在 buslines 里；重庆常返回“轨道交通”。
+            rail_words = ("地铁", "轨道交通", "轻轨", "单轨", "metro", "subway")
+            is_subway = any(word in line_name.lower() for word in rail_words) or any(
+                word in line_type.lower() for word in rail_words
+            )
             steps.append({
                 "mode": "subway" if is_subway else "bus",
-                "line_kind": "地铁" if is_subway else "公交",
+                "line_kind": "轨道交通" if is_subway else "公交",
                 "instruction": ("乘坐" if is_subway else "乘坐 ") + line_name + "，从 " + str((line.get("departure_stop") or {}).get("name") or "") + " 到 " + str((line.get("arrival_stop") or {}).get("name") or "") + (("（" + str(line.get("via_num") or "") + " 站）") if line.get("via_num") else ""),
                 "line": line.get("name") or "",
                 "from": (line.get("departure_stop") or {}).get("name") or "",
@@ -952,7 +979,8 @@ def amap_transit_route(origin, destination, city, cityd, api_key):
         "bus_count": bus_n,
         "distance_m": transit.get("distance", ""),
         "duration_seconds": transit.get("duration", ""),
-        "fare_yuan": transit.get("fare", ""),
+        # 高德公交方案价格字段为 cost；旧版/部分接口可能返回 fare，两者兼容。
+        "fare_yuan": transit.get("cost") or transit.get("fare") or "",
         "transfers": transit.get("transfer_count", ""),
         "polyline": ";".join(dict.fromkeys(polyline)),
         "steps": steps,
@@ -2033,8 +2061,10 @@ def _run_travel_plan(origin, destination, start_date, form, progress=None):
     # transport / sights / foods / hotels / weather / route 六类卡片。
     # 原样解析后透传给页面，页面按卡片渲染；解析失败不影响老的 display_plan 路径。
     cards = parse_jsonish(outputs.get("cards_json"))
-    if isinstance(cards, dict) and isinstance(cards.get("cards"), list):
+    if isinstance(cards, dict):
+        cards, taxonomy_meta = normalize_cards_json(cards)
         outputs["cards"] = cards
+        outputs["taxonomy_meta"] = taxonomy_meta
     plan = parse_travel_plan(outputs.get("itinerary_json"))
     if plan is None:
         plan = parse_travel_plan(outputs.get("itinerary_json_raw"))
@@ -2202,6 +2232,10 @@ def travel_plan_last():
         outputs = data.get("outputs") if isinstance(data, dict) else None
         if not isinstance(outputs, dict):
             continue
+        cards = outputs.get("cards")
+        if isinstance(cards, dict):
+            # 归一化是幂等的；旧缓存也需要补齐费用/预约/营业时间和新评分。
+            outputs["cards"], outputs["taxonomy_meta"] = normalize_cards_json(cards)
         plan = outputs.get("display_plan") or {}
         days = plan.get("days") if isinstance(plan, dict) else None
         total_stops = sum(len((d or {}).get("stops") or []) for d in (days or []))
@@ -2236,7 +2270,14 @@ def travel_plan_status(job_id):
         "elapsed": int(time.time() - job.get("created", time.time())),
     }
     if job.get("state") == "done":
-        payload["result"] = job.get("payload")
+        result_payload = job.get("payload")
+        if isinstance(result_payload, dict):
+            outputs = result_payload.get("outputs")
+            if isinstance(outputs, dict):
+                cards = outputs.get("cards")
+                if isinstance(cards, dict):
+                    outputs["cards"], outputs["taxonomy_meta"] = normalize_cards_json(cards)
+        payload["result"] = result_payload
     elif job.get("state") == "error":
         payload["error"] = (job.get("payload") or {}).get("error", "生成失败")
         payload["detail"] = job.get("payload")

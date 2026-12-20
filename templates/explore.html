@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>巷味旅行 · 发现与收藏</title>
+  <script>
+    if (new URLSearchParams(location.search).get("embed") === "1") {
+      document.documentElement.classList.add("xwy-embed");
+    }
+  </script>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23a4492b'/%3E%3Ctext x='32' y='43' text-anchor='middle' font-size='34' fill='white' font-family='sans-serif'%3E%E5%B7%B7%3C/text%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="/static/explore/explore.css" />
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="/travel"><span class="brand-mark">巷</span><span>巷味旅行</span></a>
+  <div class="city-box">
+    <label for="cityInput">城市</label>
+    <input id="cityInput" placeholder="普洱市" value="普洱市" />
+    <input id="adcodeInput" placeholder="adcode 可空" class="adcode" />
+    <button id="locateCityBtn" class="btn tiny ghost" type="button">定位</button>
+  </div>
+  <nav class="top-actions">
+    <a class="btn ghost" href="/solver/">路线求解器</a>
+    <button id="favBtn" class="btn ghost" type="button">收藏夹 <span id="favCount" class="count">0</span></button>
+    <button id="basketBtn" class="btn primary" type="button">本次清单 <span id="basketCount" class="count light">0</span></button>
+  </nav>
+</header>
+
+<main class="page">
+  <section class="hero">
+    <div>
+      <h1>先挑想去的巷味，再生成当天路线</h1>
+      <p>收藏可以跨城长期保存；本次清单只服务这一次规划，移除清单不会删除收藏。</p>
+    </div>
+    <button id="manualBtn" class="btn ghost" type="button">＋ 手动添加地点</button>
+  </section>
+
+  <section class="filters card">
+    <div id="categoryTabs" class="tabs" role="tablist"></div>
+    <div class="filter-row">
+      <span class="filter-label">分类</span>
+      <div id="primaryChips" class="chips"></div>
+    </div>
+    <div class="filter-row">
+      <span class="filter-label">细类</span>
+      <div id="secondaryChips" class="chips"></div>
+    </div>
+    <div class="filter-row">
+      <span class="filter-label">偏好</span>
+      <div id="optionChips" class="chips"></div>
+      <button id="clearFiltersBtn" class="btn tiny text" type="button">清空筛选</button>
+    </div>
+  </section>
+
+  <section id="searchNotice" class="notice" hidden></section>
+  <section id="resultGrid" class="grid" aria-live="polite"></section>
+  <div class="more-wrap">
+    <button id="loadMoreBtn" class="btn ghost" type="button" hidden>加载更多</button>
+  </div>
+</main>
+
+<aside id="favDrawer" class="drawer" aria-hidden="true">
+  <div class="drawer-mask" data-close="favDrawer"></div>
+  <div class="drawer-panel">
+    <div class="drawer-head">
+      <div><h2>收藏夹</h2><p>跨城长期保存，取消收藏不会移除本次清单。</p></div>
+      <button class="icon-btn" data-close="favDrawer" type="button" aria-label="关闭">×</button>
+    </div>
+    <div class="drawer-tools">
+      <button id="exportFavBtn" class="btn tiny ghost" type="button">导出 JSON</button>
+    </div>
+    <div id="favList" class="drawer-body"></div>
+  </div>
+</aside>
+
+<aside id="basketDrawer" class="drawer wide" aria-hidden="true">
+  <div class="drawer-mask" data-close="basketDrawer"></div>
+  <div class="drawer-panel">
+    <div class="drawer-head">
+      <div><h2>本次路线清单</h2><p id="basketSummary">单日通常更适合 3–4 个点，最多 6 个。</p></div>
+      <button class="icon-btn" data-close="basketDrawer" type="button" aria-label="关闭">×</button>
+    </div>
+    <div class="route-settings">
+      <div class="grid2">
+        <label>目标规划城市
+          <input id="targetCityInput" placeholder="普洱市" />
+        </label>
+        <label>城市 adcode
+          <input id="targetAdcodeInput" placeholder="可空，如 530800" />
+        </label>
+      </div>
+      <div class="grid2">
+        <label>出发日期
+          <input id="draftDateInput" type="date" />
+        </label>
+        <label>每日起点名称
+          <input id="startNameInput" placeholder="普洱学院" value="普洱学院" />
+        </label>
+      </div>
+      <div class="start-search">
+        <button id="startGeocodeBtn" class="btn tiny ghost" type="button">解析起点地址</button>
+        <span id="startGeoHint" class="hint"></span>
+      </div>
+      <div class="grid3">
+        <label>起点纬度<input id="startLatInput" inputmode="decimal" placeholder="22.777" value="22.777" /></label>
+        <label>起点经度<input id="startLngInput" inputmode="decimal" placeholder="100.966" value="100.966" /></label>
+        <label>步行上限 m<input id="walkMaxInput" type="number" value="3000" min="500" step="100" /></label>
+      </div>
+      <div class="grid2">
+        <label>步行预算 m<input id="walkBudgetInput" type="number" value="6000" min="1000" step="100" /></label>
+        <label class="check"><input id="taxiInput" type="checkbox" checked /> 允许打车</label>
+      </div>
+    </div>
+    <div id="basketList" class="drawer-body"></div>
+    <div class="drawer-foot">
+      <button id="clearBasketBtn" class="btn text danger" type="button">清空清单</button>
+      <button id="generateDraftBtn" class="btn primary" type="button">生成路线</button>
+    </div>
+  </div>
+</aside>
+
+<div id="manualModal" class="modal" aria-hidden="true">
+  <div class="modal-mask" data-close="manualModal"></div>
+  <form class="modal-panel" id="manualForm">
+    <div class="drawer-head">
+      <h2>手动添加地点</h2>
+      <button class="icon-btn" data-close="manualModal" type="button" aria-label="关闭">×</button>
+    </div>
+    <label>名称<input id="manualName" required maxlength="60" placeholder="例如：巷口豆汤米干" /></label>
+    <label>类型
+      <select id="manualCategory"><option value="food">美食</option><option value="sight">景点</option></select>
+    </label>
+    <label>地址（可选，解析后补坐标）<input id="manualAddress" placeholder="普洱市思茅区…" /></label>
+    <div class="grid2">
+      <label>纬度<input id="manualLat" inputmode="decimal" placeholder="22.777" /></label>
+      <label>经度<input id="manualLng" inputmode="decimal" placeholder="100.966" /></label>
+    </div>
+    <div class="grid2">
+      <label>城市<input id="manualCity" placeholder="普洱市" /></label>
+      <label>adcode<input id="manualAdcode" placeholder="可空" /></label>
+    </div>
+    <p id="manualHint" class="hint">没有坐标时可先保存，但生成路线前需要补全。</p>
+    <div class="drawer-foot">
+      <button type="button" class="btn ghost" id="manualGeocodeBtn">解析地址</button>
+      <button type="submit" class="btn primary">保存并加入清单</button>
+    </div>
+  </form>
+</div>
+
+<div id="toast" class="toast" role="status" hidden></div>
+
+<script src="/static/explore/store.js"></script>
+<script src="/static/explore/app.js"></script>
+</body>
+</html>

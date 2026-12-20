@@ -1,0 +1,166 @@
+{
+  "version": "travel-taxonomy-v1",
+  "primaryLimit": null,
+  "secondaryLimit": null,
+  "userTagLimit": 3,
+  "storedFeatureTagLimit": 5,
+  "tagMatch": "OR",
+  "domains": {
+    "sight": {
+      "label": "景点",
+      "primary": [
+        {"code": "nature", "label": "自然风光", "secondary": [
+          {"code": "lake_mountain_sea", "label": "山水湖海"},
+          {"code": "forest_grassland", "label": "森林草原"},
+          {"code": "canyon_waterfall", "label": "峡谷瀑布"}
+        ]},
+        {"code": "history", "label": "历史人文", "secondary": [
+          {"code": "ancient_town_village", "label": "古镇古村"},
+          {"code": "temple_historic_site", "label": "寺庙古迹"},
+          {"code": "museum_red", "label": "博物馆/红色"}
+        ]},
+        {"code": "theme_park", "label": "主题乐园", "secondary": [
+          {"code": "amusement_park", "label": "游乐园"},
+          {"code": "zoo_aquarium", "label": "动物园/海洋馆"},
+          {"code": "family_park", "label": "亲子乐园"}
+        ]},
+        {"code": "city_leisure", "label": "城市休闲", "secondary": [
+          {"code": "landmark_block", "label": "地标街区"},
+          {"code": "park_greenway", "label": "公园绿道"},
+          {"code": "business_night_view", "label": "商圈夜景"}
+        ]},
+        {"code": "rural_pastoral", "label": "乡村田园", "secondary": [
+          {"code": "picking_farm", "label": "采摘农庄"},
+          {"code": "flower_terrace", "label": "梯田花海"},
+          {"code": "village_homestay", "label": "古村民宿"}
+        ]},
+        {"code": "ice_snow_wellness", "label": "冰雪温泉", "secondary": [
+          {"code": "ski", "label": "滑雪"},
+          {"code": "hot_spring", "label": "温泉"},
+          {"code": "summer_wellness", "label": "避暑康养"}
+        ]},
+        {"code": "night_tour_show", "label": "夜游演艺", "secondary": [
+          {"code": "night_market", "label": "夜市"},
+          {"code": "light_show", "label": "灯光秀"},
+          {"code": "live_show", "label": "实景演出"}
+        ]}
+      ],
+      "filters": [
+        {"key": "fee", "label": "费用", "selection": "single", "options": [
+          {"code": "free", "label": "免费"}, {"code": "paid", "label": "收费"}
+        ]},
+        {"key": "environment", "label": "空间", "selection": "single", "options": [
+          {"code": "indoor", "label": "室内"}, {"code": "outdoor", "label": "室外"}
+        ]},
+        {"key": "feature", "label": "标签", "selection": "multi", "options": [
+          {"code": "family", "label": "亲子"}, {"code": "couple", "label": "情侣"}, {"code": "reservation_required", "label": "需预约"}
+        ]}
+      ]
+    },
+    "food": {
+      "label": "美食",
+      "primary": [
+        {"code": "local_cuisine", "label": "地方菜", "secondary": [
+          {"code": "local_dish", "label": "本地菜"},
+          {"code": "regional_cuisine", "label": "川湘粤等菜系"},
+          {"code": "ethnic_cuisine", "label": "民族菜"}
+        ]},
+        {"code": "snack_fastfood", "label": "小吃快餐", "secondary": [
+          {"code": "local_snack", "label": "地方小吃"},
+          {"code": "noodles", "label": "面食粉面"},
+          {"code": "breakfast_night_snack", "label": "早餐夜宵"}
+        ]},
+        {"code": "hotpot_bbq", "label": "火锅烧烤", "secondary": [
+          {"code": "hotpot", "label": "火锅"}, {"code": "bbq", "label": "烧烤"}, {"code": "shabu", "label": "涮锅"}
+        ]},
+        {"code": "dessert_drink", "label": "甜品饮品", "secondary": [
+          {"code": "coffee_tea", "label": "奶茶咖啡"},
+          {"code": "pastry", "label": "中式糕点"},
+          {"code": "ice_cream", "label": "冰淇淋"}
+        ]},
+        {"code": "foreign_cuisine", "label": "异国料理", "secondary": [
+          {"code": "japanese_korean", "label": "日韩"},
+          {"code": "southeast_asian", "label": "东南亚"},
+          {"code": "western", "label": "西餐"}
+        ]},
+        {"code": "vegetarian_halal", "label": "素食清真", "secondary": [
+          {"code": "vegetarian", "label": "素食"}, {"code": "halal", "label": "清真"}, {"code": "wellness_meal", "label": "养生餐"}
+        ]},
+        {"code": "food_street", "label": "美食街区", "secondary": [
+          {"code": "night_market_food", "label": "夜市"},
+          {"code": "snack_street", "label": "小吃街"},
+          {"code": "food_market", "label": "美食市集"}
+        ]}
+      ],
+      "filters": [
+        {"key": "priceLevel", "label": "人均", "selection": "single", "options": [
+          {"code": "low", "label": "低"}, {"code": "mid", "label": "中"}, {"code": "high", "label": "高"}
+        ]},
+        {"key": "taste", "label": "口味", "selection": "single", "options": [
+          {"code": "spicy", "label": "辣"}, {"code": "light", "label": "清淡"}
+        ]},
+        {"key": "feature", "label": "标签", "selection": "multi", "options": [
+          {"code": "local_specialty", "label": "本地特色"},
+          {"code": "dine_in", "label": "堂食"},
+          {"code": "takeout", "label": "外带"},
+          {"code": "queue_expected", "label": "需排队"},
+          {"code": "reservable", "label": "可预约"}
+        ]}
+      ]
+    },
+    "hotel": {
+      "label": "住宿",
+      "primary": [
+        {"code": "hotel", "label": "酒店", "secondary": [
+          {"code": "economy", "label": "经济快捷"},
+          {"code": "mid_business", "label": "中端商务"},
+          {"code": "luxury_resort", "label": "高端度假"}
+        ]},
+        {"code": "homestay", "label": "民宿", "secondary": [
+          {"code": "rural_homestay", "label": "乡村民宿"},
+          {"code": "view_homestay", "label": "海景山景"},
+          {"code": "designer_homestay", "label": "设计师民宿"}
+        ]},
+        {"code": "resort", "label": "度假村", "secondary": [
+          {"code": "hot_spring_resort", "label": "温泉度假"},
+          {"code": "beach_resort", "label": "海滨度假"},
+          {"code": "ski_resort", "label": "滑雪度假"}
+        ]},
+        {"code": "hostel_inn", "label": "青旅客栈", "secondary": [
+          {"code": "youth_hostel", "label": "青年旅舍"},
+          {"code": "ancient_inn", "label": "古城客栈"},
+          {"code": "family_inn", "label": "家庭旅馆"}
+        ]},
+        {"code": "apartment", "label": "公寓短租", "secondary": [
+          {"code": "serviced_apartment", "label": "服务公寓"},
+          {"code": "short_rent_apartment", "label": "短租公寓"},
+          {"code": "villa", "label": "别墅"}
+        ]},
+        {"code": "campsite", "label": "营地特色", "secondary": [
+          {"code": "tent_camp", "label": "帐篷营地"},
+          {"code": "rv_camp", "label": "房车营地"},
+          {"code": "special_stay", "label": "特色住宿"}
+        ]}
+      ],
+      "filters": [
+        {"key": "priceLevel", "label": "价格", "selection": "single", "options": [
+          {"code": "low", "label": "低"}, {"code": "mid", "label": "中"}, {"code": "high", "label": "高"}
+        ]},
+        {"key": "locationFeature", "label": "位置", "selection": "multi", "options": [
+          {"code": "near_scenic", "label": "景区"},
+          {"code": "downtown", "label": "市区"},
+          {"code": "transport_convenient", "label": "交通方便"}
+        ]},
+        {"key": "crowd", "label": "人群", "selection": "multi", "options": [
+          {"code": "family", "label": "亲子"}, {"code": "couple", "label": "情侣"}, {"code": "business", "label": "商务"}
+        ]},
+        {"key": "facility", "label": "设施", "selection": "multi", "options": [
+          {"code": "parking", "label": "停车"}, {"code": "pool", "label": "泳池"}, {"code": "pet_friendly", "label": "宠物"}
+        ]},
+        {"key": "feature", "label": "其他", "selection": "multi", "options": [
+          {"code": "free_cancellation", "label": "可退改"}
+        ]}
+      ]
+    }
+  }
+}

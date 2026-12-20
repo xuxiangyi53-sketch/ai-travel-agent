@@ -26,7 +26,7 @@
     html{background:var(--ink);scroll-behavior:smooth}
     body{font-family:'Manrope',-apple-system,BlinkMacSystemFont,'PingFang SC',sans-serif;background:var(--ink);color:var(--cream);padding:0 20px 90px;overflow-x:hidden}
     /* 背景：MotionSites 星尘渐变视频（静音循环，fixed 铺满） */
-    #valley{position:fixed;inset:0;z-index:0;background:#0e0e0e;overflow:hidden}
+    #valley{position:fixed;inset:0;z-index:0;overflow:hidden;background:#0b0c10 url('/static/journey/bg/ambient-poster.jpg') center/cover no-repeat}
     #valley .site-bg-video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center;opacity:1;filter:saturate(1.06) contrast(1.02)}
     /* 底部渐隐：让长页正文压在纯黑上，滚出首屏后背景自然退暗 */
     #valley::after{content:'';position:absolute;inset:0;pointer-events:none;
@@ -1714,25 +1714,45 @@
     }
   </style>
   <link rel="stylesheet" href="/static/journey/hero.css">
+  <style>
+    .xwy-mode-switch{display:flex;gap:8px;flex-wrap:wrap;margin:4px 0 18px;padding:6px;border:1px solid rgba(255,255,255,.16);border-radius:999px;background:rgba(20,18,28,.28);backdrop-filter:blur(14px);width:max-content;max-width:100%}
+    .xwy-mode-switch button{border:0;border-radius:999px;padding:10px 18px;color:rgba(255,255,255,.72);background:transparent;font-weight:800;cursor:pointer;transition:.18s ease}
+    .xwy-mode-switch button.active{color:#2f2430;background:#fff7ef;box-shadow:0 8px 22px rgba(0,0,0,.18)}
+    #planner.xwy-mode-manual > *:not(.xwy-mode-switch):not(.xwy-manual-shell){display:none!important}
+    body.xwy-manual-mode { padding-top: 88px; }
+    body.xwy-manual-mode #jHero,
+    body.xwy-manual-mode .hero-shade,
+    body.xwy-manual-mode .back { display: none !important; }
+    body.xwy-manual-mode #planner { margin-top: 0; padding-top: 18px; scroll-margin-top: 96px; }
+    .xwy-manual-shell{margin-top:4px}
+    .xwy-stepbar{display:flex;align-items:center;gap:10px;margin:0 0 12px;flex-wrap:wrap}
+    .xwy-stepbar button{border:1px solid rgba(255,255,255,.18);border-radius:999px;padding:9px 14px;background:rgba(255,247,239,.12);color:rgba(255,255,255,.76);font-weight:800;cursor:pointer}
+    .xwy-stepbar button.active{background:#fff7ef;color:#3a2b2e;border-color:#fff7ef}
+    .xwy-stepbar span{color:rgba(255,255,255,.45)}
+    .xwy-frame-pane{display:none}
+    .xwy-frame-pane.active{display:block}
+    .xwy-frame-pane iframe{display:block;width:100%;height:clamp(560px,calc(100dvh - 210px),980px);min-height:560px;border:1px solid rgba(255,255,255,.18);border-radius:24px;background:#fffdf9;box-shadow:0 24px 70px rgba(0,0,0,.28)}
+    @media(max-width:720px){
+      .xwy-mode-switch{width:100%}
+      .xwy-mode-switch button{flex:1;padding:10px 12px}
+      .xwy-frame-pane iframe{height:calc(100dvh - 210px);min-height:560px;border-radius:18px}
+    }
+  </style>
+  <link rel="stylesheet" href="/static/travel/planner-v2.css?v=20261220-plan49-map-restore">
 </head>
-<body>
-  <div id="valley" aria-hidden="true">
-    <video class="site-bg-video" autoplay muted loop playsinline preload="auto"
-           poster="/static/journey/bg/ambient-poster.jpg">
-      <source src="/static/journey/bg/ambient.mp4" type="video/mp4">
-    </video>
-  </div>
+<body class="xwy-v2 xwy-boot">
+  <div id="valley" aria-hidden="true"></div>
   <div class="hero-shade" aria-hidden="true"></div>
   <header class="site-head">
     <a class="brand" href="/"><span class="brand-mark">巷味旅行</span><span class="brand-sub">LILAC ARBOR</span></a>
-    <nav aria-label="主导航"><a href="/">美食首页</a><a href="#planner">行程规划</a><a class="pill" href="#planner">开始规划</a></nav>
+    <nav aria-label="主导航"><a href="/">美食首页</a><a class="pill" href="/travel#planner">旅行工作台</a></nav>
   </header>
   <section class="j-hero" id="jHero">
       <div class="j-stage">
         <div class="j-headline">
           <p class="eyebrow">MEITUAN · AMAP · DIFY</p>
           <h1>Wander<br><em>in the light.</em></h1>
-          <p class="j-lede">把一趟旅行排进光里。输入出发地、日期和偏好；途牛查车次，RollingGo 报酒店实时价，美团检索景点与餐厅，高德补路线与实景。</p>
+          <p class="j-lede">把一趟旅行排进光里。确认城市与日期，查询火车和机票，收藏景点、餐厅与酒店，再按营业时间、餐段和路程生成可执行路线。</p>
           <a class="j-cta" id="jStart" href="#planner">开始旅程<em>→</em></a>
           <a class="go" id="go" href="#planner" aria-label="开始规划"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16M14 6l6 6-6 6"/></svg></a>
         </div>
@@ -1746,25 +1766,27 @@
   <main class="wrap">
     <a class="back" href="/">← 返回美食首页</a>
     <section class="card lg-glass" id="planner">
-      <div class="notice">数据来源分工：途牛查火车票和机票（当天全部班次、按价格排序），RollingGo 查酒店实时房价，美团检索景点与餐厅，高德补地址、坐标和实景图。页面会标明每一条的来源。</div>
-      <h1>填写出行信息</h1>
-      <p>填写跨城信息和大致偏好。美团查询在本机运行，密钥不会放进网页。</p>
       <form id="travelForm">
-        <div class="grid">
-          <div class="field"><label for="origin">从哪里出发</label><input id="origin" required placeholder="例如：曲靖"></div>
-          <div class="field"><label for="destination">要去哪里</label><input id="destination" required placeholder="例如：深圳"></div>
+        <div class="grid xwy-primary-grid">
+          <div class="field"><label for="origin">从哪里出发</label><input id="origin" required placeholder="例如：昆明"></div>
+          <div class="field"><label for="destination">要去哪里</label><input id="destination" required placeholder="例如：重庆"></div>
           <div class="field"><label for="date">出发日期</label><input id="date" type="date" required></div>
           <div class="field"><label for="days">旅行天数</label><input id="days" type="number" min="1" max="30" value="3" required></div>
           <div class="field"><label for="companions">同行人数</label><select id="companions"><option value="">先不指定</option><option>1</option><option selected>2</option><option>3</option><option>4</option><option>5人及以上</option></select></div>
-          <div class="field"><label for="budget">预算</label><input id="budget" placeholder="例如：人均每天800元，可跳过"></div>
-          <div class="field wide"><label for="mustVisit">必去景点或特别想做的事</label><input id="mustVisit" placeholder="例如：望天树；没有就留空"></div>
-          <div class="field"><label for="walking">走路接受度</label><select id="walking"><option value="">跳过（按适中处理）</option><option>少走路</option><option selected>适中</option><option>可以多走</option></select></div>
-          <div class="field"><label for="pace">旅行节奏</label><select id="pace"><option value="">跳过（按适中处理）</option><option>轻松</option><option selected>适中</option><option>紧凑</option></select></div>
-          <div class="field"><label for="needTransport">要不要查车次和航班</label><select id="needTransport"><option value="不需要" selected>不用查，只做当地行程</option><option value="需要">要查，列出当天全部班次</option></select></div>
-          <div class="field"><label for="transportScope">查询哪一程</label><select id="transportScope" disabled><option value="往返" selected>往返都查</option><option value="去程">只查去程</option><option value="返程">只查返程</option></select></div>
+          <div class="field"><label for="needTransport">城际交通</label><select id="needTransport"><option value="需要" selected>查询火车和机票</option><option value="不需要">不查询城际交通</option></select></div>
+          <div class="field"><label for="transportScope">查询程次</label><select id="transportScope"><option value="往返" selected>往返都查</option><option value="去程">只查去程</option><option value="返程">只查返程</option></select></div>
         </div>
-        <p class="hint">车次/航班来自途牛，只查出发和返程当天，按价格从低到高全量列出；酒店来自 RollingGo 实时报价；景点和餐厅用美团检索、高德补图。</p>
-        <button class="submit" id="submit" type="submit">查询并生成行程</button>
+        <details class="xwy-form-advanced">
+          <summary>必去项、节奏和其他偏好（可选）</summary>
+          <div class="grid">
+            <div class="field wide"><label for="mustVisit">必去景点或特别想做的事</label><input id="mustVisit" placeholder="例如：洪崖洞夜景；没有就留空"></div>
+            <div class="field"><label for="budget">其他预算要求</label><input id="budget" placeholder="例如：人均每天约 800 元，可跳过"></div>
+            <div class="field"><label for="walking">走路接受度</label><select id="walking"><option value="">按适中处理</option><option>少走路</option><option selected>适中</option><option>可以多走</option></select></div>
+            <div class="field"><label for="pace">旅行节奏</label><select id="pace"><option value="">按适中处理</option><option>轻松</option><option selected>适中</option><option>紧凑</option></select></div>
+          </div>
+        </details>
+        <p class="hint">火车票来自 12306 公开余票与票价查询，机票来自公开航班页；景点、餐厅、酒店和天气由旅行工作流返回。未拿到的数据会明确标注，不编造班次、价格或天气。</p>
+        <button class="submit" id="submit" type="submit">生成候选与旅行方案</button>
       </form>
       <p class="status" id="status" aria-live="polite"></p>
       <div class="result hide" id="result"></div>
@@ -1772,7 +1794,6 @@
   </main>
   <script>window.ASSETS={atlas:'/static/hero/atlas.png',atlasB:'/static/hero/atlas_b.png',blossom:'/static/hero/blossom.png',bokeh:'/static/hero/bokeh.png',backdrop:'/static/hero/backdrop.png',dust:'/static/hero/dust.png',terrain:'/static/hero/terrain.png',godray:['/static/hero/godray0.png','/static/hero/godray1.png','/static/hero/godray2.png']};</script>
   <script type="module" src="/static/journey/globe.js"></script>
-  <script src="/static/journey/hero.js"></script>
   <script>
     const form=document.querySelector('#travelForm'),submit=document.querySelector('#submit'),statusBox=document.querySelector('#status'),result=document.querySelector('#result');
     // 交通开关联动：只有选「要查」时才让「去/回/往返」可选
@@ -2653,6 +2674,9 @@
       if(item.cost)bits.push('人均 ¥'+item.cost);
       return {
         name:item.name||'', type:kind,
+        domain:item.domain||(kind==='美食'?'food':'sight'),
+        sourceId:item.sourceId||'', poiKey:item.poiKey||'', taxonomy:item.taxonomy||null,
+        primaryCategoryName:item.primaryCategoryName||'', secondaryCategoryName:item.secondaryCategoryName||'',
         description:item.tags||item.category||item.ticketNote||'',
         photos:dpCardPhoto([item.image]),
         rating:bits.slice(0,2).join(' · '),
@@ -2676,7 +2700,9 @@
       const tags=String(h.tags||'').split(/[、,，\/]/).map(x=>x.trim()).filter(Boolean);
       const lng=Number(h.lng),lat=Number(h.lat);
       return {
-        name:h.name||'', type:'酒店', star:h.stars?String(h.stars):'', id:h.hotelId?String(h.hotelId):'',
+        name:h.name||'', type:'酒店', domain:'hotel', sourceId:h.sourceId||'', poiKey:h.poiKey||'',
+        taxonomy:h.taxonomy||null, primaryCategoryName:h.primaryCategoryName||'', secondaryCategoryName:h.secondaryCategoryName||'',
+        star:h.stars?String(h.stars):'', id:h.hotelId?String(h.hotelId):'',
         price:(h.price!==null&&h.price!==undefined&&Number(h.price)>0)?('¥'+Math.round(Number(h.price))):'',
         price_note:h.priceNote||'', tags:tags.slice(0,4), brand:h.brand||'',
         address:h.address||'', distance:h.distance||'',
@@ -3241,7 +3267,15 @@
     function dpGlobeData(plan){
       plan=plan||window.dpPlan||{};
       var sum=plan.trip_summary||{};
-      var sights=Array.isArray(plan.sights)?plan.sights:[];
+      var dayStops=[];
+      (Array.isArray(plan.days)?plan.days:[]).forEach(function(d){
+        if(d&&Array.isArray(d.stops))dayStops=dayStops.concat(d.stops);
+      });
+      var sights=[]
+        .concat(Array.isArray(plan.sights)?plan.sights:[])
+        .concat(Array.isArray(plan.foods)?plan.foods:[])
+        .concat(Array.isArray(plan.hotels)?plan.hotels:[])
+        .concat(dayStops);
       var pts=[];var seen={};
       sights.forEach(function(x){
         var l=x&&x.location;
@@ -3269,6 +3303,10 @@
       if(st.zoom<=2.68&&!window.dpStreetActive&&window.dpPlan)dpEnsureStreet();
     }
     function dpBootGlobe(plan){
+      // 新工作台未主动打开地图时，不让旧行程恢复在后台初始化 WebGL。
+      if(document.body.classList.contains('xwy-v2')&&!document.body.classList.contains('xwy-map-active')&&!document.body.classList.contains('xwy-result'))return;
+      // 收藏筛选/本次选择激活后，旧行程异步恢复不能再用全量 display_plan 覆盖地图。
+      if(window.__xwyMapPlan&&(!plan||plan.__xwyScope!==true))plan=window.__xwyMapPlan;
       window.dpPlan=plan;
       if(!document.getElementById('dpGlobeStage'))return;
       dpSetStage('globe');
@@ -3293,6 +3331,16 @@
         if(tries++<120)setTimeout(wait,60);
       })();
     }
+    // v2.3 收藏筛选/本次选择地图入口：外部模块只能通过这个显式 hook 替换数据源，
+    // 避免继续使用旧流程初始化时写入 window.dpPlan 的全量 map_points。
+    window.__xwyBootGlobe=function(plan){
+      var section=document.getElementById('dpMapSection');
+      if(section)section.style.display='';
+      dpBootGlobe(plan);
+      if(window.dpStreetReady||window.dpStreetActive){
+        setTimeout(function(){try{loadDisplayMap(plan)}catch(e){console.error('xwy street map update failed',e)}},180);
+      }
+    };
     function dpSetStage(stage){
       var globe=document.getElementById('dpGlobeStage');
       var street=document.getElementById('dpMapCanvas');
@@ -3350,6 +3398,8 @@
       if(b)dpSetStage(b.dataset.stage);
     });
     async function loadDisplayMap(plan){
+      if(document.body.classList.contains('xwy-v2')&&!document.body.classList.contains('xwy-map-active')&&!document.body.classList.contains('xwy-result'))return;
+      if(window.__xwyMapPlan&&(!plan||plan.__xwyScope!==true))plan=window.__xwyMapPlan;
       window.dpPlan=plan;window.dpState={selected:[],routeMode:'driving'};window.dpActiveKey=String((plan.days&&plan.days[0]&&plan.days[0].day)||'1');
       const el=document.getElementById('dpMapCanvas');if(!el)return;
       try{await ensureAMapJS()}catch(err){const st=document.getElementById('dpMapStatus');if(st)st.textContent=err.message;return}
@@ -3405,14 +3455,14 @@
       return '<div class="plan">'+navHtml+warning+summaryHtml+'<section id="trip-overview"><h2 class="section-title">每日行程</h2><p class="muted">景点、美食和住宿都收在这份行程里；点开任一项查看地址、价格、评分、图片和来源。</p>'+overviewHtml+'</section><section class="map-section" id="trip-map"><h2 class="section-title">地图 · 选择两个地点看路线</h2><p class="muted">依次点击地图标记或右侧地点列表中的起点和终点，查看高德驾车距离、耗时和路线。</p><div class="map-route-card" id="mapRouteResult" aria-live="polite">先选一个地点作为起点。</div><div id="mapHelp" class="map-help hidden"></div><div class="map-layout"><div><div id="tripMap" class="map-canvas"></div><p id="mapStatus" class="map-loading" aria-live="polite">地图准备中…</p></div><div class="map-side"><div id="mapFilters" class="map-filters"></div><div id="mapList" class="map-list"></div></div></div></section><section id="trip-transport"><h2 class="section-title">跨城交通</h2><div class="transport-list">'+transportHtml+amapRouteHtml(outputs.amap_route_raw)+'</div></section><section class="plan-card" id="trip-missing"><h2 class="section-title">出发前还要确认</h2>'+missingHtml+'</section>'+meituanStatusHtml(meituanStatus)+'<details class="raw"><summary>查看原始数据（排错用）</summary><pre>'+esc(JSON.stringify(outputs,null,2))+'</pre></details></div>';
     }
     form.addEventListener('submit',async event=>{
-      event.preventDefault();submit.disabled=true;submit.textContent='正在查询美团和高德，请稍候…';statusBox.textContent='正在查询美团交通、景点、酒店和美食，再由高德补充路线与地点信息；请保持页面打开。';statusBox.className='status';result.classList.add('hide');
+      event.preventDefault();submit.disabled=true;submit.textContent='正在生成候选，请稍候…';statusBox.textContent='正在获取景点、美食、住宿和天气候选，并整理可筛选的旅行数据；请保持页面打开。';statusBox.className='status';result.classList.add('hide');
       const nt=document.querySelector('#needTransport'), ts=document.querySelector('#transportScope');
       if(nt&&ts){ts.disabled=nt.value!=='需要'}
       const body={origin_city:document.querySelector('#origin').value.trim(),destination_city:document.querySelector('#destination').value.trim(),start_date:document.querySelector('#date').value,travel_days:document.querySelector('#days').value,companions:document.querySelector('#companions').value,budget:document.querySelector('#budget').value.trim(),must_visit:document.querySelector('#mustVisit').value.trim(),walking_tolerance:document.querySelector('#walking').value,pace:document.querySelector('#pace').value,need_transport:(document.querySelector('#needTransport')||{}).value||'不需要',transport_scope:(document.querySelector('#needTransport')||{}).value==='需要'?((document.querySelector('#transportScope')||{}).value||'往返'):'往返'};
       try{
         await runPlanRequest(body, statusBox, result);
       }
-      finally{submit.disabled=false;submit.textContent='查询并生成行程'}
+      finally{submit.disabled=false;submit.textContent='生成候选与旅行方案'}
     });
     // 载入即恢复：地址里带 ?job= 就重新拉一次结果；没有就用本次会话缓存兜底
     (function dpRestoreOnLoad(){
@@ -3520,7 +3570,7 @@
       }).catch(function(){});
     })();
   </script>
-
-
+  <script src="/static/journey/hero.js?v=20261218-hero-restore2"></script>
+  <script src="/static/travel/planner-v2.js?v=20261220-plan49-map-restore"></script>
 </body>
 </html>

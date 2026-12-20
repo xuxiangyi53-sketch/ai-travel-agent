@@ -157,7 +157,17 @@
     var m = /[?&]jp=([\d.]+)/.exec(location.search);
     return m ? Math.min(1, Math.max(0, parseFloat(m[1]))) : null;
   })();
+  function heroInView() {
+    if (!H) measure();
+    var rect = hero.getBoundingClientRect();
+    return rect.bottom > 0 && rect.top < H;
+  }
+
   function frame() {
+    if (!heroInView()) {
+      raf = 0;
+      return;
+    }
     var rect = hero.getBoundingClientRect();
     var total = hero.offsetHeight - H;
     var p = FIXED !== null ? FIXED : (total > 0 ? Math.min(1, Math.max(0, -rect.top / total)) : 0);
@@ -215,9 +225,12 @@
     t.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' });
   });
 
-  window.addEventListener('resize', function () { measure(); });
+  window.addEventListener('resize', function () { measure(); if (!raf && heroInView()) start(); });
+  window.addEventListener('scroll', function () { if (!raf && heroInView()) start(); }, { passive: true });
 
   DATA = SITES.slice(0, 12);
   build();
+  // 某些内嵌浏览器/后台标签会冻结第一帧 rAF；先同步渲染一次，避免卡片堆在左上角。
+  try { frame(); } catch (err) {}
   start();
 })();

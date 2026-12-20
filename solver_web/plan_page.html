@@ -1,0 +1,977 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>巷味旅行 · 路线规划</title>
+<script>
+  if (new URLSearchParams(location.search).get("embed") === "1") {
+    document.documentElement.classList.add("xwy-embed");
+  }
+</script>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23a4492b'/%3E%3Ctext x='32' y='43' text-anchor='middle' font-size='34' fill='white' font-family='sans-serif'%3E%E5%B7%B7%3C/text%3E%3C/svg%3E" />
+<style>
+  :root {
+    --bg: #f7f3ec;
+    --paper: #fffdf9;
+    --ink: #29231d;
+    --muted: #7b7066;
+    --line: #e7ddcf;
+    --brand: #b85c38;
+    --brand-dark: #934326;
+    --green: #2f7d57;
+    --amber: #a76500;
+    --red: #b33a32;
+    --blue: #315f8f;
+    --shadow: 0 14px 40px rgba(70, 48, 32, .10);
+    --radius: 18px;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: radial-gradient(circle at 10% 0%, #fff8ec 0, var(--bg) 38%, #f2ece3 100%);
+    color: var(--ink);
+    font: 15px/1.65 -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB",
+      "Microsoft YaHei", "Noto Sans SC", sans-serif;
+  }
+  header {
+    position: sticky; top: 0; z-index: 5;
+    background: rgba(255, 251, 244, .88);
+    backdrop-filter: blur(14px);
+    border-bottom: 1px solid var(--line);
+  }
+  .nav {
+    max-width: 1240px; margin: 0 auto; padding: 14px 22px;
+    display: flex; align-items: center; justify-content: space-between; gap: 16px;
+  }
+  .logo { display: flex; align-items: center; gap: 10px; font-weight: 800; letter-spacing: .02em; }
+  .logo-mark {
+    width: 34px; height: 34px; border-radius: 12px; display: grid; place-items: center;
+    color: white; background: linear-gradient(135deg, #d47a4e, #9e4428);
+    box-shadow: 0 8px 18px rgba(184, 92, 56, .28);
+  }
+  .nav small { color: var(--muted); }
+  main { max-width: 1240px; margin: 26px auto 60px; padding: 0 22px; }
+  .layout { display: grid; grid-template-columns: 430px 1fr; gap: 22px; align-items: start; }
+  .card {
+    background: var(--paper); border: 1px solid var(--line); border-radius: var(--radius);
+    box-shadow: var(--shadow); padding: 20px; margin-bottom: 18px;
+  }
+  h1 { font-size: 25px; line-height: 1.25; margin: 0 0 6px; letter-spacing: -.02em; }
+  h2 { font-size: 17px; margin: 0 0 14px; display: flex; align-items: center; gap: 8px; }
+  h3 { font-size: 15px; margin: 18px 0 9px; }
+  p { margin: 7px 0; }
+  .sub { color: var(--muted); font-size: 13px; margin-top: 0; }
+  label { display: block; font-size: 12px; color: var(--muted); margin: 10px 0 5px; font-weight: 650; }
+  input, select, button {
+    font: inherit; border-radius: 11px; border: 1px solid #ddd1c2; background: #fff;
+    color: var(--ink); padding: 9px 10px; outline: none; width: 100%;
+  }
+  input:focus, select:focus { border-color: #cf8768; box-shadow: 0 0 0 3px rgba(184,92,56,.12); }
+  button {
+    cursor: pointer; font-weight: 700; transition: .15s transform, .15s background;
+  }
+  button:hover { transform: translateY(-1px); }
+  button:disabled { opacity: .5; cursor: not-allowed; transform: none; }
+  .primary {
+    background: linear-gradient(135deg, #c96d46, #a4492b); color: #fff; border-color: transparent;
+    box-shadow: 0 10px 22px rgba(164, 73, 43, .24); padding: 12px 14px;
+  }
+  .ghost { background: #fff8f0; color: var(--brand-dark); border-color: #ead2c4; }
+  .tiny { padding: 6px 9px; font-size: 12px; border-radius: 9px; width: auto; }
+  .row2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .row3 { display: grid; grid-template-columns: 1fr 1fr 92px; gap: 8px; }
+  .check { display: flex; align-items: center; gap: 8px; margin: 12px 0; color: var(--ink); }
+  .check input { width: auto; }
+  .poi {
+    border: 1px solid var(--line); background: #fffaf4; border-radius: 15px;
+    padding: 12px; margin: 11px 0;
+  }
+  .poi-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+  .poi-head strong { font-size: 13px; }
+  .danger-text { color: var(--red); background: none; border: 0; width: auto; padding: 2px 5px; }
+  .search-line { display: grid; grid-template-columns: 1fr auto; gap: 7px; }
+  .candidates { margin-top: 7px; display: none; }
+  .hint { font-size: 12px; color: var(--muted); }
+  .status-banner {
+    border-radius: 16px; padding: 16px 18px; border: 1px solid; margin-bottom: 16px;
+  }
+  .status-banner h2 { margin-bottom: 5px; }
+  .status-feasible { background: #edf8f1; border-color: #bfe2cd; }
+  .status-infeasible { background: #fff3ef; border-color: #f0c5b8; }
+  .status-indeterminate, .status-running, .status-queued { background: #fff8e8; border-color: #ecd7a4; }
+  .status-cancelled, .status-failed { background: #f3f1ee; border-color: #ddd6cd; }
+  .badges { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 10px; }
+  .badge {
+    display: inline-flex; align-items: center; gap: 5px; border-radius: 999px;
+    padding: 4px 9px; font-size: 12px; font-weight: 700; background: #f2ece4; color: #665a50;
+  }
+  .badge.ok { background: #e1f4e9; color: var(--green); }
+  .badge.warn { background: #fff0cf; color: var(--amber); }
+  .badge.err { background: #fde4e1; color: var(--red); }
+  .day-tabs { display: flex; gap: 8px; flex-wrap: wrap; margin: 14px 0; }
+  .day-tabs button { width: auto; background: #fff; color: var(--muted); border: 1px solid var(--line); }
+  .day-tabs button.active { background: var(--ink); color: #fff; border-color: var(--ink); }
+  .timeline { position: relative; margin-top: 16px; }
+  .stop {
+    position: relative; padding: 0 0 16px 34px; border-left: 2px dashed #dfd1c1; margin-left: 11px;
+  }
+  .stop:last-child { border-left-color: transparent; padding-bottom: 0; }
+  .dot {
+    position: absolute; left: -11px; top: 2px; width: 20px; height: 20px; border-radius: 50%;
+    background: #fff; border: 3px solid var(--brand); box-shadow: 0 0 0 4px #f8eee6;
+  }
+  .stop-card { background: #fffaf5; border: 1px solid var(--line); border-radius: 14px; padding: 12px 14px; }
+  .stop-title { display: flex; justify-content: space-between; gap: 10px; align-items: baseline; }
+  .time { font-variant-numeric: tabular-nums; font-weight: 800; color: var(--brand-dark); }
+  .leg { font-size: 12px; color: var(--muted); margin: 3px 0 8px; }
+  .chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 9px; }
+  .chip { font-size: 12px; border-radius: 999px; padding: 3px 8px; background: #f1e8dd; }
+  .chip.err { background: #fde4e1; color: var(--red); }
+  .chip.warn { background: #fff0cf; color: var(--amber); }
+  .chip.info { background: #e7f0fa; color: var(--blue); }
+  .conflict {
+    border: 1px solid #efc9bc; background: #fff7f3; border-radius: 15px; padding: 13px;
+    margin: 11px 0;
+  }
+  .conflict-head { font-weight: 800; display: flex; justify-content: space-between; gap: 10px; }
+  .options { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+  .options button { width: auto; background: white; border-color: #e4b8a7; color: #8e3f25; }
+  .inline-form { display: flex; gap: 7px; align-items: end; flex-wrap: wrap; margin-top: 10px; }
+  .inline-form label { margin: 0; }
+  .inline-form input { width: 112px; }
+  table.matrix { border-collapse: collapse; width: 100%; font-size: 11px; margin-top: 10px; }
+  .matrix th, .matrix td { border: 1px solid var(--line); padding: 6px; text-align: center; min-width: 74px; }
+  .matrix th { background: #f5ede4; position: sticky; top: 64px; }
+  .matrix td.adopted { background: #e8f6ee; outline: 2px inset #9bd3b5; }
+  .matrix-scroll { overflow: auto; max-height: 430px; border: 1px solid var(--line); border-radius: 13px; }
+  .empty {
+    border: 1px dashed #d8c8b8; border-radius: 15px; padding: 28px; text-align: center;
+    color: var(--muted); background: rgba(255,255,255,.55);
+  }
+  .error-box { background: #fde8e5; border: 1px solid #f1bcb5; color: #842923; padding: 11px 13px; border-radius: 13px; white-space: pre-wrap; }
+  .progress-track { height: 9px; background: #eee3d7; border-radius: 99px; overflow: hidden; margin-top: 10px; }
+  .progress-bar { height: 100%; width: 8%; background: linear-gradient(90deg, #d47a4e, #a4492b); transition: width .4s; }
+  .kv { display: grid; grid-template-columns: 92px 1fr; gap: 4px 10px; font-size: 13px; }
+  .kv span:nth-child(odd) { color: var(--muted); }
+  .footer-note { color: var(--muted); font-size: 12px; margin-top: 18px; }
+  .banner-actions, .xwy-result-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+  .banner-actions .btn, .xwy-result-actions .btn { width: auto; }
+  #xwyParamBar { display: none; align-items: center; justify-content: space-between; gap: 10px; }
+  #xwyParamBar .param-toggle {
+    width: auto; border: 0; background: transparent; color: var(--brand-dark);
+    font-weight: 800; padding: 0; text-align: left;
+  }
+  #xwyParamBar a { width: auto; white-space: nowrap; }
+  body.xwy-result-focus header .nav small { display: none; }
+  body.xwy-result-focus main { margin-top: 14px; }
+  body.xwy-result-focus section.card.xwy-param-collapsed { padding: 14px 18px; }
+  body.xwy-result-focus section.card.xwy-param-collapsed > *:not(#xwyParamBar) { display: none !important; }
+  body.xwy-result-focus #xwyParamBar { display: flex; }
+  html.xwy-embed body { background: var(--paper); }
+  html.xwy-embed header { display: none; }
+  html.xwy-embed main { max-width: none; margin: 0; padding: 14px; }
+  @media (max-width: 980px) {
+    .layout { grid-template-columns: 1fr; }
+    .matrix th { top: 0; }
+  }
+</style>
+</head>
+<body>
+<header>
+  <div class="nav">
+    <div class="logo"><span class="logo-mark">巷</span><span>巷味旅行 P0</span></div>
+    <small>步行 / 打车 · 营业时间 · 20:00 收束 · 可解释重算</small>
+  </div>
+</header>
+
+<main>
+  <div class="layout">
+    <!-- ===== 输入面板 ===== -->
+    <section class="card">
+      <h1>排一条今天能走完的路线</h1>
+      <p class="sub">P0 按当前贪心营业段选择和有限排列搜索；找不到不代表客观无解。</p>
+
+      <div class="row2">
+        <div>
+          <label for="city">城市</label>
+          <input id="city" value="普洱市" placeholder="例如：普洱市" />
+        </div>
+        <div>
+          <label for="adcode">城市 adcode（可空）</label>
+          <input id="adcode" placeholder="例如：530800" />
+        </div>
+      </div>
+
+      <div class="row2">
+        <div>
+          <label for="date">开始日期</label>
+          <input id="date" type="date" />
+        </div>
+        <div>
+          <label for="days">天数</label>
+          <select id="days"><option>1</option><option>2</option><option>3</option></select>
+        </div>
+      </div>
+
+      <h3>每日起点</h3>
+      <div class="search-line">
+        <input id="startName" placeholder="起点名称或地址" value="普洱学院" />
+        <button class="ghost tiny" id="startSearch" type="button">搜索</button>
+      </div>
+      <div class="row3" style="margin-top:8px">
+        <input id="startLat" placeholder="纬度" value="22.777" />
+        <input id="startLng" placeholder="经度" value="100.966" />
+        <button class="ghost tiny" id="locate" type="button">定位</button>
+      </div>
+      <select id="startCandidates" class="candidates"></select>
+
+      <h3>想去的点 <span class="hint">（1–18 个，每天最多 6 个）</span></h3>
+      <div id="poiList"></div>
+      <button class="ghost" id="addPoi" type="button">＋ 添加地点</button>
+
+      <label class="check"><input id="taxi" type="checkbox" checked /> 允许长距离或步行超限时改用打车</label>
+      <div class="row2">
+        <div>
+          <label for="walkMax">步行可接受上限（米）</label>
+          <input id="walkMax" type="number" value="3000" min="500" max="10000" step="100" />
+        </div>
+        <div>
+          <label for="walkBudget">步行预算（米）</label>
+          <input id="walkBudget" type="number" value="6000" min="1000" max="20000" step="100" />
+        </div>
+      </div>
+
+      <div style="display:flex; gap:9px; margin-top:16px">
+        <button class="primary" id="submit" style="flex:1">生成路线</button>
+        <button class="ghost" id="cancel" disabled>取消</button>
+      </div>
+      <div id="formError" style="margin-top:12px"></div>
+      <p class="footer-note">营业时段留空表示未取得可靠数据，不会默认按全天开放；生成后可在冲突卡片中补充当天营业时间。</p>
+    </section>
+
+    <!-- ===== 结果面板 ===== -->
+    <section>
+      <div id="progressCard" class="card" hidden>
+        <h2 id="progressTitle">正在准备路线…</h2>
+        <p class="sub" id="progressText">创建规划任务</p>
+        <div class="progress-track"><div class="progress-bar" id="progressBar"></div></div>
+      </div>
+
+      <div id="result"></div>
+      <div id="emptyState" class="empty">
+        <strong>还没有路线</strong>
+        <p>填好左侧地点后点击“生成路线”。冲突卡片中的修改会生成新方案，并保留同一 owner 权限。</p>
+      </div>
+    </section>
+  </div>
+</main>
+
+<script>
+const $ = (sel, root = document) => root.querySelector(sel);
+const $$ = (sel, root = document) => Array.from(root.querySelectorAll(sel));
+const API_BASE = window.XWY_SOLVER_BASE
+  || (location.pathname.startsWith("/solver") ? "/solver" : "");
+const apiUrl = (path) => API_BASE + path;
+const TOKEN_KEY = "xwy_plan_owner_tokens_v1";
+let current = null; // {planId, token, result, timer}
+let selectedDay = 0;
+let submitting = false;
+
+function ensureParamBar() {
+  const formCard = document.querySelector("section.card");
+  if (!formCard) return null;
+  let bar = $("#xwyParamBar", formCard);
+  if (bar) return bar;
+  bar = document.createElement("div");
+  bar.id = "xwyParamBar";
+  const toggle = document.createElement("button");
+  toggle.type = "button";
+  toggle.className = "param-toggle";
+  toggle.id = "xwyExpandParams";
+  toggle.textContent = "路线参数（已按清单生成） · 点击展开";
+  const back = document.createElement("a");
+  back.className = "btn ghost tiny";
+  back.href = "/explore/";
+  back.textContent = "返回清单";
+  bar.append(toggle, back);
+  formCard.prepend(bar);
+  toggle.onclick = () => exitResultFocus(true);
+  return bar;
+}
+
+function enterResultFocus() {
+  document.body.classList.add("xwy-result-focus");
+  document.querySelector("section.card")?.classList.add("xwy-param-collapsed");
+  ensureParamBar();
+  setTimeout(() => $("#progressCard")?.scrollIntoView({ behavior: "smooth", block: "start" }), 30);
+}
+
+function exitResultFocus(scrollToForm = false) {
+  document.body.classList.remove("xwy-result-focus");
+  document.querySelector("section.card")?.classList.remove("xwy-param-collapsed");
+  if (scrollToForm) {
+    document.querySelector("section.card")?.scrollIntoView({ behavior: "smooth", block: "start" });
+  }
+}
+
+function setSubmitLoading(loading) {
+  const btn = $("#submit");
+  if (!btn) return;
+  btn.disabled = loading;
+  btn.textContent = loading ? "正在生成路线…" : "生成路线";
+}
+
+function tokens() {
+  try { return JSON.parse(localStorage.getItem(TOKEN_KEY) || "{}"); }
+  catch { return {}; }
+}
+function saveToken(pid, token) {
+  const all = tokens(); all[pid] = token;
+  localStorage.setItem(TOKEN_KEY, JSON.stringify(all));
+}
+function esc(s) {
+  return String(s ?? "").replace(/[&<>"']/g, c => ({
+    "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
+  }[c]));
+}
+function hhmmFromSec(sec) {
+  if (sec === null || sec === undefined) return "—";
+  const v = Math.max(0, Math.round(sec));
+  return String(Math.floor(v / 3600)).padStart(2, "0") + ":" +
+    String(Math.floor((v % 3600) / 60)).padStart(2, "0");
+}
+function minText(sec) {
+  if (sec === null || sec === undefined) return "";
+  const m = Math.round(Math.abs(sec) / 60);
+  return sec < 0 ? `差 ${m} 分钟` : `余 ${m} 分钟`;
+}
+function defaultDate() {
+  const d = new Date(); d.setDate(d.getDate() + 1);
+  return d.toISOString().slice(0, 10);
+}
+$("#date").value = defaultDate();
+
+function poiRow(index) {
+  const div = document.createElement("div");
+  div.className = "poi";
+  div.innerHTML = `
+    <div class="poi-head">
+      <strong>地点 ${index + 1}</strong>
+      <button class="danger-text remove" type="button">删除</button>
+    </div>
+    <div class="search-line" style="margin-top:8px">
+      <input class="p-name" placeholder="名称，如：洗马河公园" />
+      <button class="ghost tiny search" type="button">搜索</button>
+    </div>
+    <select class="candidates"></select>
+    <div class="row3" style="margin-top:8px">
+      <input class="p-lat" placeholder="纬度" />
+      <input class="p-lng" placeholder="经度" />
+      <select class="p-kind">
+        <option value="sight">景点</option>
+        <option value="food">美食</option>
+        <option value="other">其他</option>
+      </select>
+    </div>
+    <div class="row3" style="margin-top:8px">
+      <input class="p-stay" type="number" min="5" max="480" value="120" title="停留分钟" />
+      <select class="p-day"><option value="">自动分天</option><option value="0">第1天</option><option value="1">第2天</option><option value="2">第3天</option></select>
+      <label class="check" style="margin:0; justify-content:center"><input class="p-must" type="checkbox" />必去</label>
+    </div>
+    <div class="row2" style="margin-top:8px">
+      <input class="p-open" type="time" aria-label="开门时间，留空表示营业时间未知" title="开门时间，留空表示未知" />
+      <input class="p-close" type="time" aria-label="关门时间，留空表示营业时间未知" title="关门时间，留空表示未知" />
+    </div>
+    <div class="hint p-hours-hint" style="margin-top:4px">营业时间留空表示未取得可靠数据，不会默认按全天开放；生成后可补充当天时段。</div>
+    <input class="p-adcode" type="hidden" />
+  `;
+  $(".remove", div).onclick = () => { div.remove(); renumber(); };
+  $(".search", div).onclick = () => searchPoi(div);
+  $(".candidates", div).onchange = e => applyCandidate(div, e.target.value);
+  return div;
+}
+function renumber() {
+  $$(".poi").forEach((row, i) => $(".poi-head strong", row).textContent = `地点 ${i + 1}`);
+}
+function addPoi() {
+  const row = poiRow($$("#poiList .poi").length);
+  $("#poiList").appendChild(row);
+  $(".p-name", row).focus();
+}
+$("#addPoi").onclick = addPoi;
+addPoi(); addPoi();
+
+async function getJSON(url) {
+  const r = await fetch(url);
+  const data = await r.json().catch(() => ({}));
+  if (!r.ok) throw Object.assign(new Error(data.error || "请求失败"), { data, status: r.status });
+  return data;
+}
+async function searchPoi(row) {
+  const q = $(".p-name", row).value.trim();
+  const city = $("#city").value.trim();
+  if (!q) return;
+  const btn = $(".search", row); btn.disabled = true; btn.textContent = "…";
+  const sel = $(".candidates", row);
+  try {
+    const data = await getJSON(apiUrl(`/place?keyword=${encodeURIComponent(q)}&city=${encodeURIComponent(city)}`));
+    sel.innerHTML = data.candidates.map((p, i) => {
+      const hours = p.referenceHours?.rawText ? ` · 参考营业：${p.referenceHours.rawText}` : "";
+      return `<option value="${i}">${esc(p.name)}${p.address ? " · " + esc(p.address) : ""}${esc(hours)}</option>`;
+    }).join("");
+    sel._candidates = data.candidates;
+    sel.style.display = "block";
+    applyCandidate(row, "0");
+  } catch (e) {
+    sel.style.display = "none";
+    showFormError(`搜索失败：${e.message}。也可直接填写经纬度。`);
+  } finally {
+    btn.disabled = false; btn.textContent = "搜索";
+  }
+}
+function applyCandidate(row, idx) {
+  const p = row.querySelector(".candidates")._candidates?.[Number(idx)];
+  if (!p) return;
+  $(".p-name", row).value = p.name;
+  $(".p-lat", row).value = p.lat;
+  $(".p-lng", row).value = p.lng;
+  $(".p-adcode", row).value = p.adcode || "";
+  const openInput = $(".p-open", row);
+  const closeInput = $(".p-close", row);
+  const hint = $(".p-hours-hint", row);
+  const segment = p.referenceHours?.segments?.[0];
+  if (segment) {
+    openInput.value = segment.openTime;
+    closeInput.value = segment.closeTime;
+    hint.textContent = `第三方参考时段 ${p.referenceHours.rawText} 已填入；生成路线即表示你确认它适用于被安排日期。`;
+  } else {
+    openInput.value = "";
+    closeInput.value = "";
+    hint.textContent = p.referenceHours?.rawText
+      ? `第三方营业时间“${p.referenceHours.rawText}”需人工确认，请手动选择或生成后补充。`
+      : "营业时间留空表示未取得可靠数据，不会默认按全天开放；生成后可补充当天时段。";
+  }
+}
+$("#startSearch").onclick = async () => {
+  const q = $("#startName").value.trim();
+  try {
+    const p = await getJSON(apiUrl(`/geocode?address=${encodeURIComponent(q)}&city=${encodeURIComponent($("#city").value)}`));
+    $("#startLat").value = p.lat; $("#startLng").value = p.lng; $("#adcode").value = p.adcode || "";
+  } catch (e) { showFormError(`起点搜索失败：${e.message}`); }
+};
+$("#locate").onclick = () => {
+  if (!navigator.geolocation) return showFormError("浏览器不支持定位，请手动填写坐标。");
+  navigator.geolocation.getCurrentPosition(pos => {
+    $("#startLat").value = pos.coords.latitude.toFixed(6);
+    $("#startLng").value = pos.coords.longitude.toFixed(6);
+  }, () => showFormError("未获得定位权限，请手动填写坐标。"), { enableHighAccuracy: true, timeout: 8000 });
+};
+
+const VALIDATION_TEXT = {
+  INVALID_DATE: "日期格式不正确，请选择有效日期。",
+  PAST_DATE: "出发日期不能早于今天。",
+  START_TIME_PASSED: "当天行程需在 09:00 前开始；请改选明天。",
+  INVALID_DAY_COUNT: "行程天数仅支持 1–3 天。",
+  NO_POIS: "请至少添加一个景点或美食。",
+  TOO_MANY_POIS: "地点数量超出限制：全程最多 18 个，每天最多 6 个。",
+  INVALID_DAY_INDEX: "存在超出天数范围的日期分配。",
+  START_INVALID: "起点信息不完整，请重新搜索并选择起点。",
+  INVALID_OVERRIDE: "调整参数无效，请重新选择路段、停留时长或营业时段。",
+  INVALID_HOURS_INPUT: "请输入合法的同日时间段，且关门时间晚于开门时间；暂不支持跨午夜。",
+  POLICY_VERSION_MISMATCH: "该方案由旧版规则生成，请重新规划。"
+};
+
+function validationDetailText(d) {
+  if (d.code === "POI_OUT_OF_CITY") {
+    return `${d.name || d.poiId || "该地点"}与起点不在同一城市。P0 按同一城市内规划，请切换到当地起点、修改城市，或删除该跨城点。`;
+  }
+  return VALIDATION_TEXT[d.code] || d.message || d.code || JSON.stringify(d);
+}
+
+function showFormError(msg, details) {
+  let extra = "";
+  if (details?.details) extra = "\n" + details.details.map(validationDetailText).join("\n");
+  $("#formError").innerHTML = msg ? `<div class="error-box" style="white-space:pre-line">${esc(msg)}${esc(extra)}</div>` : "";
+}
+
+function collectRequest() {
+  if (window.XWYBridge && window.XWYBridge.isBasketImported()) {
+    return window.XWYBridge.collectRequest();
+  }
+  const city = $("#city").value.trim();
+  const startName = $("#startName").value.trim();
+  const startLat = Number($("#startLat").value);
+  const startLng = Number($("#startLng").value);
+  if (!city || !startName || !Number.isFinite(startLat) || !Number.isFinite(startLng)) {
+    throw new Error("请填写城市、起点名称和有效经纬度。");
+  }
+  const pois = $$("#poiList .poi").map((row, i) => {
+    const name = $(".p-name", row).value.trim();
+    const lat = Number($(".p-lat", row).value);
+    const lng = Number($(".p-lng", row).value);
+    if (!name || !Number.isFinite(lat) || !Number.isFinite(lng)) return null;
+    const open = $(".p-open", row).value;
+    const close = $(".p-close", row).value;
+    const day = $(".p-day", row).value;
+    return {
+      poiId: `U${i + 1}_${name.slice(0, 6)}`.replace(/[^\w\u4e00-\u9fa5]/g, "_"),
+      name, lat, lng,
+      adcode: $(".p-adcode", row).value || $("#adcode").value.trim() || undefined,
+      kind: $(".p-kind", row).value,
+      stayMin: Number($(".p-stay", row).value || 120),
+      mustGo: $(".p-must", row).checked,
+      dayIndex: day === "" ? undefined : Number(day),
+      openWindow: open && close ? {
+        kind: "open_window", confidence: "user", weekCoverageComplete: true,
+        source: "manual_input",
+        segments: [{ openTime: open, closeTime: close, weekdays: [] }]
+      } : null
+    };
+  }).filter(Boolean);
+  if (!pois.length) throw new Error("至少添加一个有效地点（名称和经纬度）。");
+  return {
+    city,
+    adcode: $("#adcode").value.trim(),
+    startDate: $("#date").value,
+    dayCount: Number($("#days").value),
+    taxiAllowed: $("#taxi").checked,
+    walkMaxM: Number($("#walkMax").value),
+    walkBudgetM: Number($("#walkBudget").value),
+    start: { name: startName, lat: startLat, lng: startLng, adcode: $("#adcode").value.trim() },
+    pois
+  };
+}
+
+async function api(path, options = {}, token) {
+  const headers = { "Content-Type": "application/json", ...(options.headers || {}) };
+  if (token) headers["X-Plan-Owner"] = token;
+  const r = await fetch(apiUrl(path), { ...options, headers });
+  const data = await r.json().catch(() => ({}));
+  if (!r.ok) {
+    const err = new Error(data.error || `HTTP ${r.status}`);
+    err.data = data; err.status = r.status; throw err;
+  }
+  return data;
+}
+
+function capacityMessage(data, requestBody) {
+  const ids = (data.unplacedPoiIds || []).join("、");
+  const lines = [`当天容量不足，未创建方案。未分配：${ids}。`];
+  for (const x of data.diagnostics || []) {
+    const mode = x.travelModeEstimate === "walk_optimistic" ? "步行" : "车行（直线乐观估算）";
+    lines.push(
+      `· ${x.name || x.poiId}：距起点约 ${(x.distanceM / 1000).toFixed(1)} km，` +
+      `${mode}约 ${(x.estimatedTravelSec / 3600).toFixed(1)} 小时，` +
+      `停留 ${Math.round(x.staySec / 60)} 分钟。`
+    );
+  }
+  if (requestBody && requestBody.taxiAllowed === false) {
+    lines.push("当前未勾选“允许打车”，跨城或远距离地点按步行估算很容易超出单日容量；可勾选打车后重试。");
+  }
+  if ((data.diagnostics || []).some(x => x.exceedsSinglePoiLimit)) {
+    lines.push("仅一个点的往返交通加停留已超过单日 11 小时装箱上限，建议增加天数、更换为当地起点，或减少远距离点位。");
+  } else {
+    lines.push("可删除点、增加天数、指定日期，或把跨城点拆到不同日期。");
+  }
+  return lines.join("\n");
+}
+
+async function submitPlan(options = {}) {
+  if (submitting) return;
+  const X = window.XWYExplore;
+  const source = options.source || "manual";
+  showFormError("");
+
+  let body;
+  try {
+    body = options.body || collectRequest();
+  } catch (e) {
+    exitResultFocus(true);
+    showFormError(e.message);
+    return;
+  }
+
+  if (source === "manual") {
+    let pending = null;
+    try { pending = X?.readPendingPlan?.(sessionStorage); } catch { pending = null; }
+    if (pending && !window.confirm("上一次生成请求可能已创建方案。为避免重复创建，请先确认服务端没有方案；仍要重新提交吗？")) {
+      return;
+    }
+  }
+
+  const draftId = options.draftId || window.XWYBridge?.importedDraftId?.() || "solver-direct";
+  try { X?.markPendingPlan?.(sessionStorage, { draftId }); } catch { /* pending 是 best-effort 保护 */ }
+
+  submitting = true;
+  setSubmitLoading(true);
+  try {
+    const created = await api("/plan", { method: "POST", body: JSON.stringify(body) });
+    try { X?.clearPendingPlan?.(sessionStorage); } catch { /* ignore */ }
+    saveToken(created.planId, created.ownerToken);
+    enterResultFocus();
+    await startPolling(created.planId, created.ownerToken);
+  } catch (e) {
+    if ([400, 422, 429].includes(e.status)) {
+      try { X?.clearPendingPlan?.(sessionStorage); } catch { /* ignore */ }
+    }
+    exitResultFocus(true);
+    if (e.status === 422 && e.data?.error === "DAY_CAPACITY_EXCEEDED") {
+      window.XWYBridge?.applyCapacity?.(e.data);
+      showFormError(capacityMessage(e.data, body));
+    } else if (e.status === 429) {
+      showFormError("当前试用人数较多，请稍后再试。");
+    } else if (e.data?.details?.length) {
+      showFormError("提交信息需要调整：", e.data);
+    } else {
+      showFormError("创建失败：" + e.message + "。请保留当前页面，确认未生成后再重试。", e.data);
+      try {
+        const pending = X?.readPendingPlan?.(sessionStorage);
+        if (pending) window.XWYBridge?.showPending?.(pending);
+      } catch { /* ignore */ }
+    }
+  } finally {
+    submitting = false;
+    setSubmitLoading(false);
+  }
+}
+
+$("#submit").onclick = () => submitPlan({ source: "manual" });
+window.XWYPlan = { submit: submitPlan, enterResultFocus, exitResultFocus };
+
+$("#cancel").onclick = async () => {
+  if (!current) return;
+  await api(`/plan/${current.planId}/cancel`, { method: "POST" }, current.token);
+  $("#cancel").disabled = true;
+};
+
+function stopPolling() {
+  if (current?.timer) clearInterval(current.timer);
+  $("#cancel").disabled = true;
+}
+
+async function startPolling(pid, token) {
+  stopPolling();
+  current = { planId: pid, token, result: null, timer: null };
+  $("#emptyState").hidden = true;
+  $("#progressCard").hidden = false;
+  $("#cancel").disabled = false;
+  const resumeParams = new URLSearchParams(location.search);
+  resumeParams.set("plan", pid);
+  history.replaceState(null, "", `?${resumeParams.toString()}`);
+
+  const tick = async () => {
+    try {
+      const p = await api(`/plan/${pid}/progress`, {}, token);
+      const done = p.done || 0, total = p.total || 14;
+      $("#progressBar").style.width = `${Math.max(8, Math.round(done / total * 100))}%`;
+      $("#progressTitle").textContent = stageText(p.stage);
+      const progressUnit = p.stage === "enumerating" ? "个排列" : "次距离请求";
+      $("#progressText").textContent =
+        `第 ${(p.dayIndex ?? 0) + 1} 天 · 已完成 ${done}/${total} ${progressUnit}` +
+        (p.remainingBudgetSec !== null && p.remainingBudgetSec !== undefined ? ` · 剩余预算 ${Math.round(p.remainingBudgetSec)}s` : "");
+      const r = await fetch(apiUrl(`/plan/${pid}`), { headers: { "X-Plan-Owner": token } });
+      if (r.ok) {
+        const result = await r.json();
+        if (["feasible", "infeasible", "indeterminate", "cancelled"].includes(result.planningStatus)) {
+          current.result = result; stopPolling(); render(result);
+        }
+      }
+    } catch (e) {
+      stopPolling();
+      $("#progressCard").hidden = true;
+      const pid = current?.planId;
+      $("#result").innerHTML = `
+        <div class="card">
+          <div class="error-box">查询方案进度失败：${esc(e.message)}。方案可能已经创建，请继续查询，不要直接重新生成。</div>
+          <div class="xwy-result-actions">
+            <button class="primary tiny" id="xwyContinueQuery" type="button">继续查询</button>
+            <button class="ghost tiny" id="xwyAdjustParams" type="button">调整参数</button>
+            <a class="btn ghost tiny" href="/explore/">返回清单</a>
+          </div>
+        </div>`;
+      $("#xwyContinueQuery").onclick = () => {
+        if (pid && current?.token) startPolling(pid, current.token);
+        else location.reload();
+      };
+      $("#xwyAdjustParams").onclick = () => exitResultFocus(true);
+    }
+  };
+  current.timer = setInterval(tick, 900);
+  tick();
+}
+
+function stageText(stage) {
+  return ({
+    queued: "排队中…", requesting_matrix: "查询步行与打车距离…", solving: "枚举路线与营业时间…",
+    done: "规划完成", cancelled: "已取消", failed: "规划失败"
+  })[stage] || "正在规划…";
+}
+
+const STATUS = {
+  feasible: ["可行", "status-feasible", "已找到符合当前规则的安排。"],
+  infeasible: ["当前策略下未找到可行安排", "status-infeasible", "这只表示当前 P0 贪心营业段选择与枚举策略没有找到安排，不代表硬约束下客观无解。"],
+  indeterminate: ["证据不足，暂不能判定", "status-indeterminate", "路线或营业时间数据不完整；补齐数据或修改冲突后会重新计算。"],
+  cancelled: ["方案已取消", "status-cancelled", "未开始的日期已省略。"],
+  failed: ["规划失败", "status-failed", "后台计算出现异常。"]
+};
+
+function render(r) {
+  $("#progressCard").hidden = true;
+  $("#cancel").disabled = true;
+  const [title, cls, defaultDesc] = STATUS[r.planningStatus] || ["规划结果", "status-running", ""];
+  const desc = r.failureMessage || defaultDesc;
+  selectedDay = Math.min(selectedDay, Math.max(0, (r.days || []).length - 1));
+  const day = (r.days || [])[selectedDay];
+  const finishAt = day?.finishAt ?? null;
+
+  $("#result").innerHTML = `
+    <div class="status-banner ${cls}">
+      <h2>${esc(title)}</h2>
+      <p>${esc(desc)}</p>
+      ${r.planningStatus === "infeasible" ? `<p class="hint">infeasibilityScope=${esc(r.infeasibilityScope || "policy_search_exhausted")}；provenHardImpossibility=${String(r.provenHardImpossibility ?? false)}。</p>` : ""}
+      <div class="badges">
+        ${badge("数据完整性", r.dataIntegrity, r.dataIntegrity === "complete" ? "ok" : "warn")}
+        ${badge("营业时间校验", r.hoursCheck, r.hoursCheck === "executed" ? "ok" : "warn")}
+        ${badge("策略版本", "v" + (r.policyVersion ?? "?"), "")}
+        ${finishAt ? badge("当日结束", hhmmFromSec(finishAt), "ok") : ""}
+      </div>
+    </div>
+    ${renderDays(r)}
+    ${day ? renderConflicts(day, r) : ""}
+    ${day ? renderTimeline(day, r) : ""}
+    ${renderMatrix(r)}
+    <p class="footer-note">${esc(r.matrixUsageNote || "")}</p>
+  `;
+  bindResultEvents(r);
+}
+function badge(label, value, tone) {
+  if (value === null || value === undefined) return "";
+  return `<span class="badge ${tone}">${esc(label)}：${esc(value)}</span>`;
+}
+function renderDays(r) {
+  if (!(r.days || []).length) return "";
+  return `<div class="day-tabs">${r.days.map((d, i) =>
+    `<button class="${i === selectedDay ? "active" : ""}" data-day="${i}">第${i + 1}天 · ${esc(d.date)} · ${esc(d.planningStatus)}</button>`
+  ).join("")}</div>`;
+}
+
+function poiName(r, id) {
+  if (id === "__start__") return "每日起点";
+  for (const d of r.days || []) {
+    // 结果中没有完整 POI 名称时，用 id 兜底；请求快照未直接展开到 result。
+  }
+  return id;
+}
+function legText(leg) {
+  if (!leg) return "";
+  if (leg.status === "not_computed") {
+    return `<div class="leg">未推算：${esc(interruptText(leg.interruptReason))}</div>`;
+  }
+  if (leg.status === "failed" || leg.status === "stale") {
+    return `<div class="leg chip err">${leg.status === "stale" ? "使用旧缓存" : "路线查询失败"}：${esc(leg.reason || "未知原因")}</div>`;
+  }
+  const mode = leg.approved === "drive" ? "打车" : "步行";
+  const dist = leg.distanceM !== null && leg.distanceM !== undefined ? `${Math.round(leg.distanceM)}m` : "";
+  const mins = leg.durationSec ? `${Math.round(leg.durationSec / 60)}分钟` : "";
+  return `<div class="leg">${leg.upgraded ? "已升级打车 · " : ""}${mode} ${dist} ${mins}</div>`;
+}
+function interruptText(x) {
+  return ({
+    upstream_failed: "上游路线失败", upstream_unknown: "上游营业时间未知", upstream_closed: "上游地点闭馆"
+  })[x] || x || "上游中断";
+}
+
+function renderTimeline(day, r) {
+  const names = nodeNames(r, selectedDay);
+  const items = day.items || [];
+  if (!items.length) return `<div class="empty">这一天没有安排中的地点。</div>`;
+  return `<div class="card"><h2>时间轴</h2><div class="timeline">
+    ${items.map((item, i) => {
+      const leg = (day.legs || [])[i];
+      const violations = (day.violations || []).filter(v => v.poiId === item.poiId);
+      const unknowns = (day.unknowns || []).filter(u => u.refId?.includes(item.poiId));
+      return `<div class="stop">
+        <div class="dot"></div>
+        <div class="stop-card">
+          <div class="stop-title">
+            <strong>${esc(names[item.poiId] || item.poiId)}</strong>
+            <span class="time">${hhmmFromSec(item.effectiveArriveSec || item.arriveAtSec)}–${hhmmFromSec(item.leaveAtSec)}</span>
+          </div>
+          ${legText(leg)}
+          <div class="hint">停留 ${item.stayMin} 分钟${item.waitSec ? ` · 等待 ${Math.round(item.waitSec / 60)} 分钟` : ""}</div>
+          ${item.notComputed ? `<div class="chips"><span class="chip warn">${esc(interruptText(item.notComputed))}</span></div>` : ""}
+          ${item.hypotheticalAfterViolation ? `<div class="chips"><span class="chip warn">违规后时刻仅作诊断假设</span></div>` : ""}
+          ${violations.map(v => `<div class="chips"><span class="chip err">${esc(v.code)} ${esc(minText(v.slackSec))}</span><span class="chip">${esc(v.detail || "")}</span></div>`).join("")}
+          ${unknowns.map(u => `<div class="chips"><span class="chip warn">${esc(u.note || u.field)}</span></div>`).join("")}
+        </div>
+      </div>`;
+    }).join("")}
+  </div>
+  <div class="kv" style="margin-top:14px">
+    <span>总步行</span><b>${Math.round(day.totalWalkM || 0)} m</b>
+    <span>排列分类</span><b>C/V/U：${esc(JSON.stringify(day.classCounts || {}))}</b>
+    <span>搜索限制</span><b>${esc((day.searchLimitations || []).join("、") || "无")}</b>
+  </div></div>`;
+}
+
+function nodeNames(r, dayIdx) {
+  const m = (r.matrices || [])[dayIdx];
+  const out = { __start__: "起点" };
+  (m?.nodes || []).forEach(n => { out[n.id] = n.name; });
+  return out;
+}
+
+const CONFLICT_TITLE = {
+  STATION_OVERTIME: "超过 20:00 收束时间",
+  OPEN_HOURS_VIOLATION: "停留后超过关门时间",
+  CLOSED_DAY: "当天可能闭馆",
+  HOURS_UNKNOWN: "营业时间证据不足",
+  MATRIX_FAILED: "路线数据不完整"
+};
+
+function renderConflicts(day, r) {
+  const list = day.conflicts || [];
+  if (!list.length) return "";
+  const names = nodeNames(r, selectedDay);
+  return `<div class="card"><h2>可处理冲突</h2>${list.map((c, ci) => `
+    <div class="conflict">
+      <div class="conflict-head">
+        <span>${esc(CONFLICT_TITLE[c.code] || c.code)}</span>
+        ${c.slackSec !== null && c.slackSec !== undefined ? `<span class="time">${esc(minText(c.slackSec))}</span>` : ""}
+      </div>
+      <div class="hint">${(c.poiIds || []).map(id => esc(names[id] || id)).join("、")} · ${esc(c.constraint || "")}</div>
+      <div class="options">${(c.options || []).map((o, oi) => optionHtml(o, ci, oi, day)).join("")}</div>
+    </div>`).join("")}
+  </div>`;
+}
+function optionHtml(o, ci, oi, day) {
+  if (o.form?.kind === "supply_hours") {
+    return `<form class="inline-form" data-supply="${ci}">
+      <label>开门<input type="time" name="openTime" required /></label>
+      <label>关门<input type="time" name="closeTime" required /></label>
+      <button class="tiny primary" type="submit">提交当天时段并重算</button>
+    </form>`;
+  }
+  if (o.choices) {
+    return o.choices.map((ch, chi) =>
+      `<button data-conflict="${ci}" data-option="${oi}" data-choice="${chi}" type="button">${esc(o.label)}：${esc(ch.label)}</button>`
+    ).join("");
+  }
+  if (o.action === "retry_matrix") {
+    return `<button data-conflict="${ci}" data-option="${oi}" data-retry-matrix="1" type="button">${esc(o.label)}</button>`;
+  }
+  if (o.action === "shrink_must_go") {
+    return `<button data-conflict="${ci}" data-option="${oi}" data-mustgo="1" type="button"
+      data-confirm="必去点也需要缩短停留。确认按实际增益生成缩短方案并重算？">${esc(o.label || "确认缩短必去点")}</button>`;
+  }
+  if (!o.patch) {
+    return `<span class="hint">${esc(o.confirmHint || o.label || "该操作需要额外确认")}</span>`;
+  }
+  return `<button data-conflict="${ci}" data-option="${oi}" type="button"
+    data-confirm="${o.needsConfirm ? "该操作会修改必去点或确定性营业判断，确认继续？" : ""}">${esc(o.label)}</button>`;
+}
+
+function adoptedPairs(day) {
+  const order = ["__start__", ...(day.poiOrder || [])];
+  return new Set(order.slice(0, -1).map((id, i) => `${id}->${order[i + 1]}`));
+}
+function renderMatrix(r) {
+  const m = (r.matrices || [])[selectedDay];
+  if (!m || !(m.nodes || []).length) return "";
+  const adopted = adoptedPairs((r.days || [])[selectedDay] || {});
+  return `<div class="card">
+    <h2>距离矩阵查询结果</h2>
+    <p class="sub">矩阵是本次查询取得的候选数据；只有最终路线相邻段会进入时间轴计算，其他格子不参与求解。绿色为最终采用的有向相邻段。</p>
+    <div class="matrix-scroll"><table class="matrix">
+      <thead><tr><th>从 \\ 到</th>${m.nodes.map(n => `<th>${esc(n.name)}</th>`).join("")}</tr></thead>
+      <tbody>${m.nodes.map((a, i) => `<tr>
+        <th>${esc(a.name)}</th>
+        ${m.nodes.map((b, j) => {
+          if (i === j) return `<td>—</td>`;
+          const cell = m.cells?.[i]?.[j] || {};
+          const w = cell.walk, d = cell.drive;
+          const text = [w && w.status === "ok" ? `步 ${Math.round(w.durationSec / 60)}分` : "步 —",
+                       d && d.status === "ok" ? `车 ${Math.round(d.durationSec / 60)}分` : ""].filter(Boolean).join("<br>");
+          return `<td class="${adopted.has(a.id + "->" + b.id) ? "adopted" : ""}">${text}</td>`;
+        }).join("")}
+      </tr>`).join("")}</tbody>
+    </table></div>
+  </div>`;
+}
+
+function bindResultEvents(r) {
+  $$("[data-day]").forEach(btn => btn.onclick = () => {
+    selectedDay = Number(btn.dataset.day); render(r);
+  });
+  $$("[data-conflict]").forEach(btn => btn.onclick = async () => {
+    const ci = Number(btn.dataset.conflict), oi = Number(btn.dataset.option);
+    const day = r.days[selectedDay];
+    const option = day.conflicts[ci].options[oi];
+    if (btn.dataset.mustgo) {
+      if (btn.dataset.confirm && !window.confirm(btn.dataset.confirm)) return;
+      await revise({}, { mustGoShrinkDay: selectedDay });
+      return;
+    }
+    if (btn.dataset.retryMatrix) {
+      await revise({}, { refreshFailedDay: selectedDay });
+      return;
+    }
+    let patch = option.patch;
+    if (btn.dataset.choice !== undefined && option.choices) {
+      const choice = option.choices[Number(btn.dataset.choice)];
+      patch = choice.patch || buildSegmentPatch(day, option, choice);
+    }
+    if (btn.dataset.confirm && !window.confirm(btn.dataset.confirm)) return;
+    await revise(patch);
+  });
+  $$("form[data-supply]").forEach(form => form.onsubmit = async e => {
+    e.preventDefault();
+    const ci = Number(form.dataset.supply);
+    const conflict = r.days[selectedDay].conflicts[ci];
+    const fd = new FormData(form);
+    await revise({
+      supplyHoursOverride: {
+        poiId: conflict.poiIds[0], date: r.days[selectedDay].date,
+        segments: [{ openTime: fd.get("openTime"), closeTime: fd.get("closeTime"), weekdays: [] }]
+      }
+    });
+  });
+}
+function buildSegmentPatch(day, option, choice) {
+  // choices 来自后端时通常无 patch；用冲突 POI 和选项序号补构造。
+  const poiId = option.poiId || day.conflicts.find(c => c.options.includes(option))?.poiIds?.[0];
+  return { segmentOverride: { poiId, date: day.date, segmentIndex: choice.segmentIndex } };
+}
+async function revise(patch, extraBody = {}) {
+  if (!current) return;
+  try {
+    const created = await api(`/plan/${current.planId}/revise`, {
+      method: "POST", body: JSON.stringify({ patch, ...extraBody })
+    }, current.token);
+    saveToken(created.planId, created.ownerToken);
+    await startPolling(created.planId, created.ownerToken);
+  } catch (e) {
+    alert("重算失败：" + e.message + (e.data?.details ? "\n" + JSON.stringify(e.data.details) : ""));
+  }
+}
+
+// 从 URL 恢复：?plan=xxx；token 必须已在本机保存。
+(async function resume() {
+  const pid = new URLSearchParams(location.search).get("plan");
+  if (!pid) return;
+  const token = tokens()[pid];
+  if (!token) return;
+  try {
+    const r = await api(`/plan/${pid}`, {}, token);
+    current = { planId: pid, token, result: r };
+    enterResultFocus();
+    if (["feasible", "infeasible", "indeterminate", "cancelled"].includes(r.planningStatus)) render(r);
+    else startPolling(pid, token);
+  } catch { /* 忽略恢复失败，保留新建表单 */ }
+})();
+</script>
+<script src="/static/explore/store.js"></script>
+<script src="/static/explore/bridge.js"></script>
+</body>
+</html>
