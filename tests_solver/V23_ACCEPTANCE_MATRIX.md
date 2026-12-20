@@ -7,7 +7,9 @@ cd /Users/xiang/dev/food_web
 .venv/bin/python -m unittest discover -s tests_solver
 ```
 
-最近一次结果：**87 tests OK**。另含原 Flask 网站挂载测试 `test_original_app_mount.py`，覆盖 `/`、`/travel`、`/planner` 跳转、`/solver/` 页面和 `/solver/plan` API 前缀。
+V23 矩阵冻结时的结果为 **87 tests OK**。该数字是历史验收记录；当前 `main` 已在其后增加餐段偏好、游览时段、住宿锚点、前端契约和 V24 产品规则等测试，当前全量数量以 README 和实际测试运行为准。
+
+另含原 Flask 网站挂载测试 `test_original_app_mount.py`，覆盖 `/`、`/travel`、`/planner` 跳转、`/solver/` 页面和 `/solver/plan` API 前缀。当前产品层场景见 [`../../docs/V24_PRODUCT_EVAL_MATRIX.md`](../../docs/V24_PRODUCT_EVAL_MATRIX.md)。
 
 图例：
 

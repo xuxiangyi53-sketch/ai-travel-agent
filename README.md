@@ -168,7 +168,7 @@ node --check static/travel/planner-v2.js
 node --test tests_travel/planner_js.test.js
 ```
 
-最近一次本地验证：旅行模块 32 项、solver 118 项、前端 JS 23 项通过。
+最近一次本地验证：旅行模块 32 项、solver 129 项、前端 JS 23 项通过。V24 产品规则场景见 [V24 评测矩阵](docs/V24_PRODUCT_EVAL_MATRIX.md)。
 
 ## 数据来源与限制
 
@@ -185,6 +185,7 @@ node --test tests_travel/planner_js.test.js
 - [Explore 收藏与 solver 集成](docs/explore-favorites-solver-integration.md)
 - [M1 发现页、收藏与路线篮 PRD](docs/PRD-m1-discovery-favorites-basket.md)
 - [Dify 景点字段与门票核验](docs/dify-spot-fields.md)
+- [V24 行程产品规则评测矩阵](docs/V24_PRODUCT_EVAL_MATRIX.md)
 - [旧版 Dify 44 节点工作流评测归档](docs/archive-v1-dify-eval-readme.md)
 
 ## 目录摘要

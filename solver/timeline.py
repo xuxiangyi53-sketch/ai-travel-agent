@@ -6,7 +6,12 @@ from typing import Any
 from .constants import DAY_START_SEC, DAY_END_SEC
 from .hours import evaluate_hours, apply_force_open_today, apply_supply_hours
 from .matrix import decide_leg
-from .meals import meal_sequence_penalty, preferred_meal_start_sec, timing_penalty
+from .meals import (
+    is_main_meal,
+    meal_sequence_penalty,
+    preferred_meal_start_sec,
+    timing_penalty,
+)
 from .visit_preferences import visit_timing_penalty
 
 START_ID = "__start__"
@@ -85,6 +90,7 @@ def propagate(
     meal_warnings: list[dict] = []
     visit_penalty_min = 0
     visit_warnings: list[dict] = []
+    main_meal_count = 0
 
     for poi_id in order_ids:
         poi = by_id[poi_id]
@@ -175,7 +181,10 @@ def propagate(
         # 若前面能排入景点，枚举排序会因总完成时间更短而自然选择先游玩。
         meal_wait_sec = 0
         planned_arrive = arrive
-        earliest_meal = preferred_meal_start_sec(poi)
+        meal_index = main_meal_count
+        if is_main_meal(poi):
+            main_meal_count += 1
+        earliest_meal = preferred_meal_start_sec(poi, meal_index)
         if earliest_meal is not None and arrive < earliest_meal:
             meal_wait_sec = earliest_meal - arrive
             planned_arrive = earliest_meal

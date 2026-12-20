@@ -72,17 +72,21 @@ def _overlap_sec(start: int, end: int, window_start: int, window_end: int) -> in
     return max(0, min(end, window_end) - max(start, window_start))
 
 
-def preferred_meal_start_sec(poi: dict[str, Any]) -> int | None:
-    """返回正餐可接受的最早到店时间；早餐/小吃不强制等待。"""
+def preferred_meal_start_sec(poi: dict[str, Any], main_meal_index: int = 0) -> int | None:
+    """返回正餐可接受的最早到店时间；早餐/小吃不强制等待。
+
+    未显式指定餐段时，当天第一顿正餐按午餐窗口等待，第二顿按晚餐窗口等待；
+    这是排程偏好而不是餐厅承诺，用户显式 mealSlot 始终优先。
+    """
     profile = meal_profile(poi)
-    if not profile:
+    if not profile or not profile["heavy"]:
         return None
     if profile["explicitSlot"] == "lunch":
         return LUNCH_START
     if profile["explicitSlot"] == "dinner":
         return DINNER_START
     if profile["kind"] in {"heavy_meal", "general_food", "lunch", "dinner"}:
-        return LUNCH_START
+        return DINNER_START if main_meal_index >= 1 else LUNCH_START
     return None
 
 
