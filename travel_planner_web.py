@@ -8,6 +8,7 @@ from flight_ly import FlightSearchError, search_flights
 from rail_12306 import RailSearchError, search_trains
 from travel_poi_detail import PoiDetailError, fetch_amap_detail
 from travel_planning_adapter import TravelPlanningError, build_solver_request
+from travel_patch import propose_patch
 
 bp = Blueprint("travel_planner", __name__)
 
@@ -59,6 +60,17 @@ def travel_flight_search():
     except FlightSearchError as exc:
         return jsonify({"error": exc.code, "message": exc.message}), exc.status_code
     return jsonify(result)
+
+
+@bp.post("/api/travel/patch")
+def propose_travel_patch():
+    body = request.get_json(silent=True) or {}
+    text = str(body.get("text") or "").strip()
+    context = body.get("context") if isinstance(body.get("context"), dict) else {}
+    if not text:
+        return jsonify({"source": "empty", "action": None, "fallback": "deterministic"}), 200
+    result = propose_patch(text, context)
+    return jsonify(result), 200
 
 
 @bp.post("/api/travel/plans")

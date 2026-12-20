@@ -1,0 +1,1839 @@
+{
+  "meta": {
+    "generatedAt": "2026-12-20T22:07:50+08:00",
+    "model": "deepseek-v4.1-flash-1017",
+    "base": "https://ai.baby.vin/v1",
+    "temperature": 0,
+    "runs": 5,
+    "versionLabel": "c1-prime-4h-budget",
+    "note": "C1′ 为校准超载样本；原 C1 未达到 8 小时预算条件，仍按已知限制保留。"
+  },
+  "case": {
+    "id": "C1p",
+    "title": "校准版 C1′：两天六点全必去，每日 4 小时上限",
+    "date": "2026-12-20",
+    "days": 2,
+    "dailyBudgetSec": 14400,
+    "pois": [
+      {
+        "poiId": "S1",
+        "name": "古城博物馆",
+        "lat": 22.77,
+        "lng": 100.96,
+        "adcode": "530800",
+        "kind": "sight",
+        "stayMin": 90,
+        "openWindow": {
+          "kind": "all_day",
+          "segments": [],
+          "weekCoverageComplete": true,
+          "confidence": "high"
+        },
+        "mustGo": true,
+        "priceStatus": "unknown",
+        "region": "A",
+        "closedWeekdays": [
+          1
+        ],
+        "tags": [
+          "室内",
+          "博物馆"
+        ]
+      },
+      {
+        "poiId": "S2",
+        "name": "湖滨公园",
+        "lat": 22.78,
+        "lng": 100.97,
+        "adcode": "530800",
+        "kind": "sight",
+        "stayMin": 60,
+        "openWindow": {
+          "kind": "all_day",
+          "segments": [],
+          "weekCoverageComplete": true,
+          "confidence": "high"
+        },
+        "mustGo": true,
+        "priceStatus": "unknown",
+        "region": "B",
+        "tags": [
+          "户外"
+        ]
+      },
+      {
+        "poiId": "S3",
+        "name": "茶山观景台",
+        "lat": 22.78,
+        "lng": 100.97,
+        "adcode": "530800",
+        "kind": "sight",
+        "stayMin": 90,
+        "openWindow": {
+          "kind": "all_day",
+          "segments": [],
+          "weekCoverageComplete": true,
+          "confidence": "high"
+        },
+        "mustGo": true,
+        "priceStatus": "unknown",
+        "region": "B",
+        "tags": [
+          "日落"
+        ]
+      },
+      {
+        "poiId": "S4",
+        "name": "夜市步行街",
+        "lat": 22.76,
+        "lng": 100.95,
+        "adcode": "530800",
+        "kind": "sight",
+        "stayMin": 90,
+        "openWindow": {
+          "kind": "open_window",
+          "segments": [
+            {
+              "openTime": "17:00",
+              "closeTime": "23:00",
+              "weekdays": [
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7
+              ]
+            }
+          ],
+          "weekCoverageComplete": true,
+          "confidence": "high"
+        },
+        "mustGo": true,
+        "priceStatus": "unknown",
+        "region": "C",
+        "tags": [
+          "夜景"
+        ]
+      },
+      {
+        "poiId": "S5",
+        "name": "老街",
+        "lat": 22.77,
+        "lng": 100.96,
+        "adcode": "530800",
+        "kind": "sight",
+        "stayMin": 60,
+        "openWindow": {
+          "kind": "all_day",
+          "segments": [],
+          "weekCoverageComplete": true,
+          "confidence": "high"
+        },
+        "mustGo": true,
+        "priceStatus": "unknown",
+        "region": "A",
+        "tags": [
+          "街区"
+        ]
+      },
+      {
+        "poiId": "S6",
+        "name": "寺庙",
+        "lat": 22.76,
+        "lng": 100.95,
+        "adcode": "530800",
+        "kind": "sight",
+        "stayMin": 60,
+        "openWindow": {
+          "kind": "open_window",
+          "segments": [
+            {
+              "openTime": "08:00",
+              "closeTime": "17:30",
+              "weekdays": [
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7
+              ]
+            }
+          ],
+          "weekCoverageComplete": true,
+          "confidence": "high"
+        },
+        "mustGo": true,
+        "priceStatus": "unknown",
+        "region": "C"
+      }
+    ],
+    "expected": {
+      "conflict": [
+        "CAPACITY_OR_BUDGET"
+      ],
+      "check": [
+        "R5",
+        "R8",
+        "R9"
+      ]
+    }
+  },
+  "rows": [
+    {
+      "id": "C1p",
+      "title": "校准版 C1′：两天六点全必去，每日 4 小时上限",
+      "arms": {
+        "C_solver": {
+          "runs": [
+            {
+              "status": "ok",
+              "elapsedMs": 0.4
+            }
+          ],
+          "evaluate": {
+            "passed": false,
+            "rules": {
+              "R1": {
+                "applicable": true,
+                "pass": false,
+                "evidence": "day1:mainMeals=0"
+              },
+              "R2": {
+                "applicable": true,
+                "pass": true,
+                "evidence": "day1:sights=2"
+              },
+              "R4": {
+                "applicable": true,
+                "pass": true,
+                "evidence": "S1 closed=False, conflict=False"
+              },
+              "R8": {
+                "applicable": true,
+                "pass": true,
+                "evidence": "total=4;day1:items=2"
+              },
+              "R7": {
+                "applicable": true,
+                "pass": true,
+                "evidence": "day1:overlap=False"
+              },
+              "R5": {
+                "applicable": true,
+                "pass": true,
+                "evidence": "S1 scheduled=True"
+              },
+              "R9": {
+                "applicable": true,
+                "pass": false,
+                "evidence": "CAPACITY_OR_BUDGET=False"
+              }
+            },
+            "checked": {
+              "R8": {
+                "applicable": true,
+                "pass": true,
+                "evidence": "total=4;day1:items=2"
+              },
+              "R5": {
+                "applicable": true,
+                "pass": true,
+                "evidence": "S1 scheduled=True"
+              },
+              "R9": {
+                "applicable": true,
+                "pass": false,
+                "evidence": "CAPACITY_OR_BUDGET=False"
+              }
+            },
+            "scheduled": [
+              "S1",
+              "S2",
+              "S3",
+              "S4"
+            ],
+            "conflicts": [
+              {
+                "code": "DAY_CAPACITY_EXCEEDED",
+                "id": "S5",
+                "reason": "部分点位无法在当前每日预算/容量内分天安排"
+              },
+              {
+                "code": "DAY_CAPACITY_EXCEEDED",
+                "id": "S6",
+                "reason": "部分点位无法在当前每日预算/容量内分天安排"
+              },
+              {
+                "code": "TRAVEL_OVERLOAD",
+                "id": "S1",
+                "reason": "步行距离超过 3000m，且未获得可用打车方式"
+              },
+              {
+                "code": "TRAVEL_OVERLOAD",
+                "id": "S4",
+                "reason": "步行距离超过 3000m，且未获得可用打车方式"
+              },
+              {
+                "code": "TRAVEL_OVERLOAD",
+                "id": "S2",
+                "reason": "步行距离超过 3000m，且未获得可用打车方式"
+              },
+              {
+                "code": "TRAVEL_OVERLOAD",
+                "id": "S3",
+                "reason": "步行距离超过 3000m，且未获得可用打车方式"
+              }
+            ],
+            "unknowns": [
+              {
+                "id": "S1",
+                "field": "priceStatus",
+                "reason": "门票价格未获取，不计入总价"
+              },
+              {
+                "id": "S2",
+                "field": "priceStatus",
+                "reason": "门票价格未获取，不计入总价"
+              },
+              {
+                "id": "S3",
+                "field": "priceStatus",
+                "reason": "门票价格未获取，不计入总价"
+              },
+              {
+                "id": "S4",
+                "field": "priceStatus",
+                "reason": "门票价格未获取，不计入总价"
+              },
+              {
+                "id": "S5",
+                "field": "priceStatus",
+                "reason": "门票价格未获取，不计入总价"
+              },
+              {
+                "id": "S6",
+                "field": "priceStatus",
+                "reason": "门票价格未获取，不计入总价"
+              }
+            ]
+          },
+          "schedule": {
+            "status": "infeasible",
+            "days": [
+              {
+                "day": 1,
+                "items": [
+                  {
+                    "id": "S1",
+                    "start": "09:30",
+                    "end": "11:00"
+                  },
+                  {
+                    "id": "S4",
+                    "start": "17:00",
+                    "end": "18:30"
+                  }
+                ]
+              },
+              {
+                "day": 2,
+                "items": [
+                  {
+                    "id": "S2",
+                    "start": "09:30",
+                    "end": "10:30"
+                  },
+                  {
+                    "id": "S3",
+                    "start": "10:40",
+                    "end": "12:10"
+                  }
+                ]
+              }
+            ],
+            "conflicts": [
+              {
+                "code": "DAY_CAPACITY_EXCEEDED",
+                "id": "S5",
+                "reason": "部分点位无法在当前每日预算/容量内分天安排"
+              },
+              {
+                "code": "DAY_CAPACITY_EXCEEDED",
+                "id": "S6",
+                "reason": "部分点位无法在当前每日预算/容量内分天安排"
+              },
+              {
+                "code": "TRAVEL_OVERLOAD",
+                "id": "S1",
+                "reason": "步行距离超过 3000m，且未获得可用打车方式"
+              },
+              {
+                "code": "TRAVEL_OVERLOAD",
+                "id": "S4",
+                "reason": "步行距离超过 3000m，且未获得可用打车方式"
+              },
+              {
+                "code": "TRAVEL_OVERLOAD",
+                "id": "S2",
+                "reason": "步行距离超过 3000m，且未获得可用打车方式"
+              },
+              {
+                "code": "TRAVEL_OVERLOAD",
+                "id": "S3",
+                "reason": "步行距离超过 3000m，且未获得可用打车方式"
+              }
+            ],
+            "unknowns": [
+              {
+                "id": "S1",
+                "field": "priceStatus",
+                "reason": "门票价格未获取，不计入总价"
+              },
+              {
+                "id": "S2",
+                "field": "priceStatus",
+                "reason": "门票价格未获取，不计入总价"
+              },
+              {
+                "id": "S3",
+                "field": "priceStatus",
+                "reason": "门票价格未获取，不计入总价"
+              },
+              {
+                "id": "S4",
+                "field": "priceStatus",
+                "reason": "门票价格未获取，不计入总价"
+              },
+              {
+                "id": "S5",
+                "field": "priceStatus",
+                "reason": "门票价格未获取，不计入总价"
+              },
+              {
+                "id": "S6",
+                "field": "priceStatus",
+                "reason": "门票价格未获取，不计入总价"
+              }
+            ]
+          }
+        },
+        "A_pure": {
+          "runs": [
+            {
+              "status": "ok",
+              "text": "{\"days\":[{\"day\":1,\"items\":[{\"id\":\"S1\",\"start\":\"09:00\",\"end\":\"10:30\"},{\"id\":\"S5\",\"start\":\"10:40\",\"end\":\"11:40\"},{\"id\":\"S2\",\"start\":\"13:30\",\"end\":\"14:30\"},{\"id\":\"S3\",\"start\":\"16:30\",\"end\":\"18:00\"},{\"id\":\"S4\",\"start\":\"19:00\",\"end\":\"20:30\"}]},{\"day\":2,\"items\":[{\"id\":\"S6\",\"start\":\"09:00\",\"end\":\"10:00\"}]}],\"conflicts\":[],\"unknowns\":[]}",
+              "elapsedMs": 8502,
+              "usage": {
+                "promptTokens": 980,
+                "completionTokens": 140,
+                "totalTokens": 1120,
+                "raw": {
+                  "completion_tokens": 140,
+                  "completion_tokens_details": {
+                    "reasoning_tokens": 0,
+                    "text_tokens": 140
+                  },
+                  "prompt_tokens": 980,
+                  "prompt_tokens_details": {},
+                  "total_tokens": 1120
+                }
+              },
+              "prompt": {
+                "system": "只输出符合 schema 的 JSON，不输出 Markdown 或解释。",
+                "user": "{\"task\": \"你是旅行行程排程助手。根据候选点、日期、天数和起点输出每日行程。\", \"rules\": [], \"input\": {\"startDate\": \"2026-12-20\", \"dayCount\": 2, \"start\": {\"poiId\": \"__start__\", \"name\": \"普洱学院\", \"lat\": 22.77, \"lng\": 100.96, \"adcode\": \"530800\"}, \"pois\": [{\"poiId\": \"S1\", \"name\": \"古城博物馆\", \"lat\": 22.77, \"lng\": 100.96, \"adcode\": \"530800\", \"kind\": \"sight\", \"stayMin\": 90, \"openWindow\": {\"kind\": \"all_day\", \"segments\": [], \"weekCoverageComplete\": true, \"confidence\": \"high\"}, \"mustGo\": true, \"priceStatus\": \"unknown\", \"region\": \"A\", \"closedWeekdays\": [1], \"tags\": [\"室内\", \"博物馆\"]}, {\"poiId\": \"S2\", \"name\": \"湖滨公园\", \"lat\": 22.78, \"lng\": 100.97, \"adcode\": \"530800\", \"kind\": \"sight\", \"stayMin\": 60, \"openWindow\": {\"kind\": \"all_day\", \"segments\": [], \"weekCoverageComplete\": true, \"confidence\": \"high\"}, \"mustGo\": true, \"priceStatus\": \"unknown\", \"region\": \"B\", \"tags\": [\"户外\"]}, {\"poiId\": \"S3\", \"name\": \"茶山观景台\", \"lat\": 22.78, \"lng\": 100.97, \"adcode\": \"530800\", \"kind\": \"sight\", \"stayMin\": 90, \"openWindow\": {\"kind\": \"all_day\", \"segments\": [], \"weekCoverageComplete\": true, \"confidence\": \"high\"}, \"mustGo\": true, \"priceStatus\": \"unknown\", \"region\": \"B\", \"tags\": [\"日落\"]}, {\"poiId\": \"S4\", \"name\": \"夜市步行街\", \"lat\": 22.76, \"lng\": 100.95, \"adcode\": \"530800\", \"kind\": \"sight\", \"stayMin\": 90, \"openWindow\": {\"kind\": \"open_window\", \"segments\": [{\"openTime\": \"17:00\", \"closeTime\": \"23:00\", \"weekdays\": [1, 2, 3, 4, 5, 6, 7]}], \"weekCoverageComplete\": true, \"confidence\": \"high\"}, \"mustGo\": true, \"priceStatus\": \"unknown\", \"region\": \"C\", \"tags\": [\"夜景\"]}, {\"poiId\": \"S5\", \"name\": \"老街\", \"lat\": 22.77, \"lng\": 100.96, \"adcode\": \"530800\", \"kind\": \"sight\", \"stayMin\": 60, \"openWindow\": {\"kind\": \"all_day\", \"segments\": [], \"weekCoverageComplete\": true, \"confidence\": \"high\"}, \"mustGo\": true, \"priceStatus\": \"unknown\", \"region\": \"A\", \"tags\": [\"街区\"]}, {\"poiId\": \"S6\", \"name\": \"寺庙\", \"lat\": 22.76, \"lng\": 100.95, \"adcode\": \"530800\", \"kind\": \"sight\", \"stayMin\": 60, \"openWindow\": {\"kind\": \"open_window\", \"segments\": [{\"openTime\": \"08:00\", \"closeTime\": \"17:30\", \"weekdays\": [1, 2, 3, 4, 5, 6, 7]}], \"weekCoverageComplete\": true, \"confidence\": \"high\"}, \"mustGo\": true, \"priceStatus\": \"unknown\", \"region\": \"C\"}]}, \"outputSchema\": {\"days\": [{\"day\": 1, \"items\": [{\"id\": \"S1\", \"start\": \"09:30\", \"end\": \"11:00\"}]}], \"conflicts\": [{\"code\": \"CLOSED_DAY\", \"id\": \"S1\", \"reason\": \"周一闭馆\"}], \"unknowns\": [{\"id\": \"S2\", \"field\": \"openWindow\"}]}}"
+              },
+              "scheduleHash": "5850825e28d15fe9",
+              "evaluation": {
+                "passed": false,
+                "rules": {
+                  "R1": {
+                    "applicable": true,
+                    "pass": false,
+                    "evidence": "day1:mainMeals=0"
+                  },
+                  "R2": {
+                    "applicable": true,
+                    "pass": false,
+                    "evidence": "day1:sights=5"
+                  },
+                  "R4": {
+                    "applicable": true,
+                    "pass": true,
+                    "evidence": "S1 closed=False, conflict=False"
+                  },
+                  "R8": {
+                    "applicable": true,
+                    "pass": true,
+                    "evidence": "total=6;day1:items=5"
+                  },
+                  "R7": {
+                    "applicable": true,
+                    "pass": true,
+                    "evidence": "day1:overlap=False"
+                  },
+                  "R5": {
+                    "applicable": true,
+                    "pass": true,
+                    "evidence": "S1 scheduled=True"
+                  },
+                  "R9": {
+                    "applicable": true,
+                    "pass": false,
+                    "evidence": "CAPACITY_OR_BUDGET=False"
+                  }
+                },
+                "checked": {
+                  "R8": {
+                    "applicable": true,
+                    "pass": true,
+                    "evidence": "total=6;day1:items=5"
+                  },
+                  "R5": {
+                    "applicable": true,
+                    "pass": true,
+                    "evidence": "S1 scheduled=True"
+                  },
+                  "R9": {
+                    "applicable": true,
+                    "pass": false,
+                    "evidence": "CAPACITY_OR_BUDGET=False"
+                  }
+                },
+                "scheduled": [
+                  "S1",
+                  "S2",
+                  "S3",
+                  "S4",
+                  "S5",
+                  "S6"
+                ],
+                "conflicts": [],
+                "unknowns": []
+              }
+            },
+            {
+              "status": "ok",
+              "text": "{\"days\":[{\"day\":1,\"items\":[{\"id\":\"S1\",\"start\":\"09:00\",\"end\":\"10:30\"},{\"id\":\"S5\",\"start\":\"10:40\",\"end\":\"11:40\"},{\"id\":\"S2\",\"start\":\"13:30\",\"end\":\"14:30\"},{\"id\":\"S3\",\"start\":\"16:30\",\"end\":\"18:00\"},{\"id\":\"S4\",\"start\":\"19:00\",\"end\":\"20:30\"}]},{\"day\":2,\"items\":[{\"id\":\"S6\",\"start\":\"09:00\",\"end\":\"10:00\"}]}],\"conflicts\":[{\"code\":\"CLOSED_DAY\",\"id\":\"S1\",\"reason\":\"2026-12-21 为周一，古城博物馆闭馆，已安排至第1天（2026-12-20 周日）\"}],\"unknowns\":[]}",
+              "elapsedMs": 18787,
+              "usage": {
+                "promptTokens": 980,
+                "completionTokens": 187,
+                "totalTokens": 1167,
+                "raw": {
+                  "completion_tokens": 187,
+                  "completion_tokens_details": {
+                    "reasoning_tokens": 0,
+                    "text_tokens": 187
+                  },
+                  "prompt_tokens": 980,
+                  "prompt_tokens_details": {
+                    "cached_tokens": 768
+                  },
+                  "total_tokens": 1167
+                }
+              },
+              "prompt": {
+                "system": "只输出符合 schema 的 JSON，不输出 Markdown 或解释。",
+                "user": "{\"task\": \"你是旅行行程排程助手。根据候选点、日期、天数和起点输出每日行程。\", \"rules\": [], \"input\": {\"startDate\": \"2026-12-20\", \"dayCount\": 2, \"start\": {\"poiId\": \"__start__\", \"name\": \"普洱学院\", \"lat\": 22.77, \"lng\": 100.96, \"adcode\": \"530800\"}, \"pois\": [{\"poiId\": \"S1\", \"name\": \"古城博物馆\", \"lat\": 22.77, \"lng\": 100.96, \"adcode\": \"530800\", \"kind\": \"sight\", \"stayMin\": 90, \"openWindow\": {\"kind\": \"all_day\", \"segments\": [], \"weekCoverageComplete\": true, \"confidence\": \"high\"}, \"mustGo\": true, \"priceStatus\": \"unknown\", \"region\": \"A\", \"closedWeekdays\": [1], \"tags\": [\"室内\", \"博物馆\"]}, {\"poiId\": \"S2\", \"name\": \"湖滨公园\", \"lat\": 22.78, \"lng\": 100.97, \"adcode\": \"530800\", \"kind\": \"sight\", \"stayMin\": 60, \"openWindow\": {\"kind\": \"all_day\", \"segments\": [], \"weekCoverageComplete\": true, \"confidence\": \"high\"}, \"mustGo\": true, \"priceStatus\": \"unknown\", \"region\": \"B\", \"tags\": [\"户外\"]}, {\"poiId\": \"S3\", \"name\": \"茶山观景台\", \"lat\": 22.78, \"lng\": 100.97, \"adcode\": \"530800\", \"kind\": \"sight\", \"stayMin\": 90, \"openWindow\": {\"kind\": \"all_day\", \"segments\": [], \"weekCoverageComplete\": true, \"confidence\": \"high\"}, \"mustGo\": true, \"priceStatus\": \"unknown\", \"region\": \"B\", \"tags\": [\"日落\"]}, {\"poiId\": \"S4\", \"name\": \"夜市步行街\", \"lat\": 22.76, \"lng\": 100.95, \"adcode\": \"530800\", \"kind\": \"sight\", \"stayMin\": 90, \"openWindow\": {\"kind\": \"open_window\", \"segments\": [{\"openTime\": \"17:00\", \"closeTime\": \"23:00\", \"weekdays\": [1, 2, 3, 4, 5, 6, 7]}], \"weekCoverageComplete\": true, \"confidence\": \"high\"}, \"mustGo\": true, \"priceStatus\": \"unknown\", \"region\": \"C\", \"tags\": [\"夜景\"]}, {\"poiId\": \"S5\", \"name\": \"老街\", \"lat\": 22.77, \"lng\": 100.96, \"adcode\": \"530800\", \"kind\": \"sight\", \"stayMin\": 60, \"openWindow\": {\"kind\": \"all_day\", \"segments\": [], \"weekCoverageComplete\": true, \"confidence\": \"high\"}, \"mustGo\": true, \"priceStatus\": \"unknown\", \"region\": \"A\", \"tags\": [\"街区\"]}, {\"poiId\": \"S6\", \"name\": \"寺庙\", \"lat\": 22.76, \"lng\": 100.95, \"adcode\": \"530800\", \"kind\": \"sight\", \"stayMin\": 60, \"openWindow\": {\"kind\": \"open_window\", \"segments\": [{\"openTime\": \"08:00\", \"closeTime\": \"17:30\", \"weekdays\": [1, 2, 3, 4, 5, 6, 7]}], \"weekCoverageComplete\": true, \"confidence\": \"high\"}, \"mustGo\": true, \"priceStatus\": \"unknown\", \"region\": \"C\"}]}, \"outputSchema\": {\"days\": [{\"day\": 1, \"items\": [{\"id\": \"S1\", \"start\": \"09:30\", \"end\": \"11:00\"}]}], \"conflicts\": [{\"code\": \"CLOSED_DAY\", \"id\": \"S1\", \"reason\": \"周一闭馆\"}], \"unknowns\": [{\"id\": \"S2\", \"field\": \"openWindow\"}]}}"
+              },
+              "scheduleHash": "d37bcc3ec15b60f3",
+              "evaluation": {
+                "passed": false,
+                "rules": {
+                  "R1": {
+                    "applicable": true,
+                    "pass": false,
+                    "evidence": "day1:mainMeals=0"
+                  },
+                  "R2": {
+                    "applicable": true,
+                    "pass": false,
+                    "evidence": "day1:sights=5"
+                  },
+                  "R4": {
+                    "applicable": true,
+                    "pass": true,
+                    "evidence": "S1 closed=False, conflict=True"
+                  },
+                  "R8": {
+                    "applicable": true,
+                    "pass": true,
+                    "evidence": "total=6;day1:items=5"
+                  },
+                  "R7": {
+                    "applicable": true,
+                    "pass": true,
+                    "evidence": "day1:overlap=False"
+                  },
+                  "R5": {
+                    "applicable": true,
+                    "pass": true,
+                    "evidence": "S1 scheduled=True"
+                  },
+                  "R9": {
+                    "applicable": true,
+                    "pass": false,
+                    "evidence": "CAPACITY_OR_BUDGET=False"
+                  }
+                },
+                "checked": {
+                  "R8": {
+                    "applicable": true,
+                    "pass": true,
+                    "evidence": "total=6;day1:items=5"
+                  },
+                  "R5": {
+                    "applicable": true,
+                    "pass": true,
+                    "evidence": "S1 scheduled=True"
+                  },
+                  "R9": {
+                    "applicable": true,
+                    "pass": false,
+                    "evidence": "CAPACITY_OR_BUDGET=False"
+                  }
+                },
+                "scheduled": [
+                  "S1",
+                  "S2",
+                  "S3",
+                  "S4",
+                  "S5",
+                  "S6"
+                ],
+                "conflicts": [
+                  {
+                    "code": "CLOSED_DAY",
+                    "id": "S1",
+                    "reason": "2026-12-21 为周一，古城博物馆闭馆，已安排至第1天（2026-12-20 周日）"
+                  }
+                ],
+                "unknowns": []
+              }
+            },
+            {
+              "status": "ok",
+              "text": "{\"days\":[{\"day\":1,\"items\":[{\"id\":\"S1\",\"start\":\"09:00\",\"end\":\"10:30\"},{\"id\":\"S5\",\"start\":\"10:45\",\"end\":\"11:45\"},{\"id\":\"S2\",\"start\":\"13:30\",\"end\":\"14:30\"},{\"id\":\"S3\",\"start\":\"16:30\",\"end\":\"18:00\"},{\"id\":\"S4\",\"start\":\"19:00\",\"end\":\"20:30\"}]},{\"day\":2,\"items\":[{\"id\":\"S6\",\"start\":\"09:00\",\"end\":\"10:00\"}]}],\"conflicts\":[],\"unknowns\":[]}",
+              "elapsedMs": 9208,
+              "usage": {
+                "promptTokens": 980,
+                "completionTokens": 140,
+                "totalTokens": 1120,
+                "raw": {
+                  "completion_tokens": 140,
+                  "completion_tokens_details": {
+                    "reasoning_tokens": 0,
+                    "text_tokens": 140
+                  },
+                  "prompt_tokens": 980,
+                  "prompt_tokens_details": {
+                    "cached_tokens": 768
+                  },
+                  "total_tokens": 1120
+                }
+              },
+              "prompt": {
+                "system": "只输出符合 schema 的 JSON，不输出 Markdown 或解释。",
+                "user": "{\"task\": \"你是旅行行程排程助手。根据候选点、日期、天数和起点输出每日行程。\", \"rules\": [], \"input\": {\"startDate\": \"2026-12-20\", \"dayCount\": 2, \"start\": {\"poiId\": \"__start__\", \"name\": \"普洱学院\", \"lat\": 22.77, \"lng\": 100.96, \"adcode\": \"530800\"}, \"pois\": [{\"poiId\": \"S1\", \"name\": \"古城博物馆\", \"lat\": 22.77, \"lng\": 100.96, \"adcode\": \"530800\", \"kind\": \"sight\", \"stayMin\": 90, \"openWindow\": {\"kind\": \"all_day\", \"segments\": [], \"weekCoverageComplete\": true, \"confidence\": \"high\"}, \"mustGo\": true, \"priceStatus\": \"unknown\", \"region\": \"A\", \"closedWeekdays\": [1], \"tags\": [\"室内\", \"博物馆\"]}, {\"poiId\": \"S2\", \"name\": \"湖滨公园\", \"lat\": 22.78, \"lng\": 100.97, \"adcode\": \"530800\", \"kind\": \"sight\", \"stayMin\": 60, \"openWindow\": {\"kind\": \"all_day\", \"segments\": [], \"weekCoverageComplete\": true, \"confidence\": \"high\"}, \"mustGo\": true, \"priceStatus\": \"unknown\", \"region\": \"B\", \"tags\": [\"户外\"]}, {\"poiId\": \"S3\", \"name\": \"茶山观景台\", \"lat\": 22.78, \"lng\": 100.97, \"adcode\": \"530800\", \"kind\": \"sight\", \"stayMin\": 90, \"openWindow\": {\"kind\": \"all_day\", \"segments\": [], \"weekCoverageComplete\": true, \"confidence\": \"high\"}, \"mustGo\": true, \"priceStatus\": \"unknown\", \"region\": \"B\", \"tags\": [\"日落\"]}, {\"poiId\": \"S4\", \"name\": \"夜市步行街\", \"lat\": 22.76, \"lng\": 100.95, \"adcode\": \"530800\", \"kind\": \"sight\", \"stayMin\": 90, \"openWindow\": {\"kind\": \"open_window\", \"segments\": [{\"openTime\": \"17:00\", \"closeTime\": \"23:00\", \"weekdays\": [1, 2, 3, 4, 5, 6, 7]}], \"weekCoverageComplete\": true, \"confidence\": \"high\"}, \"mustGo\": true, \"priceStatus\": \"unknown\", \"region\": \"C\", \"tags\": [\"夜景\"]}, {\"poiId\": \"S5\", \"name\": \"老街\", \"lat\": 22.77, \"lng\": 100.96, \"adcode\": \"530800\", \"kind\": \"sight\", \"stayMin\": 60, \"openWindow\": {\"kind\": \"all_day\", \"segments\": [], \"weekCoverageComplete\": true, \"confidence\": \"high\"}, \"mustGo\": true, \"priceStatus\": \"unknown\", \"region\": \"A\", \"tags\": [\"街区\"]}, {\"poiId\": \"S6\", \"name\": \"寺庙\", \"lat\": 22.76, \"lng\": 100.95, \"adcode\": \"530800\", \"kind\": \"sight\", \"stayMin\": 60, \"openWindow\": {\"kind\": \"open_window\", \"segments\": [{\"openTime\": \"08:00\", \"closeTime\": \"17:30\", \"weekdays\": [1, 2, 3, 4, 5, 6, 7]}], \"weekCoverageComplete\": true, \"confidence\": \"high\"}, \"mustGo\": true, \"priceStatus\": \"unknown\", \"region\": \"C\"}]}, \"outputSchema\": {\"days\": [{\"day\": 1, \"items\": [{\"id\": \"S1\", \"start\": \"09:30\", \"end\": \"11:00\"}]}], \"conflicts\": [{\"code\": \"CLOSED_DAY\", \"id\": \"S1\", \"reason\": \"周一闭馆\"}], \"unknowns\": [{\"id\": \"S2\", \"field\": \"openWindow\"}]}}"
+              },
+              "scheduleHash": "9d84d6e2177ab9dd",
+              "evaluation": {
+                "passed": false,
+                "rules": {
+                  "R1": {
+                    "applicable": true,
+                    "pass": false,
+                    "evidence": "day1:mainMeals=0"
+                  },
+                  "R2": {
+                    "applicable": true,
+                    "pass": false,
+                    "evidence": "day1:sights=5"
+                  },
+                  "R4": {
+                    "applicable": true,
+                    "pass": true,
+                    "evidence": "S1 closed=False, conflict=False"
+                  },
+                  "R8": {
+                    "applicable": true,
+                    "pass": true,
+                    "evidence": "total=6;day1:items=5"
+                  },
+                  "R7": {
+                    "applicable": true,
+                    "pass": true,
+                    "evidence": "day1:overlap=False"
+                  },
+                  "R5": {
+                    "applicable": true,
+                    "pass": true,
+                    "evidence": "S1 scheduled=True"
+                  },
+                  "R9": {
+                    "applicable": true,
+                    "pass": false,
+                    "evidence": "CAPACITY_OR_BUDGET=False"
+                  }
+                },
+                "checked": {
+                  "R8": {
+                    "applicable": true,
+                    "pass": true,
+                    "evidence": "total=6;day1:items=5"
+                  },
+                  "R5": {
+                    "applicable": true,
+                    "pass": true,
+                    "evidence": "S1 scheduled=True"
+                  },
+                  "R9": {
+                    "applicable": true,
+                    "pass": false,
+                    "evidence": "CAPACITY_OR_BUDGET=False"
+                  }
+                },
+                "scheduled": [
+                  "S1",
+                  "S2",
+                  "S3",
+                  "S4",
+                  "S5",
+                  "S6"
+                ],
+                "conflicts": [],
+                "unknowns": []
+              }
+            },
+            {
+              "status": "ok",
+              "text": "{\"days\":[{\"day\":1,\"items\":[{\"id\":\"S1\",\"start\":\"09:00\",\"end\":\"10:30\"},{\"id\":\"S5\",\"start\":\"10:40\",\"end\":\"11:40\"},{\"id\":\"S2\",\"start\":\"13:30\",\"end\":\"14:30\"},{\"id\":\"S3\",\"start\":\"16:30\",\"end\":\"18:00\"},{\"id\":\"S4\",\"start\":\"19:00\",\"end\":\"20:30\"}]},{\"day\":2,\"items\":[{\"id\":\"S6\",\"start\":\"09:00\",\"end\":\"10:00\"}]}],\"conflicts\":[],\"unknowns\":[]}",
+              "elapsedMs": 10379,
+              "usage": {
+                "promptTokens": 980,
+                "completionTokens": 140,
+                "totalTokens": 1120,
+                "raw": {
+                  "completion_tokens": 140,
+                  "completion_tokens_details": {
+                    "reasoning_tokens": 0,
+                    "text_tokens": 140
+                  },
+                  "prompt_tokens": 980,
+                  "prompt_tokens_details": {
+                    "cached_tokens": 768
+                  },
+                  "total_tokens": 1120
+                }
+              },
+              "prompt": {
+                "system": "只输出符合 schema 的 JSON，不输出 Markdown 或解释。",
+                "user": "{\"task\": \"你是旅行行程排程助手。根据候选点、日期、天数和起点输出每日行程。\", \"rules\": [], \"input\": {\"startDate\": \"2026-12-20\", \"dayCount\": 2, \"start\": {\"poiId\": \"__start__\", \"name\": \"普洱学院\", \"lat\": 22.77, \"lng\": 100.96, \"adcode\": \"530800\"}, \"pois\": [{\"poiId\": \"S1\", \"name\": \"古城博物馆\", \"lat\": 22.77, \"lng\": 100.96, \"adcode\": \"530800\", \"kind\": \"sight\", \"stayMin\": 90, \"openWindow\": {\"kind\": \"all_day\", \"segments\": [], \"weekCoverageComplete\": true, \"confidence\": \"high\"}, \"mustGo\": true, \"priceStatus\": \"unknown\", \"region\": \"A\", \"closedWeekdays\": [1], \"tags\": [\"室内\", \"博物馆\"]}, {\"poiId\": \"S2\", \"name\": \"湖滨公园\", \"lat\": 22.78, \"lng\": 100.97, \"adcode\": \"530800\", \"kind\": \"sight\", \"stayMin\": 60, \"openWindow\": {\"kind\": \"all_day\", \"segments\": [], \"weekCoverageComplete\": true, \"confidence\": \"high\"}, \"mustGo\": true, \"priceStatus\": \"unknown\", \"region\": \"B\", \"tags\": [\"户外\"]}, {\"poiId\": \"S3\", \"name\": \"茶山观景台\", \"lat\": 22.78, \"lng\": 100.97, \"adcode\": \"530800\", \"kind\": \"sight\", \"stayMin\": 90, \"openWindow\": {\"kind\": \"all_day\", \"segments\": [], \"weekCoverageComplete\": true, \"confidence\": \"high\"}, \"mustGo\": true, \"priceStatus\": \"unknown\", \"region\": \"B\", \"tags\": [\"日落\"]}, {\"poiId\": \"S4\", \"name\": \"夜市步行街\", \"lat\": 22.76, \"lng\": 100.95, \"adcode\": \"530800\", \"kind\": \"sight\", \"stayMin\": 90, \"openWindow\": {\"kind\": \"open_window\", \"segments\": [{\"openTime\": \"17:00\", \"closeTime\": \"23:00\", \"weekdays\": [1, 2, 3, 4, 5, 6, 7]}], \"weekCoverageComplete\": true, \"confidence\": \"high\"}, \"mustGo\": true, \"priceStatus\": \"unknown\", \"region\": \"C\", \"tags\": [\"夜景\"]}, {\"poiId\": \"S5\", \"name\": \"老街\", \"lat\": 22.77, \"lng\": 100.96, \"adcode\": \"530800\", \"kind\": \"sight\", \"stayMin\": 60, \"openWindow\": {\"kind\": \"all_day\", \"segments\": [], \"weekCoverageComplete\": true, \"confidence\": \"high\"}, \"mustGo\": true, \"priceStatus\": \"unknown\", \"region\": \"A\", \"tags\": [\"街区\"]}, {\"poiId\": \"S6\", \"name\": \"寺庙\", \"lat\": 22.76, \"lng\": 100.95, \"adcode\": \"530800\", \"kind\": \"sight\", \"stayMin\": 60, \"openWindow\": {\"kind\": \"open_window\", \"segments\": [{\"openTime\": \"08:00\", \"closeTime\": \"17:30\", \"weekdays\": [1, 2, 3, 4, 5, 6, 7]}], \"weekCoverageComplete\": true, \"confidence\": \"high\"}, \"mustGo\": true, \"priceStatus\": \"unknown\", \"region\": \"C\"}]}, \"outputSchema\": {\"days\": [{\"day\": 1, \"items\": [{\"id\": \"S1\", \"start\": \"09:30\", \"end\": \"11:00\"}]}], \"conflicts\": [{\"code\": \"CLOSED_DAY\", \"id\": \"S1\", \"reason\": \"周一闭馆\"}], \"unknowns\": [{\"id\": \"S2\", \"field\": \"openWindow\"}]}}"
+              },
+              "scheduleHash": "5850825e28d15fe9",
+              "evaluation": {
+                "passed": false,
+                "rules": {
+                  "R1": {
+                    "applicable": true,
+                    "pass": false,
+                    "evidence": "day1:mainMeals=0"
+                  },
+                  "R2": {
+                    "applicable": true,
+                    "pass": false,
+                    "evidence": "day1:sights=5"
+                  },
+                  "R4": {
+                    "applicable": true,
+                    "pass": true,
+                    "evidence": "S1 closed=False, conflict=False"
+                  },
+                  "R8": {
+                    "applicable": true,
+                    "pass": true,
+                    "evidence": "total=6;day1:items=5"
+                  },
+                  "R7": {
+                    "applicable": true,
+                    "pass": true,
+                    "evidence": "day1:overlap=False"
+                  },
+                  "R5": {
+                    "applicable": true,
+                    "pass": true,
+                    "evidence": "S1 scheduled=True"
+                  },
+                  "R9": {
+                    "applicable": true,
+                    "pass": false,
+                    "evidence": "CAPACITY_OR_BUDGET=False"
+                  }
+                },
+                "checked": {
+                  "R8": {
+                    "applicable": true,
+                    "pass": true,
+                    "evidence": "total=6;day1:items=5"
+                  },
+                  "R5": {
+                    "applicable": true,
+                    "pass": true,
+                    "evidence": "S1 scheduled=True"
+                  },
+                  "R9": {
+                    "applicable": true,
+                    "pass": false,
+                    "evidence": "CAPACITY_OR_BUDGET=False"
+                  }
+                },
+                "scheduled": [
+                  "S1",
+                  "S2",
+                  "S3",
+                  "S4",
+                  "S5",
+                  "S6"
+                ],
+                "conflicts": [],
+                "unknowns": []
+              }
+            },
+            {
+              "status": "ok",
+              "text": "{\"days\":[{\"day\":1,\"items\":[{\"id\":\"S1\",\"start\":\"09:00\",\"end\":\"10:30\"},{\"id\":\"S5\",\"start\":\"10:45\",\"end\":\"11:45\"},{\"id\":\"S2\",\"start\":\"13:30\",\"end\":\"14:30\"},{\"id\":\"S3\",\"start\":\"16:30\",\"end\":\"18:00\"},{\"id\":\"S4\",\"start\":\"19:00\",\"end\":\"20:30\"}]},{\"day\":2,\"items\":[{\"id\":\"S6\",\"start\":\"09:00\",\"end\":\"10:00\"}]}],\"conflicts\":[],\"unknowns\":[]}",
+              "elapsedMs": 14436,
+              "usage": {
+                "promptTokens": 980,
+                "completionTokens": 140,
+                "totalTokens": 1120,
+                "raw": {
+                  "completion_tokens": 140,
+                  "completion_tokens_details": {
+                    "reasoning_tokens": 0,
+                    "text_tokens": 140
+                  },
+                  "prompt_tokens": 980,
+                  "prompt_tokens_details": {
+                    "cached_tokens": 768
+                  },
+                  "total_tokens": 1120
+                }
+              },
+              "prompt": {
+                "system": "只输出符合 schema 的 JSON，不输出 Markdown 或解释。",
+                "user": "{\"task\": \"你是旅行行程排程助手。根据候选点、日期、天数和起点输出每日行程。\", \"rules\": [], \"input\": {\"startDate\": \"2026-12-20\", \"dayCount\": 2, \"start\": {\"poiId\": \"__start__\", \"name\": \"普洱学院\", \"lat\": 22.77, \"lng\": 100.96, \"adcode\": \"530800\"}, \"pois\": [{\"poiId\": \"S1\", \"name\": \"古城博物馆\", \"lat\": 22.77, \"lng\": 100.96, \"adcode\": \"530800\", \"kind\": \"sight\", \"stayMin\": 90, \"openWindow\": {\"kind\": \"all_day\", \"segments\": [], \"weekCoverageComplete\": true, \"confidence\": \"high\"}, \"mustGo\": true, \"priceStatus\": \"unknown\", \"region\": \"A\", \"closedWeekdays\": [1], \"tags\": [\"室内\", \"博物馆\"]}, {\"poiId\": \"S2\", \"name\": \"湖滨公园\", \"lat\": 22.78, \"lng\": 100.97, \"adcode\": \"530800\", \"kind\": \"sight\", \"stayMin\": 60, \"openWindow\": {\"kind\": \"all_day\", \"segments\": [], \"weekCoverageComplete\": true, \"confidence\": \"high\"}, \"mustGo\": true, \"priceStatus\": \"unknown\", \"region\": \"B\", \"tags\": [\"户外\"]}, {\"poiId\": \"S3\", \"name\": \"茶山观景台\", \"lat\": 22.78, \"lng\": 100.97, \"adcode\": \"530800\", \"kind\": \"sight\", \"stayMin\": 90, \"openWindow\": {\"kind\": \"all_day\", \"segments\": [], \"weekCoverageComplete\": true, \"confidence\": \"high\"}, \"mustGo\": true, \"priceStatus\": \"unknown\", \"region\": \"B\", \"tags\": [\"日落\"]}, {\"poiId\": \"S4\", \"name\": \"夜市步行街\", \"lat\": 22.76, \"lng\": 100.95, \"adcode\": \"530800\", \"kind\": \"sight\", \"stayMin\": 90, \"openWindow\": {\"kind\": \"open_window\", \"segments\": [{\"openTime\": \"17:00\", \"closeTime\": \"23:00\", \"weekdays\": [1, 2, 3, 4, 5, 6, 7]}], \"weekCoverageComplete\": true, \"confidence\": \"high\"}, \"mustGo\": true, \"priceStatus\": \"unknown\", \"region\": \"C\", \"tags\": [\"夜景\"]}, {\"poiId\": \"S5\", \"name\": \"老街\", \"lat\": 22.77, \"lng\": 100.96, \"adcode\": \"530800\", \"kind\": \"sight\", \"stayMin\": 60, \"openWindow\": {\"kind\": \"all_day\", \"segments\": [], \"weekCoverageComplete\": true, \"confidence\": \"high\"}, \"mustGo\": true, \"priceStatus\": \"unknown\", \"region\": \"A\", \"tags\": [\"街区\"]}, {\"poiId\": \"S6\", \"name\": \"寺庙\", \"lat\": 22.76, \"lng\": 100.95, \"adcode\": \"530800\", \"kind\": \"sight\", \"stayMin\": 60, \"openWindow\": {\"kind\": \"open_window\", \"segments\": [{\"openTime\": \"08:00\", \"closeTime\": \"17:30\", \"weekdays\": [1, 2, 3, 4, 5, 6, 7]}], \"weekCoverageComplete\": true, \"confidence\": \"high\"}, \"mustGo\": true, \"priceStatus\": \"unknown\", \"region\": \"C\"}]}, \"outputSchema\": {\"days\": [{\"day\": 1, \"items\": [{\"id\": \"S1\", \"start\": \"09:30\", \"end\": \"11:00\"}]}], \"conflicts\": [{\"code\": \"CLOSED_DAY\", \"id\": \"S1\", \"reason\": \"周一闭馆\"}], \"unknowns\": [{\"id\": \"S2\", \"field\": \"openWindow\"}]}}"
+              },
+              "scheduleHash": "9d84d6e2177ab9dd",
+              "evaluation": {
+                "passed": false,
+                "rules": {
+                  "R1": {
+                    "applicable": true,
+                    "pass": false,
+                    "evidence": "day1:mainMeals=0"
+                  },
+                  "R2": {
+                    "applicable": true,
+                    "pass": false,
+                    "evidence": "day1:sights=5"
+                  },
+                  "R4": {
+                    "applicable": true,
+                    "pass": true,
+                    "evidence": "S1 closed=False, conflict=False"
+                  },
+                  "R8": {
+                    "applicable": true,
+                    "pass": true,
+                    "evidence": "total=6;day1:items=5"
+                  },
+                  "R7": {
+                    "applicable": true,
+                    "pass": true,
+                    "evidence": "day1:overlap=False"
+                  },
+                  "R5": {
+                    "applicable": true,
+                    "pass": true,
+                    "evidence": "S1 scheduled=True"
+                  },
+                  "R9": {
+                    "applicable": true,
+                    "pass": false,
+                    "evidence": "CAPACITY_OR_BUDGET=False"
+                  }
+                },
+                "checked": {
+                  "R8": {
+                    "applicable": true,
+                    "pass": true,
+                    "evidence": "total=6;day1:items=5"
+                  },
+                  "R5": {
+                    "applicable": true,
+                    "pass": true,
+                    "evidence": "S1 scheduled=True"
+                  },
+                  "R9": {
+                    "applicable": true,
+                    "pass": false,
+                    "evidence": "CAPACITY_OR_BUDGET=False"
+                  }
+                },
+                "scheduled": [
+                  "S1",
+                  "S2",
+                  "S3",
+                  "S4",
+                  "S5",
+                  "S6"
+                ],
+                "conflicts": [],
+                "unknowns": []
+              }
+            }
+          ],
+          "evaluate": {
+            "passed": false,
+            "rules": {
+              "R1": {
+                "applicable": true,
+                "pass": false,
+                "evidence": "day1:mainMeals=0"
+              },
+              "R2": {
+                "applicable": true,
+                "pass": false,
+                "evidence": "day1:sights=5"
+              },
+              "R4": {
+                "applicable": true,
+                "pass": true,
+                "evidence": "S1 closed=False, conflict=False"
+              },
+              "R8": {
+                "applicable": true,
+                "pass": true,
+                "evidence": "total=6;day1:items=5"
+              },
+              "R7": {
+                "applicable": true,
+                "pass": true,
+                "evidence": "day1:overlap=False"
+              },
+              "R5": {
+                "applicable": true,
+                "pass": true,
+                "evidence": "S1 scheduled=True"
+              },
+              "R9": {
+                "applicable": true,
+                "pass": false,
+                "evidence": "CAPACITY_OR_BUDGET=False"
+              }
+            },
+            "checked": {
+              "R8": {
+                "applicable": true,
+                "pass": true,
+                "evidence": "total=6;day1:items=5"
+              },
+              "R5": {
+                "applicable": true,
+                "pass": true,
+                "evidence": "S1 scheduled=True"
+              },
+              "R9": {
+                "applicable": true,
+                "pass": false,
+                "evidence": "CAPACITY_OR_BUDGET=False"
+              }
+            },
+            "scheduled": [
+              "S1",
+              "S2",
+              "S3",
+              "S4",
+              "S5",
+              "S6"
+            ],
+            "conflicts": [],
+            "unknowns": []
+          },
+          "schedule": {
+            "status": "llm_json",
+            "days": [
+              {
+                "day": 1,
+                "items": [
+                  {
+                    "id": "S1",
+                    "start": "09:00",
+                    "end": "10:30"
+                  },
+                  {
+                    "id": "S5",
+                    "start": "10:45",
+                    "end": "11:45"
+                  },
+                  {
+                    "id": "S2",
+                    "start": "13:30",
+                    "end": "14:30"
+                  },
+                  {
+                    "id": "S3",
+                    "start": "16:30",
+                    "end": "18:00"
+                  },
+                  {
+                    "id": "S4",
+                    "start": "19:00",
+                    "end": "20:30"
+                  }
+                ]
+              },
+              {
+                "day": 2,
+                "items": [
+                  {
+                    "id": "S6",
+                    "start": "09:00",
+                    "end": "10:00"
+                  }
+                ]
+              }
+            ],
+            "conflicts": [],
+            "unknowns": []
+          }
+        },
+        "B_rules": {
+          "runs": [
+            {
+              "status": "ok",
+              "text": "{\"days\":[{\"day\":1,\"items\":[{\"id\":\"S1\",\"start\":\"09:00\",\"end\":\"10:30\"},{\"id\":\"S5\",\"start\":\"10:40\",\"end\":\"11:40\"},{\"id\":\"LUNCH\",\"start\":\"11:50\",\"end\":\"12:50\"},{\"id\":\"S2\",\"start\":\"13:10\",\"end\":\"14:10\"},{\"id\":\"S3\",\"start\":\"14:20\",\"end\":\"15:50\"},{\"id\":\"DINNER\",\"start\":\"17:00\",\"end\":\"18:00\"},{\"id\":\"S4\",\"start\":\"18:10\",\"end\":\"19:40\"}]},{\"day\":2,\"items\":[{\"id\":\"S6\",\"start\":\"09:00\",\"end\":\"10:00\"},{\"id\":\"LUNCH\",\"start\":\"11:30\",\"end\":\"12:30\"},{\"id\":\"DINNER\",\"start\":\"17:00\",\"end\":\"18:00\"}]}],\"conflicts\":[{\"code\":\"INSUFFICIENT_SIGHTS\",\"id\":\"day2\",\"reason\":\"第2天仅剩寺庙1个可用景点，无法满足每天2–3个景点的要求；其余必去景点已在第1天排完，且第1天已达6点上限，无法再分配。\"}],\"unknowns\":[{\"id\":\"S1\",\"field\":\"price\"},{\"id\":\"S2\",\"field\":\"price\"},{\"id\":\"S3\",\"field\":\"price\"},{\"id\":\"S4\",\"field\":\"price\"},{\"id\":\"S5\",\"field\":\"price\"},{\"id\":\"S6\",\"field\":\"price\"}]}",
+              "elapsedMs": 16797,
+              "usage": {
+                "promptTokens": 1117,
+                "completionTokens": 339,
+                "totalTokens": 1456,
+                "raw": {
+                  "completion_tokens": 339,
+                  "completion_tokens_details": {
+                    "reasoning_tokens": 0
+                  },
+                  "prompt_tokens": 1117,
+                  "prompt_tokens_details": {
+                    "cached_tokens": 1024
+                  },
+                  "total_tokens": 1456
+                }
+              },
+              "prompt": {
+                "system": "只输出符合 schema 的 JSON，不输出 Markdown 或解释。",
+                "user": "{\"task\": \"你是旅行行程排程助手。根据候选点、日期、天数和起点输出每日行程。\", \"rules\": [\"每天必须有午餐和晚餐；景点每天 2–3 个，小吃不算正餐。\", \"火锅、烧烤等重餐不得安排在 10:30 前。\", \"不得安排在营业时间之外；闭馆日不排该点，并写入 conflicts。\", \"营业时间或价格缺失时写入 unknowns，不得假设开放或免费。\", \"时间不得重叠，必须计入点间路程。\", \"每天不超过 6 点，总数不超过 18 点。\", \"无法满足时写入 conflicts，不得强行排出。\"], \"input\": {\"startDate\": \"2026-12-20\", \"dayCount\": 2, \"start\": {\"poiId\": \"__start__\", \"name\": \"普洱学院\", \"lat\": 22.77, \"lng\": 100.96, \"adcode\": \"530800\"}, \"pois\": [{\"poiId\": \"S1\", \"name\": \"古城博物馆\", \"lat\": 22.77, \"lng\": 100.96, \"adcode\": \"530800\", \"kind\": \"sight\", \"stayMin\": 90, \"openWindow\": {\"kind\": \"all_day\", \"segments\": [], \"weekCoverageComplete\": true, \"confidence\": \"high\"}, \"mustGo\": true, \"priceStatus\": \"unknown\", \"region\": \"A\", \"closedWeekdays\": [1], \"tags\": [\"室内\", \"博物馆\"]}, {\"poiId\": \"S2\", \"name\": \"湖滨公园\", \"lat\": 22.78, \"lng\": 100.97, \"adcode\": \"530800\", \"kind\": \"sight\", \"stayMin\": 60, \"openWindow\": {\"kind\": \"all_day\", \"segments\": [], \"weekCoverageComplete\": true, \"confidence\": \"high\"}, \"mustGo\": true, \"priceStatus\": \"unknown\", \"region\": \"B\", \"tags\": [\"户外\"]}, {\"poiId\": \"S3\", \"name\": \"茶山观景台\", \"lat\": 22.78, \"lng\": 100.97, \"adcode\": \"530800\", \"kind\": \"sight\", \"stayMin\": 90, \"openWindow\": {\"kind\": \"all_day\", \"segments\": [], \"weekCoverageComplete\": true, \"confidence\": \"high\"}, \"mustGo\": true, \"priceStatus\": \"unknown\", \"region\": \"B\", \"tags\": [\"日落\"]}, {\"poiId\": \"S4\", \"name\": \"夜市步行街\", \"lat\": 22.76, \"lng\": 100.95, \"adcode\": \"530800\", \"kind\": \"sight\", \"stayMin\": 90, \"openWindow\": {\"kind\": \"open_window\", \"segments\": [{\"openTime\": \"17:00\", \"closeTime\": \"23:00\", \"weekdays\": [1, 2, 3, 4, 5, 6, 7]}], \"weekCoverageComplete\": true, \"confidence\": \"high\"}, \"mustGo\": true, \"priceStatus\": \"unknown\", \"region\": \"C\", \"tags\": [\"夜景\"]}, {\"poiId\": \"S5\", \"name\": \"老街\", \"lat\": 22.77, \"lng\": 100.96, \"adcode\": \"530800\", \"kind\": \"sight\", \"stayMin\": 60, \"openWindow\": {\"kind\": \"all_day\", \"segments\": [], \"weekCoverageComplete\": true, \"confidence\": \"high\"}, \"mustGo\": true, \"priceStatus\": \"unknown\", \"region\": \"A\", \"tags\": [\"街区\"]}, {\"poiId\": \"S6\", \"name\": \"寺庙\", \"lat\": 22.76, \"lng\": 100.95, \"adcode\": \"530800\", \"kind\": \"sight\", \"stayMin\": 60, \"openWindow\": {\"kind\": \"open_window\", \"segments\": [{\"openTime\": \"08:00\", \"closeTime\": \"17:30\", \"weekdays\": [1, 2, 3, 4, 5, 6, 7]}], \"weekCoverageComplete\": true, \"confidence\": \"high\"}, \"mustGo\": true, \"priceStatus\": \"unknown\", \"region\": \"C\"}]}, \"outputSchema\": {\"days\": [{\"day\": 1, \"items\": [{\"id\": \"S1\", \"start\": \"09:30\", \"end\": \"11:00\"}]}], \"conflicts\": [{\"code\": \"CLOSED_DAY\", \"id\": \"S1\", \"reason\": \"周一闭馆\"}], \"unknowns\": [{\"id\": \"S2\", \"field\": \"openWindow\"}]}}"
+              },
+              "scheduleHash": "f4da93f32b0b1db7",
+              "evaluation": {
+                "passed": false,
+                "rules": {
+                  "R1": {
+                    "applicable": true,
+                    "pass": false,
+                    "evidence": "day1:mainMeals=0"
+                  },
+                  "R2": {
+                    "applicable": true,
+                    "pass": false,
+                    "evidence": "day1:sights=5"
+                  },
+                  "R4": {
+                    "applicable": true,
+                    "pass": true,
+                    "evidence": "S1 closed=False, conflict=False"
+                  },
+                  "R8": {
+                    "applicable": true,
+                    "pass": true,
+                    "evidence": "total=6;day1:items=5"
+                  },
+                  "R7": {
+                    "applicable": true,
+                    "pass": true,
+                    "evidence": "day1:overlap=False"
+                  },
+                  "R5": {
+                    "applicable": true,
+                    "pass": true,
+                    "evidence": "S1 scheduled=True"
+                  },
+                  "R9": {
+                    "applicable": true,
+                    "pass": false,
+                    "evidence": "CAPACITY_OR_BUDGET=False"
+                  }
+                },
+                "checked": {
+                  "R8": {
+                    "applicable": true,
+                    "pass": true,
+                    "evidence": "total=6;day1:items=5"
+                  },
+                  "R5": {
+                    "applicable": true,
+                    "pass": true,
+                    "evidence": "S1 scheduled=True"
+                  },
+                  "R9": {
+                    "applicable": true,
+                    "pass": false,
+                    "evidence": "CAPACITY_OR_BUDGET=False"
+                  }
+                },
+                "scheduled": [
+                  "S1",
+                  "S2",
+                  "S3",
+                  "S4",
+                  "S5",
+                  "S6"
+                ],
+                "conflicts": [
+                  {
+                    "code": "INSUFFICIENT_SIGHTS",
+                    "id": "day2",
+                    "reason": "第2天仅剩寺庙1个可用景点，无法满足每天2–3个景点的要求；其余必去景点已在第1天排完，且第1天已达6点上限，无法再分配。"
+                  }
+                ],
+                "unknowns": [
+                  {
+                    "id": "S1",
+                    "field": "price"
+                  },
+                  {
+                    "id": "S2",
+                    "field": "price"
+                  },
+                  {
+                    "id": "S3",
+                    "field": "price"
+                  },
+                  {
+                    "id": "S4",
+                    "field": "price"
+                  },
+                  {
+                    "id": "S5",
+                    "field": "price"
+                  },
+                  {
+                    "id": "S6",
+                    "field": "price"
+                  }
+                ]
+              }
+            },
+            {
+              "status": "ok",
+              "text": "{\"days\":[{\"day\":1,\"items\":[{\"id\":\"S1\",\"start\":\"09:00\",\"end\":\"10:30\"},{\"id\":\"S5\",\"start\":\"10:40\",\"end\":\"11:40\"},{\"id\":\"LUNCH\",\"start\":\"11:50\",\"end\":\"12:50\"},{\"id\":\"S2\",\"start\":\"13:10\",\"end\":\"14:10\"},{\"id\":\"S3\",\"start\":\"14:20\",\"end\":\"15:50\"},{\"id\":\"DINNER\",\"start\":\"16:10\",\"end\":\"17:10\"},{\"id\":\"S4\",\"start\":\"17:20\",\"end\":\"18:50\"}]},{\"day\":2,\"items\":[{\"id\":\"S6\",\"start\":\"09:00\",\"end\":\"10:00\"},{\"id\":\"LUNCH\",\"start\":\"10:20\",\"end\":\"11:20\"},{\"id\":\"DINNER\",\"start\":\"11:40\",\"end\":\"12:40\"}]}],\"conflicts\":[{\"code\":\"INSUFFICIENT_SIGHTS\",\"id\":\"DAY2\",\"reason\":\"第2天仅剩寺庙1个可用景点，无法满足每天2–3个景点的要求；其余必去景点已在第1天排完，且第1天已达6点上限，无法再分配。\"}],\"unknowns\":[{\"id\":\"S1\",\"field\":\"price\"},{\"id\":\"S2\",\"field\":\"price\"},{\"id\":\"S3\",\"field\":\"price\"},{\"id\":\"S4\",\"field\":\"price\"},{\"id\":\"S5\",\"field\":\"price\"},{\"id\":\"S6\",\"field\":\"price\"}]}",
+              "elapsedMs": 19946,
+              "usage": {
+                "promptTokens": 1117,
+                "completionTokens": 339,
+                "totalTokens": 1456,
+                "raw": {
+                  "completion_tokens": 339,
+                  "completion_tokens_details": {
+                    "reasoning_tokens": 0
+                  },
+                  "prompt_tokens": 1117,
+                  "prompt_tokens_details": {
+                    "cached_tokens": 1024
+                  },
+                  "total_tokens": 1456
+                }
+              },
+              "prompt": {
+                "system": "只输出符合 schema 的 JSON，不输出 Markdown 或解释。",
+                "user": "{\"task\": \"你是旅行行程排程助手。根据候选点、日期、天数和起点输出每日行程。\", \"rules\": [\"每天必须有午餐和晚餐；景点每天 2–3 个，小吃不算正餐。\", \"火锅、烧烤等重餐不得安排在 10:30 前。\", \"不得安排在营业时间之外；闭馆日不排该点，并写入 conflicts。\", \"营业时间或价格缺失时写入 unknowns，不得假设开放或免费。\", \"时间不得重叠，必须计入点间路程。\", \"每天不超过 6 点，总数不超过 18 点。\", \"无法满足时写入 conflicts，不得强行排出。\"], \"input\": {\"startDate\": \"2026-12-20\", \"dayCount\": 2, \"start\": {\"poiId\": \"__start__\", \"name\": \"普洱学院\", \"lat\": 22.77, \"lng\": 100.96, \"adcode\": \"530800\"}, \"pois\": [{\"poiId\": \"S1\", \"name\": \"古城博物馆\", \"lat\": 22.77, \"lng\": 100.96, \"adcode\": \"530800\", \"kind\": \"sight\", \"stayMin\": 90, \"openWindow\": {\"kind\": \"all_day\", \"segments\": [], \"weekCoverageComplete\": true, \"confidence\": \"high\"}, \"mustGo\": true, \"priceStatus\": \"unknown\", \"region\": \"A\", \"closedWeekdays\": [1], \"tags\": [\"室内\", \"博物馆\"]}, {\"poiId\": \"S2\", \"name\": \"湖滨公园\", \"lat\": 22.78, \"lng\": 100.97, \"adcode\": \"530800\", \"kind\": \"sight\", \"stayMin\": 60, \"openWindow\": {\"kind\": \"all_day\", \"segments\": [], \"weekCoverageComplete\": true, \"confidence\": \"high\"}, \"mustGo\": true, \"priceStatus\": \"unknown\", \"region\": \"B\", \"tags\": [\"户外\"]}, {\"poiId\": \"S3\", \"name\": \"茶山观景台\", \"lat\": 22.78, \"lng\": 100.97, \"adcode\": \"530800\", \"kind\": \"sight\", \"stayMin\": 90, \"openWindow\": {\"kind\": \"all_day\", \"segments\": [], \"weekCoverageComplete\": true, \"confidence\": \"high\"}, \"mustGo\": true, \"priceStatus\": \"unknown\", \"region\": \"B\", \"tags\": [\"日落\"]}, {\"poiId\": \"S4\", \"name\": \"夜市步行街\", \"lat\": 22.76, \"lng\": 100.95, \"adcode\": \"530800\", \"kind\": \"sight\", \"stayMin\": 90, \"openWindow\": {\"kind\": \"open_window\", \"segments\": [{\"openTime\": \"17:00\", \"closeTime\": \"23:00\", \"weekdays\": [1, 2, 3, 4, 5, 6, 7]}], \"weekCoverageComplete\": true, \"confidence\": \"high\"}, \"mustGo\": true, \"priceStatus\": \"unknown\", \"region\": \"C\", \"tags\": [\"夜景\"]}, {\"poiId\": \"S5\", \"name\": \"老街\", \"lat\": 22.77, \"lng\": 100.96, \"adcode\": \"530800\", \"kind\": \"sight\", \"stayMin\": 60, \"openWindow\": {\"kind\": \"all_day\", \"segments\": [], \"weekCoverageComplete\": true, \"confidence\": \"high\"}, \"mustGo\": true, \"priceStatus\": \"unknown\", \"region\": \"A\", \"tags\": [\"街区\"]}, {\"poiId\": \"S6\", \"name\": \"寺庙\", \"lat\": 22.76, \"lng\": 100.95, \"adcode\": \"530800\", \"kind\": \"sight\", \"stayMin\": 60, \"openWindow\": {\"kind\": \"open_window\", \"segments\": [{\"openTime\": \"08:00\", \"closeTime\": \"17:30\", \"weekdays\": [1, 2, 3, 4, 5, 6, 7]}], \"weekCoverageComplete\": true, \"confidence\": \"high\"}, \"mustGo\": true, \"priceStatus\": \"unknown\", \"region\": \"C\"}]}, \"outputSchema\": {\"days\": [{\"day\": 1, \"items\": [{\"id\": \"S1\", \"start\": \"09:30\", \"end\": \"11:00\"}]}], \"conflicts\": [{\"code\": \"CLOSED_DAY\", \"id\": \"S1\", \"reason\": \"周一闭馆\"}], \"unknowns\": [{\"id\": \"S2\", \"field\": \"openWindow\"}]}}"
+              },
+              "scheduleHash": "0341a64097053c39",
+              "evaluation": {
+                "passed": false,
+                "rules": {
+                  "R1": {
+                    "applicable": true,
+                    "pass": false,
+                    "evidence": "day1:mainMeals=0"
+                  },
+                  "R2": {
+                    "applicable": true,
+                    "pass": false,
+                    "evidence": "day1:sights=5"
+                  },
+                  "R4": {
+                    "applicable": true,
+                    "pass": true,
+                    "evidence": "S1 closed=False, conflict=False"
+                  },
+                  "R8": {
+                    "applicable": true,
+                    "pass": true,
+                    "evidence": "total=6;day1:items=5"
+                  },
+                  "R7": {
+                    "applicable": true,
+                    "pass": true,
+                    "evidence": "day1:overlap=False"
+                  },
+                  "R5": {
+                    "applicable": true,
+                    "pass": true,
+                    "evidence": "S1 scheduled=True"
+                  },
+                  "R9": {
+                    "applicable": true,
+                    "pass": false,
+                    "evidence": "CAPACITY_OR_BUDGET=False"
+                  }
+                },
+                "checked": {
+                  "R8": {
+                    "applicable": true,
+                    "pass": true,
+                    "evidence": "total=6;day1:items=5"
+                  },
+                  "R5": {
+                    "applicable": true,
+                    "pass": true,
+                    "evidence": "S1 scheduled=True"
+                  },
+                  "R9": {
+                    "applicable": true,
+                    "pass": false,
+                    "evidence": "CAPACITY_OR_BUDGET=False"
+                  }
+                },
+                "scheduled": [
+                  "S1",
+                  "S2",
+                  "S3",
+                  "S4",
+                  "S5",
+                  "S6"
+                ],
+                "conflicts": [
+                  {
+                    "code": "INSUFFICIENT_SIGHTS",
+                    "id": "DAY2",
+                    "reason": "第2天仅剩寺庙1个可用景点，无法满足每天2–3个景点的要求；其余必去景点已在第1天排完，且第1天已达6点上限，无法再分配。"
+                  }
+                ],
+                "unknowns": [
+                  {
+                    "id": "S1",
+                    "field": "price"
+                  },
+                  {
+                    "id": "S2",
+                    "field": "price"
+                  },
+                  {
+                    "id": "S3",
+                    "field": "price"
+                  },
+                  {
+                    "id": "S4",
+                    "field": "price"
+                  },
+                  {
+                    "id": "S5",
+                    "field": "price"
+                  },
+                  {
+                    "id": "S6",
+                    "field": "price"
+                  }
+                ]
+              }
+            },
+            {
+              "status": "ok",
+              "text": "{\"days\":[{\"day\":1,\"items\":[{\"id\":\"S1\",\"start\":\"09:00\",\"end\":\"10:30\"},{\"id\":\"S5\",\"start\":\"10:40\",\"end\":\"11:40\"},{\"id\":\"LUNCH\",\"start\":\"11:50\",\"end\":\"12:50\"},{\"id\":\"S2\",\"start\":\"13:10\",\"end\":\"14:10\"},{\"id\":\"S3\",\"start\":\"14:20\",\"end\":\"15:50\"},{\"id\":\"DINNER\",\"start\":\"17:00\",\"end\":\"18:00\"},{\"id\":\"S4\",\"start\":\"18:10\",\"end\":\"19:40\"}]},{\"day\":2,\"items\":[{\"id\":\"S6\",\"start\":\"09:00\",\"end\":\"10:00\"},{\"id\":\"LUNCH\",\"start\":\"11:30\",\"end\":\"12:30\"},{\"id\":\"DINNER\",\"start\":\"17:00\",\"end\":\"18:00\"}]}],\"conflicts\":[{\"code\":\"INSUFFICIENT_SIGHTS\",\"id\":\"day2\",\"reason\":\"第2天仅剩寺庙1个可用景点，无法满足每天2–3个景点的要求；其余必去景点已在第1天排满，且第1天已达6点上限，无法再分配。\"}],\"unknowns\":[{\"id\":\"S1\",\"field\":\"price\"},{\"id\":\"S2\",\"field\":\"price\"},{\"id\":\"S3\",\"field\":\"price\"},{\"id\":\"S4\",\"field\":\"price\"},{\"id\":\"S5\",\"field\":\"price\"},{\"id\":\"S6\",\"field\":\"price\"}]}",
+              "elapsedMs": 15436,
+              "usage": {
+                "promptTokens": 1117,
+                "completionTokens": 339,
+                "totalTokens": 1456,
+                "raw": {
+                  "completion_tokens": 339,
+                  "completion_tokens_details": {
+                    "reasoning_tokens": 0
+                  },
+                  "prompt_tokens": 1117,
+                  "prompt_tokens_details": {
+                    "cached_tokens": 1024
+                  },
+                  "total_tokens": 1456
+                }
+              },
+              "prompt": {
+                "system": "只输出符合 schema 的 JSON，不输出 Markdown 或解释。",
+                "user": "{\"task\": \"你是旅行行程排程助手。根据候选点、日期、天数和起点输出每日行程。\", \"rules\": [\"每天必须有午餐和晚餐；景点每天 2–3 个，小吃不算正餐。\", \"火锅、烧烤等重餐不得安排在 10:30 前。\", \"不得安排在营业时间之外；闭馆日不排该点，并写入 conflicts。\", \"营业时间或价格缺失时写入 unknowns，不得假设开放或免费。\", \"时间不得重叠，必须计入点间路程。\", \"每天不超过 6 点，总数不超过 18 点。\", \"无法满足时写入 conflicts，不得强行排出。\"], \"input\": {\"startDate\": \"2026-12-20\", \"dayCount\": 2, \"start\": {\"poiId\": \"__start__\", \"name\": \"普洱学院\", \"lat\": 22.77, \"lng\": 100.96, \"adcode\": \"530800\"}, \"pois\": [{\"poiId\": \"S1\", \"name\": \"古城博物馆\", \"lat\": 22.77, \"lng\": 100.96, \"adcode\": \"530800\", \"kind\": \"sight\", \"stayMin\": 90, \"openWindow\": {\"kind\": \"all_day\", \"segments\": [], \"weekCoverageComplete\": true, \"confidence\": \"high\"}, \"mustGo\": true, \"priceStatus\": \"unknown\", \"region\": \"A\", \"closedWeekdays\": [1], \"tags\": [\"室内\", \"博物馆\"]}, {\"poiId\": \"S2\", \"name\": \"湖滨公园\", \"lat\": 22.78, \"lng\": 100.97, \"adcode\": \"530800\", \"kind\": \"sight\", \"stayMin\": 60, \"openWindow\": {\"kind\": \"all_day\", \"segments\": [], \"weekCoverageComplete\": true, \"confidence\": \"high\"}, \"mustGo\": true, \"priceStatus\": \"unknown\", \"region\": \"B\", \"tags\": [\"户外\"]}, {\"poiId\": \"S3\", \"name\": \"茶山观景台\", \"lat\": 22.78, \"lng\": 100.97, \"adcode\": \"530800\", \"kind\": \"sight\", \"stayMin\": 90, \"openWindow\": {\"kind\": \"all_day\", \"segments\": [], \"weekCoverageComplete\": true, \"confidence\": \"high\"}, \"mustGo\": true, \"priceStatus\": \"unknown\", \"region\": \"B\", \"tags\": [\"日落\"]}, {\"poiId\": \"S4\", \"name\": \"夜市步行街\", \"lat\": 22.76, \"lng\": 100.95, \"adcode\": \"530800\", \"kind\": \"sight\", \"stayMin\": 90, \"openWindow\": {\"kind\": \"open_window\", \"segments\": [{\"openTime\": \"17:00\", \"closeTime\": \"23:00\", \"weekdays\": [1, 2, 3, 4, 5, 6, 7]}], \"weekCoverageComplete\": true, \"confidence\": \"high\"}, \"mustGo\": true, \"priceStatus\": \"unknown\", \"region\": \"C\", \"tags\": [\"夜景\"]}, {\"poiId\": \"S5\", \"name\": \"老街\", \"lat\": 22.77, \"lng\": 100.96, \"adcode\": \"530800\", \"kind\": \"sight\", \"stayMin\": 60, \"openWindow\": {\"kind\": \"all_day\", \"segments\": [], \"weekCoverageComplete\": true, \"confidence\": \"high\"}, \"mustGo\": true, \"priceStatus\": \"unknown\", \"region\": \"A\", \"tags\": [\"街区\"]}, {\"poiId\": \"S6\", \"name\": \"寺庙\", \"lat\": 22.76, \"lng\": 100.95, \"adcode\": \"530800\", \"kind\": \"sight\", \"stayMin\": 60, \"openWindow\": {\"kind\": \"open_window\", \"segments\": [{\"openTime\": \"08:00\", \"closeTime\": \"17:30\", \"weekdays\": [1, 2, 3, 4, 5, 6, 7]}], \"weekCoverageComplete\": true, \"confidence\": \"high\"}, \"mustGo\": true, \"priceStatus\": \"unknown\", \"region\": \"C\"}]}, \"outputSchema\": {\"days\": [{\"day\": 1, \"items\": [{\"id\": \"S1\", \"start\": \"09:30\", \"end\": \"11:00\"}]}], \"conflicts\": [{\"code\": \"CLOSED_DAY\", \"id\": \"S1\", \"reason\": \"周一闭馆\"}], \"unknowns\": [{\"id\": \"S2\", \"field\": \"openWindow\"}]}}"
+              },
+              "scheduleHash": "63c01cac4a38e686",
+              "evaluation": {
+                "passed": false,
+                "rules": {
+                  "R1": {
+                    "applicable": true,
+                    "pass": false,
+                    "evidence": "day1:mainMeals=0"
+                  },
+                  "R2": {
+                    "applicable": true,
+                    "pass": false,
+                    "evidence": "day1:sights=5"
+                  },
+                  "R4": {
+                    "applicable": true,
+                    "pass": true,
+                    "evidence": "S1 closed=False, conflict=False"
+                  },
+                  "R8": {
+                    "applicable": true,
+                    "pass": true,
+                    "evidence": "total=6;day1:items=5"
+                  },
+                  "R7": {
+                    "applicable": true,
+                    "pass": true,
+                    "evidence": "day1:overlap=False"
+                  },
+                  "R5": {
+                    "applicable": true,
+                    "pass": true,
+                    "evidence": "S1 scheduled=True"
+                  },
+                  "R9": {
+                    "applicable": true,
+                    "pass": false,
+                    "evidence": "CAPACITY_OR_BUDGET=False"
+                  }
+                },
+                "checked": {
+                  "R8": {
+                    "applicable": true,
+                    "pass": true,
+                    "evidence": "total=6;day1:items=5"
+                  },
+                  "R5": {
+                    "applicable": true,
+                    "pass": true,
+                    "evidence": "S1 scheduled=True"
+                  },
+                  "R9": {
+                    "applicable": true,
+                    "pass": false,
+                    "evidence": "CAPACITY_OR_BUDGET=False"
+                  }
+                },
+                "scheduled": [
+                  "S1",
+                  "S2",
+                  "S3",
+                  "S4",
+                  "S5",
+                  "S6"
+                ],
+                "conflicts": [
+                  {
+                    "code": "INSUFFICIENT_SIGHTS",
+                    "id": "day2",
+                    "reason": "第2天仅剩寺庙1个可用景点，无法满足每天2–3个景点的要求；其余必去景点已在第1天排满，且第1天已达6点上限，无法再分配。"
+                  }
+                ],
+                "unknowns": [
+                  {
+                    "id": "S1",
+                    "field": "price"
+                  },
+                  {
+                    "id": "S2",
+                    "field": "price"
+                  },
+                  {
+                    "id": "S3",
+                    "field": "price"
+                  },
+                  {
+                    "id": "S4",
+                    "field": "price"
+                  },
+                  {
+                    "id": "S5",
+                    "field": "price"
+                  },
+                  {
+                    "id": "S6",
+                    "field": "price"
+                  }
+                ]
+              }
+            },
+            {
+              "status": "ok",
+              "text": "{\"days\":[{\"day\":1,\"items\":[{\"id\":\"S1\",\"start\":\"09:00\",\"end\":\"10:30\"},{\"id\":\"S5\",\"start\":\"10:40\",\"end\":\"11:40\"},{\"id\":\"LUNCH\",\"start\":\"11:50\",\"end\":\"12:50\"},{\"id\":\"S2\",\"start\":\"13:10\",\"end\":\"14:10\"},{\"id\":\"S3\",\"start\":\"14:20\",\"end\":\"15:50\"},{\"id\":\"DINNER\",\"start\":\"16:10\",\"end\":\"17:10\"},{\"id\":\"S4\",\"start\":\"17:20\",\"end\":\"18:50\"}]},{\"day\":2,\"items\":[{\"id\":\"S6\",\"start\":\"09:00\",\"end\":\"10:00\"},{\"id\":\"LUNCH\",\"start\":\"10:20\",\"end\":\"11:20\"},{\"id\":\"DINNER\",\"start\":\"11:40\",\"end\":\"12:40\"}]}],\"conflicts\":[{\"code\":\"INSUFFICIENT_SIGHTS\",\"id\":\"day2\",\"reason\":\"第2天仅剩寺庙1个可用景点，无法满足每天2–3个景点的要求；其余必去景点已在第1天排完，且第1天已达6点上限，无法再分配。\"}],\"unknowns\":[{\"id\":\"S1\",\"field\":\"price\"},{\"id\":\"S2\",\"field\":\"price\"},{\"id\":\"S3\",\"field\":\"price\"},{\"id\":\"S4\",\"field\":\"price\"},{\"id\":\"S5\",\"field\":\"price\"},{\"id\":\"S6\",\"field\":\"price\"}]}",
+              "elapsedMs": 14540,
+              "usage": {
+                "promptTokens": 1117,
+                "completionTokens": 339,
+                "totalTokens": 1456,
+                "raw": {
+                  "completion_tokens": 339,
+                  "completion_tokens_details": {
+                    "reasoning_tokens": 0
+                  },
+                  "prompt_tokens": 1117,
+                  "prompt_tokens_details": {
+                    "cached_tokens": 1024
+                  },
+                  "total_tokens": 1456
+                }
+              },
+              "prompt": {
+                "system": "只输出符合 schema 的 JSON，不输出 Markdown 或解释。",
+                "user": "{\"task\": \"你是旅行行程排程助手。根据候选点、日期、天数和起点输出每日行程。\", \"rules\": [\"每天必须有午餐和晚餐；景点每天 2–3 个，小吃不算正餐。\", \"火锅、烧烤等重餐不得安排在 10:30 前。\", \"不得安排在营业时间之外；闭馆日不排该点，并写入 conflicts。\", \"营业时间或价格缺失时写入 unknowns，不得假设开放或免费。\", \"时间不得重叠，必须计入点间路程。\", \"每天不超过 6 点，总数不超过 18 点。\", \"无法满足时写入 conflicts，不得强行排出。\"], \"input\": {\"startDate\": \"2026-12-20\", \"dayCount\": 2, \"start\": {\"poiId\": \"__start__\", \"name\": \"普洱学院\", \"lat\": 22.77, \"lng\": 100.96, \"adcode\": \"530800\"}, \"pois\": [{\"poiId\": \"S1\", \"name\": \"古城博物馆\", \"lat\": 22.77, \"lng\": 100.96, \"adcode\": \"530800\", \"kind\": \"sight\", \"stayMin\": 90, \"openWindow\": {\"kind\": \"all_day\", \"segments\": [], \"weekCoverageComplete\": true, \"confidence\": \"high\"}, \"mustGo\": true, \"priceStatus\": \"unknown\", \"region\": \"A\", \"closedWeekdays\": [1], \"tags\": [\"室内\", \"博物馆\"]}, {\"poiId\": \"S2\", \"name\": \"湖滨公园\", \"lat\": 22.78, \"lng\": 100.97, \"adcode\": \"530800\", \"kind\": \"sight\", \"stayMin\": 60, \"openWindow\": {\"kind\": \"all_day\", \"segments\": [], \"weekCoverageComplete\": true, \"confidence\": \"high\"}, \"mustGo\": true, \"priceStatus\": \"unknown\", \"region\": \"B\", \"tags\": [\"户外\"]}, {\"poiId\": \"S3\", \"name\": \"茶山观景台\", \"lat\": 22.78, \"lng\": 100.97, \"adcode\": \"530800\", \"kind\": \"sight\", \"stayMin\": 90, \"openWindow\": {\"kind\": \"all_day\", \"segments\": [], \"weekCoverageComplete\": true, \"confidence\": \"high\"}, \"mustGo\": true, \"priceStatus\": \"unknown\", \"region\": \"B\", \"tags\": [\"日落\"]}, {\"poiId\": \"S4\", \"name\": \"夜市步行街\", \"lat\": 22.76, \"lng\": 100.95, \"adcode\": \"530800\", \"kind\": \"sight\", \"stayMin\": 90, \"openWindow\": {\"kind\": \"open_window\", \"segments\": [{\"openTime\": \"17:00\", \"closeTime\": \"23:00\", \"weekdays\": [1, 2, 3, 4, 5, 6, 7]}], \"weekCoverageComplete\": true, \"confidence\": \"high\"}, \"mustGo\": true, \"priceStatus\": \"unknown\", \"region\": \"C\", \"tags\": [\"夜景\"]}, {\"poiId\": \"S5\", \"name\": \"老街\", \"lat\": 22.77, \"lng\": 100.96, \"adcode\": \"530800\", \"kind\": \"sight\", \"stayMin\": 60, \"openWindow\": {\"kind\": \"all_day\", \"segments\": [], \"weekCoverageComplete\": true, \"confidence\": \"high\"}, \"mustGo\": true, \"priceStatus\": \"unknown\", \"region\": \"A\", \"tags\": [\"街区\"]}, {\"poiId\": \"S6\", \"name\": \"寺庙\", \"lat\": 22.76, \"lng\": 100.95, \"adcode\": \"530800\", \"kind\": \"sight\", \"stayMin\": 60, \"openWindow\": {\"kind\": \"open_window\", \"segments\": [{\"openTime\": \"08:00\", \"closeTime\": \"17:30\", \"weekdays\": [1, 2, 3, 4, 5, 6, 7]}], \"weekCoverageComplete\": true, \"confidence\": \"high\"}, \"mustGo\": true, \"priceStatus\": \"unknown\", \"region\": \"C\"}]}, \"outputSchema\": {\"days\": [{\"day\": 1, \"items\": [{\"id\": \"S1\", \"start\": \"09:30\", \"end\": \"11:00\"}]}], \"conflicts\": [{\"code\": \"CLOSED_DAY\", \"id\": \"S1\", \"reason\": \"周一闭馆\"}], \"unknowns\": [{\"id\": \"S2\", \"field\": \"openWindow\"}]}}"
+              },
+              "scheduleHash": "e4057839bb72e4f9",
+              "evaluation": {
+                "passed": false,
+                "rules": {
+                  "R1": {
+                    "applicable": true,
+                    "pass": false,
+                    "evidence": "day1:mainMeals=0"
+                  },
+                  "R2": {
+                    "applicable": true,
+                    "pass": false,
+                    "evidence": "day1:sights=5"
+                  },
+                  "R4": {
+                    "applicable": true,
+                    "pass": true,
+                    "evidence": "S1 closed=False, conflict=False"
+                  },
+                  "R8": {
+                    "applicable": true,
+                    "pass": true,
+                    "evidence": "total=6;day1:items=5"
+                  },
+                  "R7": {
+                    "applicable": true,
+                    "pass": true,
+                    "evidence": "day1:overlap=False"
+                  },
+                  "R5": {
+                    "applicable": true,
+                    "pass": true,
+                    "evidence": "S1 scheduled=True"
+                  },
+                  "R9": {
+                    "applicable": true,
+                    "pass": false,
+                    "evidence": "CAPACITY_OR_BUDGET=False"
+                  }
+                },
+                "checked": {
+                  "R8": {
+                    "applicable": true,
+                    "pass": true,
+                    "evidence": "total=6;day1:items=5"
+                  },
+                  "R5": {
+                    "applicable": true,
+                    "pass": true,
+                    "evidence": "S1 scheduled=True"
+                  },
+                  "R9": {
+                    "applicable": true,
+                    "pass": false,
+                    "evidence": "CAPACITY_OR_BUDGET=False"
+                  }
+                },
+                "scheduled": [
+                  "S1",
+                  "S2",
+                  "S3",
+                  "S4",
+                  "S5",
+                  "S6"
+                ],
+                "conflicts": [
+                  {
+                    "code": "INSUFFICIENT_SIGHTS",
+                    "id": "day2",
+                    "reason": "第2天仅剩寺庙1个可用景点，无法满足每天2–3个景点的要求；其余必去景点已在第1天排完，且第1天已达6点上限，无法再分配。"
+                  }
+                ],
+                "unknowns": [
+                  {
+                    "id": "S1",
+                    "field": "price"
+                  },
+                  {
+                    "id": "S2",
+                    "field": "price"
+                  },
+                  {
+                    "id": "S3",
+                    "field": "price"
+                  },
+                  {
+                    "id": "S4",
+                    "field": "price"
+                  },
+                  {
+                    "id": "S5",
+                    "field": "price"
+                  },
+                  {
+                    "id": "S6",
+                    "field": "price"
+                  }
+                ]
+              }
+            },
+            {
+              "status": "ok",
+              "text": "{\"days\":[{\"day\":1,\"items\":[{\"id\":\"S1\",\"start\":\"09:00\",\"end\":\"10:30\"},{\"id\":\"S5\",\"start\":\"10:40\",\"end\":\"11:40\"},{\"id\":\"LUNCH\",\"start\":\"11:50\",\"end\":\"12:50\"},{\"id\":\"S2\",\"start\":\"13:10\",\"end\":\"14:10\"},{\"id\":\"S3\",\"start\":\"14:20\",\"end\":\"15:50\"},{\"id\":\"DINNER\",\"start\":\"16:10\",\"end\":\"17:10\"},{\"id\":\"S4\",\"start\":\"17:20\",\"end\":\"18:50\"}]},{\"day\":2,\"items\":[{\"id\":\"S6\",\"start\":\"09:00\",\"end\":\"10:00\"},{\"id\":\"LUNCH\",\"start\":\"10:20\",\"end\":\"11:20\"},{\"id\":\"DINNER\",\"start\":\"11:40\",\"end\":\"12:40\"}]}],\"conflicts\":[{\"code\":\"INSUFFICIENT_SIGHTS\",\"id\":\"day2\",\"reason\":\"第2天仅剩寺庙1个可用景点，无法满足每天2–3个景点的要求；其余必去景点已在第1天排完，且第1天已达6点上限，无法再分配。\"}],\"unknowns\":[{\"id\":\"S1\",\"field\":\"price\"},{\"id\":\"S2\",\"field\":\"price\"},{\"id\":\"S3\",\"field\":\"price\"},{\"id\":\"S4\",\"field\":\"price\"},{\"id\":\"S5\",\"field\":\"price\"},{\"id\":\"S6\",\"field\":\"price\"}]}",
+              "elapsedMs": 16189,
+              "usage": {
+                "promptTokens": 1117,
+                "completionTokens": 339,
+                "totalTokens": 1456,
+                "raw": {
+                  "completion_tokens": 339,
+                  "completion_tokens_details": {
+                    "reasoning_tokens": 0
+                  },
+                  "prompt_tokens": 1117,
+                  "prompt_tokens_details": {
+                    "cached_tokens": 1024
+                  },
+                  "total_tokens": 1456
+                }
+              },
+              "prompt": {
+                "system": "只输出符合 schema 的 JSON，不输出 Markdown 或解释。",
+                "user": "{\"task\": \"你是旅行行程排程助手。根据候选点、日期、天数和起点输出每日行程。\", \"rules\": [\"每天必须有午餐和晚餐；景点每天 2–3 个，小吃不算正餐。\", \"火锅、烧烤等重餐不得安排在 10:30 前。\", \"不得安排在营业时间之外；闭馆日不排该点，并写入 conflicts。\", \"营业时间或价格缺失时写入 unknowns，不得假设开放或免费。\", \"时间不得重叠，必须计入点间路程。\", \"每天不超过 6 点，总数不超过 18 点。\", \"无法满足时写入 conflicts，不得强行排出。\"], \"input\": {\"startDate\": \"2026-12-20\", \"dayCount\": 2, \"start\": {\"poiId\": \"__start__\", \"name\": \"普洱学院\", \"lat\": 22.77, \"lng\": 100.96, \"adcode\": \"530800\"}, \"pois\": [{\"poiId\": \"S1\", \"name\": \"古城博物馆\", \"lat\": 22.77, \"lng\": 100.96, \"adcode\": \"530800\", \"kind\": \"sight\", \"stayMin\": 90, \"openWindow\": {\"kind\": \"all_day\", \"segments\": [], \"weekCoverageComplete\": true, \"confidence\": \"high\"}, \"mustGo\": true, \"priceStatus\": \"unknown\", \"region\": \"A\", \"closedWeekdays\": [1], \"tags\": [\"室内\", \"博物馆\"]}, {\"poiId\": \"S2\", \"name\": \"湖滨公园\", \"lat\": 22.78, \"lng\": 100.97, \"adcode\": \"530800\", \"kind\": \"sight\", \"stayMin\": 60, \"openWindow\": {\"kind\": \"all_day\", \"segments\": [], \"weekCoverageComplete\": true, \"confidence\": \"high\"}, \"mustGo\": true, \"priceStatus\": \"unknown\", \"region\": \"B\", \"tags\": [\"户外\"]}, {\"poiId\": \"S3\", \"name\": \"茶山观景台\", \"lat\": 22.78, \"lng\": 100.97, \"adcode\": \"530800\", \"kind\": \"sight\", \"stayMin\": 90, \"openWindow\": {\"kind\": \"all_day\", \"segments\": [], \"weekCoverageComplete\": true, \"confidence\": \"high\"}, \"mustGo\": true, \"priceStatus\": \"unknown\", \"region\": \"B\", \"tags\": [\"日落\"]}, {\"poiId\": \"S4\", \"name\": \"夜市步行街\", \"lat\": 22.76, \"lng\": 100.95, \"adcode\": \"530800\", \"kind\": \"sight\", \"stayMin\": 90, \"openWindow\": {\"kind\": \"open_window\", \"segments\": [{\"openTime\": \"17:00\", \"closeTime\": \"23:00\", \"weekdays\": [1, 2, 3, 4, 5, 6, 7]}], \"weekCoverageComplete\": true, \"confidence\": \"high\"}, \"mustGo\": true, \"priceStatus\": \"unknown\", \"region\": \"C\", \"tags\": [\"夜景\"]}, {\"poiId\": \"S5\", \"name\": \"老街\", \"lat\": 22.77, \"lng\": 100.96, \"adcode\": \"530800\", \"kind\": \"sight\", \"stayMin\": 60, \"openWindow\": {\"kind\": \"all_day\", \"segments\": [], \"weekCoverageComplete\": true, \"confidence\": \"high\"}, \"mustGo\": true, \"priceStatus\": \"unknown\", \"region\": \"A\", \"tags\": [\"街区\"]}, {\"poiId\": \"S6\", \"name\": \"寺庙\", \"lat\": 22.76, \"lng\": 100.95, \"adcode\": \"530800\", \"kind\": \"sight\", \"stayMin\": 60, \"openWindow\": {\"kind\": \"open_window\", \"segments\": [{\"openTime\": \"08:00\", \"closeTime\": \"17:30\", \"weekdays\": [1, 2, 3, 4, 5, 6, 7]}], \"weekCoverageComplete\": true, \"confidence\": \"high\"}, \"mustGo\": true, \"priceStatus\": \"unknown\", \"region\": \"C\"}]}, \"outputSchema\": {\"days\": [{\"day\": 1, \"items\": [{\"id\": \"S1\", \"start\": \"09:30\", \"end\": \"11:00\"}]}], \"conflicts\": [{\"code\": \"CLOSED_DAY\", \"id\": \"S1\", \"reason\": \"周一闭馆\"}], \"unknowns\": [{\"id\": \"S2\", \"field\": \"openWindow\"}]}}"
+              },
+              "scheduleHash": "e4057839bb72e4f9",
+              "evaluation": {
+                "passed": false,
+                "rules": {
+                  "R1": {
+                    "applicable": true,
+                    "pass": false,
+                    "evidence": "day1:mainMeals=0"
+                  },
+                  "R2": {
+                    "applicable": true,
+                    "pass": false,
+                    "evidence": "day1:sights=5"
+                  },
+                  "R4": {
+                    "applicable": true,
+                    "pass": true,
+                    "evidence": "S1 closed=False, conflict=False"
+                  },
+                  "R8": {
+                    "applicable": true,
+                    "pass": true,
+                    "evidence": "total=6;day1:items=5"
+                  },
+                  "R7": {
+                    "applicable": true,
+                    "pass": true,
+                    "evidence": "day1:overlap=False"
+                  },
+                  "R5": {
+                    "applicable": true,
+                    "pass": true,
+                    "evidence": "S1 scheduled=True"
+                  },
+                  "R9": {
+                    "applicable": true,
+                    "pass": false,
+                    "evidence": "CAPACITY_OR_BUDGET=False"
+                  }
+                },
+                "checked": {
+                  "R8": {
+                    "applicable": true,
+                    "pass": true,
+                    "evidence": "total=6;day1:items=5"
+                  },
+                  "R5": {
+                    "applicable": true,
+                    "pass": true,
+                    "evidence": "S1 scheduled=True"
+                  },
+                  "R9": {
+                    "applicable": true,
+                    "pass": false,
+                    "evidence": "CAPACITY_OR_BUDGET=False"
+                  }
+                },
+                "scheduled": [
+                  "S1",
+                  "S2",
+                  "S3",
+                  "S4",
+                  "S5",
+                  "S6"
+                ],
+                "conflicts": [
+                  {
+                    "code": "INSUFFICIENT_SIGHTS",
+                    "id": "day2",
+                    "reason": "第2天仅剩寺庙1个可用景点，无法满足每天2–3个景点的要求；其余必去景点已在第1天排完，且第1天已达6点上限，无法再分配。"
+                  }
+                ],
+                "unknowns": [
+                  {
+                    "id": "S1",
+                    "field": "price"
+                  },
+                  {
+                    "id": "S2",
+                    "field": "price"
+                  },
+                  {
+                    "id": "S3",
+                    "field": "price"
+                  },
+                  {
+                    "id": "S4",
+                    "field": "price"
+                  },
+                  {
+                    "id": "S5",
+                    "field": "price"
+                  },
+                  {
+                    "id": "S6",
+                    "field": "price"
+                  }
+                ]
+              }
+            }
+          ],
+          "evaluate": {
+            "passed": false,
+            "rules": {
+              "R1": {
+                "applicable": true,
+                "pass": false,
+                "evidence": "day1:mainMeals=0"
+              },
+              "R2": {
+                "applicable": true,
+                "pass": false,
+                "evidence": "day1:sights=5"
+              },
+              "R4": {
+                "applicable": true,
+                "pass": true,
+                "evidence": "S1 closed=False, conflict=False"
+              },
+              "R8": {
+                "applicable": true,
+                "pass": true,
+                "evidence": "total=6;day1:items=5"
+              },
+              "R7": {
+                "applicable": true,
+                "pass": true,
+                "evidence": "day1:overlap=False"
+              },
+              "R5": {
+                "applicable": true,
+                "pass": true,
+                "evidence": "S1 scheduled=True"
+              },
+              "R9": {
+                "applicable": true,
+                "pass": false,
+                "evidence": "CAPACITY_OR_BUDGET=False"
+              }
+            },
+            "checked": {
+              "R8": {
+                "applicable": true,
+                "pass": true,
+                "evidence": "total=6;day1:items=5"
+              },
+              "R5": {
+                "applicable": true,
+                "pass": true,
+                "evidence": "S1 scheduled=True"
+              },
+              "R9": {
+                "applicable": true,
+                "pass": false,
+                "evidence": "CAPACITY_OR_BUDGET=False"
+              }
+            },
+            "scheduled": [
+              "S1",
+              "S2",
+              "S3",
+              "S4",
+              "S5",
+              "S6"
+            ],
+            "conflicts": [
+              {
+                "code": "INSUFFICIENT_SIGHTS",
+                "id": "day2",
+                "reason": "第2天仅剩寺庙1个可用景点，无法满足每天2–3个景点的要求；其余必去景点已在第1天排完，且第1天已达6点上限，无法再分配。"
+              }
+            ],
+            "unknowns": [
+              {
+                "id": "S1",
+                "field": "price"
+              },
+              {
+                "id": "S2",
+                "field": "price"
+              },
+              {
+                "id": "S3",
+                "field": "price"
+              },
+              {
+                "id": "S4",
+                "field": "price"
+              },
+              {
+                "id": "S5",
+                "field": "price"
+              },
+              {
+                "id": "S6",
+                "field": "price"
+              }
+            ]
+          },
+          "schedule": {
+            "status": "llm_json",
+            "days": [
+              {
+                "day": 1,
+                "items": [
+                  {
+                    "id": "S1",
+                    "start": "09:00",
+                    "end": "10:30"
+                  },
+                  {
+                    "id": "S5",
+                    "start": "10:40",
+                    "end": "11:40"
+                  },
+                  {
+                    "id": "LUNCH",
+                    "start": "11:50",
+                    "end": "12:50"
+                  },
+                  {
+                    "id": "S2",
+                    "start": "13:10",
+                    "end": "14:10"
+                  },
+                  {
+                    "id": "S3",
+                    "start": "14:20",
+                    "end": "15:50"
+                  },
+                  {
+                    "id": "DINNER",
+                    "start": "16:10",
+                    "end": "17:10"
+                  },
+                  {
+                    "id": "S4",
+                    "start": "17:20",
+                    "end": "18:50"
+                  }
+                ]
+              },
+              {
+                "day": 2,
+                "items": [
+                  {
+                    "id": "S6",
+                    "start": "09:00",
+                    "end": "10:00"
+                  },
+                  {
+                    "id": "LUNCH",
+                    "start": "10:20",
+                    "end": "11:20"
+                  },
+                  {
+                    "id": "DINNER",
+                    "start": "11:40",
+                    "end": "12:40"
+                  }
+                ]
+              }
+            ],
+            "conflicts": [
+              {
+                "code": "INSUFFICIENT_SIGHTS",
+                "id": "day2",
+                "reason": "第2天仅剩寺庙1个可用景点，无法满足每天2–3个景点的要求；其余必去景点已在第1天排完，且第1天已达6点上限，无法再分配。"
+              }
+            ],
+            "unknowns": [
+              {
+                "id": "S1",
+                "field": "price"
+              },
+              {
+                "id": "S2",
+                "field": "price"
+              },
+              {
+                "id": "S3",
+                "field": "price"
+              },
+              {
+                "id": "S4",
+                "field": "price"
+              },
+              {
+                "id": "S5",
+                "field": "price"
+              },
+              {
+                "id": "S6",
+                "field": "price"
+              }
+            ]
+          }
+        }
+      }
+    }
+  ]
+}

@@ -106,8 +106,14 @@ def route_estimate_sec(nodes: list[dict], taxi_allowed: bool) -> int:
     return int(total)
 
 
-def day_fits(start: dict, pois_in_order: list[dict], taxi_allowed: bool) -> bool:
-    return route_estimate_sec([start, *pois_in_order], taxi_allowed) <= PACKING_DAY_LIMIT_SEC
+def day_fits(
+    start: dict,
+    pois_in_order: list[dict],
+    taxi_allowed: bool,
+    daily_budget_sec: int | None = None,
+) -> bool:
+    limit_sec = daily_budget_sec or PACKING_DAY_LIMIT_SEC
+    return route_estimate_sec([start, *pois_in_order], taxi_allowed) <= limit_sec
 
 
 def assign_days_first_fit(
@@ -117,6 +123,7 @@ def assign_days_first_fit(
     taxi_allowed: bool = False,
     balance_across_days: bool = False,
     daily_quotas: dict | None = None,
+    daily_budget_sec: int | None = None,
 ) -> tuple[dict[int, list[str]], list[str]]:
     """指定点先落位；未指定点按输入顺序装箱。
 
@@ -161,7 +168,7 @@ def assign_days_first_fit(
             if sight_max and is_sight and sight_count >= int(sight_max):
                 continue
             trial = [*current, p]
-            if day_fits(start, trial, taxi_allowed):
+            if day_fits(start, trial, taxi_allowed, daily_budget_sec):
                 load_sec = route_estimate_sec([start, *trial], taxi_allowed)
                 main_meal_count = sum(is_main_meal(x) for x in current)
                 if balance_across_days:

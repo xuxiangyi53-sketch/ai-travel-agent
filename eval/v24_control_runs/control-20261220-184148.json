@@ -1,0 +1,46 @@
+{
+  "generatedAt": "2026-12-20T18:41:48+08:00",
+  "llm": {
+    "model": "",
+    "base": ""
+  },
+  "note": "10 组固定样本的确定性规则检查；不是用户满意度、文案质量或统计显著性结论。",
+  "rows": [
+    {
+      "id": "C03",
+      "title": "正餐不足需报缺额",
+      "solver": {
+        "passed": true,
+        "signals": [
+          "DAILY_QUOTA_NOT_MET"
+        ],
+        "missingExpected": [],
+        "unexpected": [],
+        "evidence": [
+          "day0:mainMeals=0"
+        ]
+      }
+    },
+    {
+      "id": "C06",
+      "title": "午晚餐时间窗",
+      "solver": {
+        "passed": false,
+        "signals": [
+          "DAILY_QUOTA_NOT_MET",
+          "DINNER_WINDOW_OK",
+          "LUNCH_WINDOW_OK",
+          "MEAL_SEQUENCE_TOO_CLOSE",
+          "MEAL_WINDOW_OK"
+        ],
+        "missingExpected": [],
+        "unexpected": [
+          "MEAL_SEQUENCE_TOO_CLOSE"
+        ],
+        "evidence": [
+          "day0:D连续正餐"
+        ]
+      }
+    }
+  ]
+}

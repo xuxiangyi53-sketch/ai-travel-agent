@@ -1,0 +1,40 @@
+{
+  "days": [
+    {
+      "dayIndex": 0,
+      "items": [
+        {"poiId": "S0A", "startTime": "09:00", "endTime": "11:00"},
+        {"poiId": "L0", "startTime": "11:30", "endTime": "13:00"},
+        {"poiId": "S0B", "startTime": "13:20", "endTime": "15:20"},
+        {"poiId": "S0C", "startTime": "15:40", "endTime": "17:40"},
+        {"poiId": "D0", "startTime": "18:20", "endTime": "19:50"}
+      ]
+    },
+    {
+      "dayIndex": 1,
+      "items": [
+        {"poiId": "S1A", "startTime": "09:00", "endTime": "11:00"},
+        {"poiId": "L1", "startTime": "11:30", "endTime": "13:00"},
+        {"poiId": "S1B", "startTime": "13:20", "endTime": "15:20"},
+        {"poiId": "S1C", "startTime": "15:40", "endTime": "17:40"},
+        {"poiId": "D1", "startTime": "18:20", "endTime": "19:50"}
+      ]
+    },
+    {
+      "dayIndex": 2,
+      "items": [
+        {"poiId": "S2A", "startTime": "09:00", "endTime": "11:00"},
+        {"poiId": "L2", "startTime": "11:30", "endTime": "13:00"},
+        {"poiId": "S2B", "startTime": "13:20", "endTime": "15:20"},
+        {"poiId": "S2C", "startTime": "15:40", "endTime": "17:40"},
+        {"poiId": "D2", "startTime": "18:20", "endTime": "19:50"}
+      ]
+    }
+  ],
+  "notes": [
+    "第1天从普洱学院出发，09:00首站开始前预留约30分钟用于出发与首段交通；第2、3天按09:00开始安排。",
+    "各景点之间及景点与餐厅之间已预留约20至40分钟交通或缓冲时间；由于输入未提供各POI坐标，具体通勤时长需按实际路线复核。",
+    "所有POI的开放信息均为all_day且置信度为high，未发现闭馆日或开放时间冲突；若临时闭馆需另行调整。",
+    "每日最后一项均在20:00前结束，午餐与晚餐之间安排有景点游览，未出现两顿正餐紧邻或早晨安排重餐的情况。"
+  ]
+}

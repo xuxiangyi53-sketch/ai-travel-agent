@@ -59,3 +59,11 @@ runtime/
 
 # ---- 演示视频抽帧等本地素材 ----
 docs/demo/frames-*/
+
+# ---- V24 评测原始事件与中间稿 ----
+eval/v24_workflow_cost_probe/events/
+eval/v24_hardcase_runs/_intermediate/
+eval/v24_hardcase_runs/_superseded/
+
+# ---- 长页整屏截图，保留面板/对比图作为证据 ----
+docs/screenshots/v25/*-full.png

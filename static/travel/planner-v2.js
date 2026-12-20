@@ -1025,6 +1025,191 @@
     };
   }
 
+  const CN_DAY_INDEX = { 一: 0, 二: 1, 三: 2, 1: 0, 2: 1, 3: 2 };
+
+  function normalizeCommandText(value) {
+    return String(value || "").toLowerCase().replace(/[\s·\-_—、，。,.!?！？（）()]/g, "");
+  }
+
+  function parseCommandDay(text) {
+    const match = String(text || "").match(/第\s*([0-9一二三四])\s*天/);
+    return match && Object.prototype.hasOwnProperty.call(CN_DAY_INDEX, match[1])
+      ? CN_DAY_INDEX[match[1]]
+      : null;
+  }
+
+  function commandItemName(item) {
+    return normalizeCommandText(item?.name || item?.poiName || item?.title || "");
+  }
+
+  function findCommandPoi(text, items, dayIndex = null) {
+    const normalized = normalizeCommandText(text);
+    const scoped = dayIndex === null
+      ? items
+      : items.filter(item => item.dayIndex === dayIndex || item.scheduledDayIndex === dayIndex);
+    let best = null;
+    for (const item of scoped) {
+      const name = commandItemName(item);
+      if (name.length < 2 || !normalized.includes(name)) continue;
+      // 长名称优先，避免“公园”误匹配“湿地公园”和“森林公园”中的短词。
+      if (!best || name.length > commandItemName(best).length) best = item;
+    }
+    return best;
+  }
+
+  function commandHour(item) {
+    const sec = Number(item?.effectiveArriveSec ?? item?.arriveAtSec);
+    return Number.isFinite(sec) ? new Date(sec * 1000).getHours() : null;
+  }
+
+  function isCommandMainMeal(item) {
+    const domain = item?.domain || item?.kind;
+    return domain === "food" && (
+      typeof isLunchDinnerCandidate === "function" ? isLunchDinnerCandidate(item) : true
+    );
+  }
+
+  function findCommandMeal(days, dayIndex, slot) {
+    const indexes = dayIndex === null ? days.map((_, i) => i) : [dayIndex];
+    for (const di of indexes) {
+      const day = days[di];
+      const meals = (Array.isArray(day) ? day : day?.items || [])
+        .filter(isCommandMainMeal)
+        .map(item => ({ ...item, dayIndex: di }));
+      if (!meals.length) continue;
+      if (slot === "lunch") {
+        return meals.find(item => {
+          const h = commandHour(item);
+          return h === null || h < 15;
+        }) || meals[0];
+      }
+      if (slot === "dinner") {
+        return [...meals].reverse().find(item => {
+          const h = commandHour(item);
+          return h === null || h >= 15;
+        }) || meals[meals.length - 1];
+      }
+      return meals[meals.length - 1];
+    }
+    return null;
+  }
+
+  function lightFoodScore(item) {
+    const haystack = [
+      item?.name, item?.cuisine, item?.category, item?.primaryCategoryName,
+      item?.secondaryCategoryName, item?.mealNote,
+      Array.isArray(item?.featureTags) ? item.featureTags.join(" ") : "",
+      Array.isArray(item?.tags) ? item.tags.join(" ") : "",
+    ].join(" ").toLowerCase();
+    if (/火锅|烧烤|炸|辣|重油|烤肉|汉堡|炸鸡/.test(haystack)) return -1;
+    let score = 0;
+    if (/清淡|轻食|低脂|少油|不辣|健康/.test(haystack)) score += 5;
+    if (/粥|蒸|汤|粉|面|素食|蔬菜|米线|馄饨/.test(haystack)) score += 2;
+    return score;
+  }
+
+  function findLightReplacement(context, target) {
+    const selectedIds = new Set((context.items || []).map(item => item.poiKey || item.poiId));
+    const pool = [
+      ...(context.candidates || []),
+      ...(context.items || []),
+    ].filter(item => {
+      const id = item?.poiKey || item?.poiId;
+      return id && id !== (target?.poiKey || target?.poiId) && !selectedIds.has(id)
+        && (item.domain === "food" || item.kind === "food")
+        && (isCommandMainMeal(item) || lightFoodScore(item) > 0);
+    });
+    return pool
+      .map(item => ({ item, score: lightFoodScore(item) }))
+      .filter(x => x.score > 0)
+      .sort((a, b) => b.score - a.score || String(a.item.name).localeCompare(String(b.item.name), "zh-CN"))[0]
+      ?.item || null;
+  }
+
+  function parseTravelCommand(rawText, context = {}) {
+    const text = String(rawText || "").trim();
+    if (!text) return { type: "empty", shouldRegenerate: false, message: "请输入想修改的内容。" };
+
+    const dayIndex = parseCommandDay(text);
+    const items = context.items || [];
+    const days = context.days || [];
+
+    const wantsLightMeal = /清淡|不辣|少油|健康|轻食/.test(text);
+    const wantsReplace = /换|改成|换成|不想吃|不吃/.test(text);
+    if (wantsReplace && wantsLightMeal && /晚餐|晚饭|午餐|中饭|早餐/.test(text)) {
+      const slot = /午餐|中饭/.test(text) ? "lunch" : /早餐/.test(text) ? "breakfast" : "dinner";
+      if (slot === "breakfast") {
+        return { type: "unsupported", shouldRegenerate: false, message: "当前 solver 主要保证午餐和晚餐，暂不支持自动替换早餐。" };
+      }
+      const target = findCommandMeal(days, dayIndex, slot);
+      if (!target) {
+        return { type: "no_target", shouldRegenerate: false, message: "没有在当前行程里找到要替换的正餐；请先生成路线，或说明具体餐厅名称。" };
+      }
+      const replacement = findLightReplacement(context, target);
+      if (!replacement) {
+        return {
+          type: "no_candidate",
+          shouldRegenerate: false,
+          targetPoiId: target.poiId || target.poiKey,
+          message: "当前候选池没有明确的清淡正餐，不能编造餐厅；可手动加入一家清淡餐厅后再让我替换。",
+        };
+      }
+      return {
+        type: "replace_meal",
+        shouldRegenerate: true,
+        dayIndex: target.dayIndex ?? dayIndex,
+        removePoiId: target.poiId || target.poiKey,
+        addPoi: replacement,
+        message: `将用候选池中的「${replacement.name}」替换「${target.name || "原正餐"}」，并按原日期重新求解。`,
+      };
+    }
+
+    const stayMatch = text.match(/(\d{1,3})\s*分钟/);
+    if (stayMatch && /缩短|减少|改成|调整|停留|玩|逛/.test(text)) {
+      const target = findCommandPoi(text, items, dayIndex);
+      const stayMin = Math.max(20, Math.min(300, Number(stayMatch[1])));
+      if (target) {
+        return {
+          type: "stay_override",
+          shouldRegenerate: true,
+          poiId: target.poiKey || target.poiId,
+          stayMin,
+          message: `把「${target.name}」停留时间调整为 ${stayMin} 分钟并重新求解。`,
+        };
+      }
+    }
+
+    if (/去掉|删除|移除|不想去|不去|取消/.test(text)) {
+      const target = findCommandPoi(text, items, dayIndex);
+      if (target) {
+        return {
+          type: "remove",
+          shouldRegenerate: true,
+          poiId: target.poiKey || target.poiId,
+          dayIndex,
+          message: dayIndex === null
+            ? `将删除「${target.name}」并重新求解。`
+            : `将从第 ${dayIndex + 1} 天相关安排中删除「${target.name}」并重新求解。`,
+        };
+      }
+    }
+
+    return {
+      type: "unsupported",
+      shouldRegenerate: false,
+      message: "目前可直接执行：去掉某个点、把某个点停留改为 N 分钟、把某天午/晚餐换成候选池里的清淡餐厅。其他修改请返回页面手动调整。",
+    };
+  }
+
+  function describePlanNetworkError(err, online) {
+    if (online === false) return "网络不可用，请检查 Wi-Fi/网络连接后重试。";
+    const rawMessage = String(err?.message || "");
+    if (err?.name === "TypeError" || /failed to fetch|networkerror|load failed|connection/i.test(rawMessage)) {
+      return "本地服务或网络不可用，请确认本地服务已启动后重试。";
+    }
+    return rawMessage || "请求失败，请稍后重试。";
+  }
+
   const api = {
     FAV_KEY, SEL_KEY, DRAFT_KEY, DEFAULT_TRIP, DOMAIN_LABEL,
     createFavoritesStore, createSelectionStore, migrateLegacy, extractDomains,
@@ -1034,6 +1219,8 @@
     autoFillPlan, isLunchDinnerCandidate, itemCoord, mealCoverage, dayGapHint, findMissingPlanPois, makeCostLine, summarizeCost, transitSummary, transitFare,
     formatDistance, formatDuration, legMetricText, connectorMetric, haversineM, routeMapUrl,
     compactFlowHours: compactHoursText,
+    parseTravelCommand,
+    describePlanNetworkError,
   };
 
   if (typeof window === "undefined" || typeof document === "undefined") return api;
@@ -1072,6 +1259,8 @@
       plan: null,
       pollTimer: null,
       generating: false,
+      commandMessage: "",
+      commandBusy: false,
       railKey: "",
       flightKey: "",
       railLoading: false,
@@ -1633,8 +1822,22 @@
       </div>`;
     }
 
+    function commandPanelHtml() {
+      const message = state.commandMessage
+        ? `<p class="xwy-command-msg" role="status">${X.esc(state.commandMessage)}</p>`
+        : "";
+      return `<form class="xwy-command-bar" data-command-form>
+        <label for="xwyCommandInput"><b>一句话调整</b><span>例如：去掉第二天的博物馆；把湿地公园停留改成 90 分钟；第二天晚餐换成清淡的。</span></label>
+        <div class="xwy-command-row">
+          <input id="xwyCommandInput" name="command" type="text" maxlength="120" placeholder="输入修改要求，系统会更新本次选择并重算" autocomplete="off">
+          <button type="submit" class="xwy-mini primary" ${state.generating ? "disabled" : ""}>更新并重算</button>
+        </div>
+        ${message}
+      </form>`;
+    }
+
     function resultHtml() {
-      if (state.generating && !state.plan) return '<div class="xwy-progress">正在查询距离、营业时间并枚举路线，通常需要 30–120 秒。结果生成前不会展示旧的全量地点地图…</div>';
+      if (state.generating && !state.plan) return `<div class="xwy-progress">正在查询距离、营业时间并枚举路线，通常需要 30–120 秒。结果生成前不会展示旧的全量地点地图…</div>${commandPanelHtml()}`;
       const result = state.plan;
       if (!result) return '<div class="xwy-empty">还没有生成结果。</div>';
       const statusMap = { feasible: "已找到符合当前规则的安排", infeasible: "当前规则下未找到可行安排", indeterminate: "营业时间/交通数据不完整，已给出候选顺序", failed: "规划失败", cancelled: "方案已取消" };
@@ -1644,6 +1847,7 @@
       const requestedDays = Math.max(1, Number(state.lastRequestBody?.dayCount || selection.trip().dayCount || (result.days || []).length || 1));
       const startDate = state.lastRequestBody?.startDate || selection.trip().startDate;
       return `<div class="xwy-note"><b>${X.esc(title)}</b>${diagnostics.length ? `<br>${diagnostics.map(X.esc).join("<br>")}` : ""}</div>
+        ${commandPanelHtml()}
         ${missingPoisHtml()}
         ${Array.from({ length: requestedDays }, (_, di) => {
           const day = (result.days || [])[di] || { items: [], legs: [] };
@@ -1657,7 +1861,7 @@
             ${recommendationHtml(day, di)}
           </section>`;
         }).join("")}
-        <div class="xwy-card-actions" style="margin-top:14px"><button class="xwy-mini" data-act="back-selection">返回修改选择</button>${mappable ? '<button class="xwy-mini primary" data-act="show-map">查看 3D 地图与右侧栏</button>' : ""}</div>`;
+        <div class="xwy-card-actions" style="margin-top:14px">${result.retryable ? '<button class="xwy-mini primary" data-act="retry-plan">重试本次规划</button>' : ""}<button class="xwy-mini" data-act="back-selection">返回修改选择</button>${mappable ? '<button class="xwy-mini primary" data-act="show-map">查看 3D 地图与右侧栏</button>' : ""}</div>`;
     }
 
     function render() {
@@ -1799,6 +2003,7 @@
         generate();
       }
       if (act === "generate") generate();
+      if (act === "retry-plan") generate();
       if (act === "back-selection") {
         state.view = "candidates";
         state.scrollSelection = true;
@@ -2267,6 +2472,8 @@
       state.generating = true;
       state.plan = null;
       setView("result");
+      const controller = new AbortController();
+      const requestTimeout = setTimeout(() => controller.abort(new Error("请求超时，请检查网络后重试。")), 120000);
       try {
         const body = buildRequest();
         state.lastRequestBody = body;
@@ -2276,18 +2483,22 @@
         });
         const res = await fetch("/api/travel/plans", {
           method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body),
+          signal: controller.signal,
         });
         const data = await res.json().catch(() => ({}));
         if (!res.ok) {
-          state.plan = { planningStatus: "failed", failureMessage: friendlyPlanError(data, res.status) };
+          state.plan = { planningStatus: "failed", retryable: true, failureMessage: friendlyPlanError(data, res.status) };
           state.generating = false; render(); return;
         }
         saveOwner(data.planId, data.ownerToken);
         pollPlan(data.planId, data.ownerToken);
       } catch (err) {
+        stopPolling();
         state.generating = false;
-        state.plan = { planningStatus: "failed", failureMessage: err.message };
+        state.plan = { planningStatus: "failed", retryable: true, failureMessage: describePlanNetworkError(err, typeof navigator !== "undefined" ? navigator.onLine : true) };
         render();
+      } finally {
+        clearTimeout(requestTimeout);
       }
     }
 
@@ -2325,7 +2536,7 @@
           }
           stopPolling();
           state.generating = false;
-          state.plan = { planningStatus: "failed", failureMessage: err.message };
+          state.plan = { planningStatus: "failed", retryable: true, failureMessage: describePlanNetworkError(err, typeof navigator !== "undefined" ? navigator.onLine : true) };
           render();
           return;
         }
@@ -2364,7 +2575,7 @@
         if (Date.now() - startedAt > maxWaitMs) {
           stopPolling();
           state.generating = false;
-          state.plan = { planningStatus: "failed", failureMessage: "求解超时，请稍后在本次清单中重试。" };
+          state.plan = { planningStatus: "failed", retryable: true, failureMessage: "求解超时，请稍后在本次清单中重试。" };
           render();
           return;
         }
@@ -2475,6 +2686,73 @@
       openMapItems(items, { scope: "solver_result", result: true });
       // 保留按天结构，供旧地图右侧 Day 切换使用。
       if (state.mapPlan) state.mapPlan.days = days;
+    }
+
+    function commandContext() {
+      const selected = selection.list().map(s => ({ ...(findSnapshot(s.poiKey) || {}), ...s }));
+      const scheduled = [];
+      const days = (state.plan?.days || []).map((day, di) => {
+        const items = (day.items || [])
+          .filter(it => it.poiId && it.poiId !== "__start__" && it.kind !== "hotel")
+          .map(it => {
+            const merged = { ...resultPoiInfo(it), dayIndex: di, scheduledDayIndex: di };
+            scheduled.push(merged);
+            return merged;
+          });
+        return { dayIndex: di, items };
+      });
+      return {
+        items: [...selected, ...scheduled],
+        selected,
+        days,
+        candidates: [
+          ...(state.domains.food || []),
+          ...(state.domains.sight || []),
+        ],
+      };
+    }
+
+    async function onCommandSubmit(event) {
+      event.preventDefault();
+      if (state.generating) return;
+      const form = event.target.closest?.("[data-command-form]") || event.target;
+      const input = form?.elements?.command;
+      const command = input?.value || "";
+      const context = commandContext();
+      let action = null;
+      try {
+        const resp = await fetch("/api/travel/patch", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ text: command, context }),
+        });
+        const patchResult = await resp.json();
+        action = patchResult.action || X.parseTravelCommand(command, context);
+      } catch {
+        action = X.parseTravelCommand(command, context);
+      }
+      state.commandMessage = action.message;
+      if (!action.shouldRegenerate) {
+        render();
+        return;
+      }
+
+      if (action.type === "remove" && action.poiId) {
+        removeSelected(action.poiId);
+      }
+      if (action.type === "stay_override" && action.poiId) {
+        selection.update(action.poiId, { stayMin: action.stayMin });
+      }
+      if (action.type === "replace_meal") {
+        if (action.removePoiId) removeSelected(action.removePoiId);
+        if (action.addPoi?.poiKey && !selection.has(action.addPoi.poiKey)) {
+          selection.add(action.addPoi);
+        }
+      }
+      if (input) input.value = "";
+      state.view = "result";
+      render();
+      await generate();
     }
 
     function syncMapIfActive() {
@@ -2819,6 +3097,7 @@
       root.addEventListener("click", onRootClick);
       root.addEventListener("input", onRootInput);
       root.addEventListener("change", onRootChange);
+      root.addEventListener("submit", onCommandSubmit);
       bindCardTilt(root);
       publishFavoritesScope();
       window.addEventListener("storage", e => {

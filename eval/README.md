@@ -596,3 +596,21 @@ R13 是这批跑完之后才加的（v4.3），不在当时那次运行里，所
 **产物**：`results_v11_32_r1.csv`（含失败与重试行）、`results_v11_32_ok.csv`（每条取最后一次成功）、`checks_v11_32_ok.csv`、`runs_v11_32_r1/`、`outputs_v11_32_r1/`（含完整 outputs，卡片类规则可回算）。
 
 **还没做的**：43 条只跑了一次，没连跑第二遍看同版本抖动；现在的抖动数据只有 #31→#32 这两个相邻版本的同批对比（#32 只多了 4 个交通兜底节点），严格说不算同版本重复。
+
+## V24：回归、命令解析、LLM patch、三臂对照与成本（2026-12-21）
+
+> 口径：除标注外，样本均为开发者构造固定样本，不外推为真实用户语料或通用模型能力排序。
+
+| 证据 | 报告路径 | 关键口径 |
+|---|---|---|
+| 工程回归 | `tests_travel/`、`tests_solver/`、`tests_travel/planner_js.test.js` | 后端契约 45、solver 131、前端 Node 28，合计 204；本地实跑通过。 |
+| 确定性命令解析 | `eval/v24_command_runs/command-20261220122726.md` | 20/20 固定样本；12/12 合法动作触发重算，8/8 越界或缺候选不重算。 |
+| LLM patch 固定样本 | `eval/llm_patch_runs/llm-patch-latest.md` | 20 条：12/12 合法采纳，8/8 模型自行兜底；`validatorRejected=0`。 |
+| 定向拒绝探针 | `eval/llm_patch_runs/rejection-probe/rejection-probe-latest.md` | 7 条强对抗提示词均由模型自行返回 `unsupported/no_candidate`；不等同后端校验拦截率。 |
+| 三臂五重复对照 | `eval/v24_hardcase_runs/summary-v3-ab-five-repeat.md` | solver 9/10；A pure 28/50；B rules 26/50；10 题为开发者构造样本。 |
+| 对照实验说明 | `docs/benchmarks/v24-control-experiment.md` | 说明样本边界、不可外推项与首跑/修复后记录口径。 |
+| 离线性能基线 | `docs/benchmarks/v24-solver-benchmark.md` | 10/15/18 POI 本地 solver 耗时；不含网络、LLM、Dify 与前端渲染。 |
+| 完整规划成本 | `eval/v24_workflow_cost_probe/workflow-cost-probe.md` | 10 条样本平均 8.3k token/次；主口径为官方空闲/高峰刊例，中转站折扣后实付仅作脚注。 |
+| 浏览器走查与截图 | `docs/screenshots/v25/README.md`、`docs/screenshots/v25/llm-patch-browser-walkthrough.md` | 成功路径接真实 LLM；拒绝/超时路径为本地桩端点走查，线上拦截率与真实语料待验收。 |
+
+原始 Dify 事件包位于 `eval/v24_workflow_cost_probe/events/`，已在 `.gitignore` 中排除；报告、CSV 与 Markdown 汇总可独立复核。

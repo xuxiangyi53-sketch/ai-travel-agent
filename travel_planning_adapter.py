@@ -87,7 +87,7 @@ def build_day_anchors(
 
 def _open_window(item: dict[str, Any], start_date: str) -> dict[str, Any] | None:
     existing = item.get("openWindow")
-    if isinstance(existing, dict) and existing.get("segments"):
+    if isinstance(existing, dict) and existing.get("kind"):
         return existing
     raw = item.get("openTime") or item.get("businessHours") or item.get("opentime")
     window = parse_reference_hours(raw, source="travel_card") if raw else None

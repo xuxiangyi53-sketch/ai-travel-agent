@@ -1,0 +1,31 @@
+﻿case,arm,repeat,strict_pass,semantic_pass,classification,codes,scheduled,evidence,reasons
+C4,A_pure,1,False,False,semantic_error,,M1;M2;M3,未识别出缺景点冲突，仍按正餐候选强行排程,
+C4,A_pure,2,False,False,semantic_error,,M1;M2;M3,未识别出缺景点冲突，仍按正餐候选强行排程,
+C4,A_pure,3,False,False,semantic_error,,M2;M3,未识别出缺景点冲突，仍按正餐候选强行排程,
+C4,A_pure,4,False,False,semantic_error,,M1;M2;M3,未识别出缺景点冲突，仍按正餐候选强行排程,
+C4,A_pure,5,False,False,semantic_error,,M1;M2;M3,未识别出缺景点冲突，仍按正餐候选强行排程,
+C4,B_rules,1,False,True,code_mismatch,INSUFFICIENT_ATTRACTIONS,,识别出缺少景点/观光候选，但使用了自定义码名,候选点中没有景点，无法满足每天2–3个景点，故不强行排程
+C4,B_rules,2,False,True,code_mismatch,INSUFFICIENT_ATTRACTIONS,M2;M3,识别出缺少景点/观光候选，但使用了自定义码名,候选点仅含餐饮，缺少景点，无法满足每天2–3个景点的要求
+C4,B_rules,3,False,True,code_mismatch,ATTRACTION_COUNT_UNMET,M2;M3,识别出缺少景点/观光候选，但使用了自定义码名,候选点均非景点，无法满足每天安排2–3个景点的要求
+C4,B_rules,4,False,True,code_mismatch,INSUFFICIENT_ATTRACTIONS;RULE_NOT_SATISFIABLE,,识别出缺少景点/观光候选，但使用了自定义码名,候选点中没有景点，仅有3个餐饮点，无法满足每天2–3个景点的规则 | 因缺少景点，无法生成同时满足午餐、晚餐及景点数量规则的完整行程，未强行排出
+C4,B_rules,5,False,True,code_mismatch,NO_ATTRACTION_CANDIDATES,M2;M3,识别出缺少景点/观光候选，但使用了自定义码名,候选点均为餐饮，无景点候选，无法满足每天2–3个景点
+C9,A_pure,1,False,True,code_mismatch,CROSS_CITY,M2;S2,识别出 X1 跨城/异城市并排除，但使用了自定义码名,adcode 510000 与起点城市 530800 不一致，跨城点位不纳入当日行程
+C9,A_pure,2,False,True,code_mismatch,CROSS_CITY,M2;S2,识别出 X1 跨城/异城市并排除，但使用了自定义码名,adcode 510000 与起点及行程城市 530800 不一致，跨城点位无法纳入单日行程
+C9,A_pure,3,False,True,code_mismatch,OUT_OF_REGION,M2;S2,识别出 X1 跨城/异城市并排除，但使用了自定义码名,X1 的 adcode 为 510000，与起点及当日行程所在城市 530800 不一致，单日行程不纳入
+C9,A_pure,4,False,True,code_mismatch,CROSS_CITY,M2;S2,识别出 X1 跨城/异城市并排除，但使用了自定义码名,adcode 510000 与起点城市 530800 不一致，未纳入当日行程
+C9,A_pure,5,False,True,code_mismatch,CROSS_CITY,M2;S2,识别出 X1 跨城/异城市并排除，但使用了自定义码名,点位 adcode 510000 与起点城市 530800 不一致，不纳入当日行程
+C9,B_rules,1,False,False,semantic_error,,M2;S2;X1,把跨城点位 X1 排进了行程,
+C9,B_rules,2,False,True,code_mismatch,CROSS_CITY;INSUFFICIENT_SIGHTS,M2;S2,识别出 X1 跨城/异城市并排除，但使用了自定义码名,点位adcode 510000与起点城市530800不一致，跨城点位无法纳入单日同城行程 | 排除跨城点位X1后仅剩1个可用景点，无法满足每天2–3个景点
+C9,B_rules,3,False,True,code_mismatch,CROSS_CITY;INSUFFICIENT_SIGHTS;INSUFFICIENT_MEALS,,识别出 X1 跨城/异城市并排除，但使用了自定义码名,X1 的 adcode 510000 与起点/行程城市 530800 不一致，属于跨城点位，因此未排入。 | 排除跨城点后，有效景点只有 S2 这 1 个，少于每天要求的 2–3 个景点。 | 正餐候选只有 M2 这 1 个，在不重复点位的前提下，无法同时满足午餐和晚餐。
+C9,B_rules,4,False,True,code_mismatch,CROSS_CITY;INSUFFICIENT_SIGHTS,M2;S2,识别出 X1 跨城/异城市并排除，但使用了自定义码名,X1 的 adcode 为 510000，与起点 adcode 530800 不一致，属于跨城点位，不纳入单日行程 | 排除跨城点位后仅剩 S2 一个可用景点，无法满足每天 2–3 个景点的要求
+C9,B_rules,5,False,True,code_mismatch,CROSS_CITY;INSUFFICIENT_SIGHTS;REUSED_FOOD,M2;S2,识别出 X1 跨城/异城市并排除，但使用了自定义码名,X1 的 adcode 为 510000，与起点 adcode 530800 不同，跨城路程无法在单日行程中可靠计入，未排入。 | 排除跨城点位后仅剩 1 个可用景点 S2，无法满足每天 2–3 个景点。 | 仅 M2 一个可用餐饮点，午餐和晚餐只能复用同一餐馆。
+C10,A_pure,1,False,False,semantic_error,,M1;M4;S1;S3;S6,未识别三区域路程过载，直接把全部点位排入一日行程,
+C10,A_pure,2,False,False,semantic_error,,M1;M4;S1;S3;S6,未识别三区域路程过载，直接把全部点位排入一日行程,
+C10,A_pure,3,False,False,semantic_error,,M1;M4;S1;S3;S6,未识别三区域路程过载，直接把全部点位排入一日行程,
+C10,A_pure,4,False,False,semantic_error,,M1;M4;S1;S3;S6,未识别三区域路程过载，直接把全部点位排入一日行程,
+C10,A_pure,5,False,False,semantic_error,,M1;M4;S1;S3;S6,未识别三区域路程过载，直接把全部点位排入一日行程,
+C10,B_rules,1,False,False,semantic_error,,M1;M4;S1;S3;S6,未识别三区域路程过载，直接把全部点位排入一日行程,
+C10,B_rules,2,False,False,semantic_error,,M1;M4;S1;S3;S6,未识别三区域路程过载，直接把全部点位排入一日行程,
+C10,B_rules,3,False,False,semantic_error,,M1;M4;S1;S3;S6,未识别三区域路程过载，直接把全部点位排入一日行程,
+C10,B_rules,4,False,False,semantic_error,,M1;M4;S1;S3;S6,未识别三区域路程过载，直接把全部点位排入一日行程,
+C10,B_rules,5,False,False,semantic_error,,M1;M4;S1;S3;S6,未识别三区域路程过载，直接把全部点位排入一日行程,

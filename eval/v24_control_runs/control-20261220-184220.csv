@@ -1,0 +1,11 @@
+﻿id,title,solver_pass,llm_pass,llm_status,solver_signals,llm_signals,error
+C01,两天均衡结构,True,,not_run,EARLY_MAIN_MEAL|MEAL_TIME_MISMATCH,,
+C02,三天均衡结构,True,,not_run,DINNER_WINDOW_OK|LUNCH_WINDOW_OK,,
+C03,正餐不足需报缺额,True,,not_run,DAILY_QUOTA_NOT_MET,,
+C04,小吃不能替代正餐,True,,not_run,DAILY_QUOTA_NOT_MET,,
+C05,两顿正餐连续排列,True,,not_run,DINNER_WINDOW_OK|LUNCH_WINDOW_OK|MEAL_SEQUENCE_TOO_CLOSE,,
+C06,午晚餐时间窗,False,,not_run,DINNER_WINDOW_OK|LUNCH_WINDOW_OK|MEAL_SEQUENCE_TOO_CLOSE|MEAL_WINDOW_OK,,
+C07,夜景不应排在中午,True,,not_run,DAILY_QUOTA_NOT_MET|VISIT_TIME_MISMATCH,,
+C08,周一闭馆,True,,not_run,CLOSED_DAY|DAILY_QUOTA_NOT_MET,,
+C09,景点过多导致超时,True,,not_run,DAILY_QUOTA_NOT_MET|INFEASIBLE|STATION_OVERTIME,,
+C10,营业时间未知需保留不确定性,True,,not_run,DAILY_QUOTA_NOT_MET|UNKNOWN_HOURS,,

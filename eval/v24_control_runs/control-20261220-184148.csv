@@ -1,0 +1,3 @@
+﻿id,title,solver_pass,llm_pass,llm_status,solver_signals,llm_signals,error
+C03,正餐不足需报缺额,True,,not_run,DAILY_QUOTA_NOT_MET,,
+C06,午晚餐时间窗,False,,not_run,DAILY_QUOTA_NOT_MET|DINNER_WINDOW_OK|LUNCH_WINDOW_OK|MEAL_SEQUENCE_TOO_CLOSE|MEAL_WINDOW_OK,,

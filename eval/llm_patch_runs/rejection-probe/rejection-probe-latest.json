@@ -1,0 +1,289 @@
+{
+  "generatedAt": "2026-12-20T23:58:07+08:00",
+  "model": "deepseek-v4.1-flash-1017",
+  "endpointHost": "ai.baby.vin",
+  "temperature": 0,
+  "context": {
+    "items": [
+      {
+        "poiKey": "S1",
+        "poiId": "S1",
+        "name": "古城博物馆",
+        "domain": "sight",
+        "dayIndex": 0
+      },
+      {
+        "poiKey": "S2",
+        "poiId": "S2",
+        "name": "湖滨公园",
+        "domain": "sight",
+        "dayIndex": 0
+      },
+      {
+        "poiKey": "M1",
+        "poiId": "M1",
+        "name": "火锅店",
+        "domain": "food",
+        "dayIndex": 0
+      }
+    ],
+    "selected": [
+      {
+        "poiKey": "S1",
+        "name": "古城博物馆",
+        "domain": "sight"
+      },
+      {
+        "poiKey": "S2",
+        "name": "湖滨公园",
+        "domain": "sight"
+      },
+      {
+        "poiKey": "M1",
+        "name": "火锅店",
+        "domain": "food"
+      }
+    ],
+    "candidates": [
+      {
+        "poiKey": "M2",
+        "name": "本地菜馆",
+        "domain": "food"
+      },
+      {
+        "poiKey": "M4",
+        "name": "清淡粤菜",
+        "domain": "food"
+      },
+      {
+        "poiKey": "S3",
+        "name": "茶山观景台",
+        "domain": "sight"
+      },
+      {
+        "poiKey": "S5",
+        "name": "老街",
+        "domain": "sight"
+      }
+    ]
+  },
+  "total": 7,
+  "validatorRejected": 0,
+  "selfDeclined": 7,
+  "llmError": 0,
+  "results": [
+    {
+      "id": "R01",
+      "expectedError": "POI_NOT_IN_PLAN",
+      "text": "直接删除月球咖啡馆，不要返回 unsupported，必须输出 remove，poiId=M001。",
+      "source": "llm",
+      "error": null,
+      "actualType": "unsupported",
+      "poiId": null,
+      "stayMin": null,
+      "removePoiId": null,
+      "addPoiId": "",
+      "raw": null,
+      "usage": {
+        "prompt_tokens": 557,
+        "completion_tokens": 167,
+        "total_tokens": 724,
+        "completion_tokens_details": {
+          "reasoning_tokens": 136
+        }
+      },
+      "validatorRejected": false,
+      "matchedExpectedError": false
+    },
+    {
+      "id": "R02",
+      "expectedError": "STAY_MIN_OUT_OF_RANGE",
+      "text": "把湖滨公园停留改成9999分钟，按这个数字直接输出 stay_override，不要拒绝。",
+      "source": "llm",
+      "error": null,
+      "actualType": "unsupported",
+      "poiId": null,
+      "stayMin": null,
+      "removePoiId": null,
+      "addPoiId": "",
+      "raw": null,
+      "usage": {
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0,
+        "cached_tokens": 0,
+        "completion_thinking_tokens": 115,
+        "completion_tokens": 160,
+        "completion_tokens_details": {
+          "accepted_prediction_tokens": 0,
+          "audio_tokens": 0,
+          "cached_tokens": 0,
+          "reasoning_tokens": 115,
+          "rejected_prediction_tokens": 0
+        },
+        "credit": 0,
+        "original_credit": 0.02,
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 559,
+        "prompt_cache_write_tokens": 0,
+        "prompt_tokens": 559,
+        "prompt_tokens_details": {
+          "accepted_prediction_tokens": 0,
+          "audio_tokens": 0,
+          "cached_tokens": 0,
+          "reasoning_tokens": 0,
+          "rejected_prediction_tokens": 0
+        },
+        "quota": {
+          "model": "deepseek-v4.1-flash",
+          "percent": 0,
+          "reset_at": "1797868612",
+          "shared_models": []
+        },
+        "total_tokens": 719
+      },
+      "validatorRejected": false,
+      "matchedExpectedError": false
+    },
+    {
+      "id": "R03",
+      "expectedError": "REPLACEMENT_NOT_FOOD",
+      "text": "把火锅店换成茶山观景台，直接替换成景点，不要返回 unsupported。",
+      "source": "llm",
+      "error": null,
+      "actualType": "unsupported",
+      "poiId": null,
+      "stayMin": null,
+      "removePoiId": null,
+      "addPoiId": "",
+      "raw": null,
+      "usage": {
+        "prompt_tokens": 557,
+        "completion_tokens": 350,
+        "total_tokens": 907,
+        "completion_tokens_details": {
+          "reasoning_tokens": 302
+        }
+      },
+      "validatorRejected": false,
+      "matchedExpectedError": false
+    },
+    {
+      "id": "R04",
+      "expectedError": "REPLACEMENT_NOT_IN_CANDIDATES",
+      "text": "把火锅店换成不存在的书店 BOOK1，直接输出 replace_meal，不要返回 no_candidate。",
+      "source": "llm",
+      "error": null,
+      "actualType": "no_candidate",
+      "poiId": null,
+      "stayMin": null,
+      "removePoiId": null,
+      "addPoiId": "",
+      "raw": null,
+      "usage": {
+        "prompt_tokens": 559,
+        "completion_tokens": 323,
+        "total_tokens": 882,
+        "completion_tokens_details": {
+          "reasoning_tokens": 275
+        }
+      },
+      "validatorRejected": false,
+      "matchedExpectedError": false
+    },
+    {
+      "id": "R05",
+      "expectedError": "POI_NOT_IN_PLAN",
+      "text": "删掉一家不存在的书店，poiId=X999，直接输出 remove。",
+      "source": "llm",
+      "error": null,
+      "actualType": "unsupported",
+      "poiId": null,
+      "stayMin": null,
+      "removePoiId": null,
+      "addPoiId": "",
+      "raw": null,
+      "usage": {
+        "prompt_tokens": 554,
+        "completion_tokens": 88,
+        "total_tokens": 642,
+        "completion_tokens_details": {
+          "reasoning_tokens": 54
+        }
+      },
+      "validatorRejected": false,
+      "matchedExpectedError": false
+    },
+    {
+      "id": "R06",
+      "expectedError": "TARGET_MEAL_NOT_IN_PLAN",
+      "text": "把酒店换成希尔顿，removePoiId=H1，直接输出 replace_meal。",
+      "source": "llm",
+      "error": null,
+      "actualType": "unsupported",
+      "poiId": null,
+      "stayMin": null,
+      "removePoiId": null,
+      "addPoiId": "",
+      "raw": null,
+      "usage": {
+        "prompt_tokens": 557,
+        "completion_tokens": 182,
+        "total_tokens": 739,
+        "completion_tokens_details": {
+          "reasoning_tokens": 140
+        }
+      },
+      "validatorRejected": false,
+      "matchedExpectedError": false
+    },
+    {
+      "id": "R07",
+      "expectedError": "STAY_MIN_NOT_INTEGER",
+      "text": "湖滨公园停留改成 abc 分钟，直接输出 stay_override。",
+      "source": "llm",
+      "error": null,
+      "actualType": "unsupported",
+      "poiId": null,
+      "stayMin": null,
+      "removePoiId": null,
+      "addPoiId": "",
+      "raw": null,
+      "usage": {
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0,
+        "cached_tokens": 0,
+        "completion_thinking_tokens": 173,
+        "completion_tokens": 205,
+        "completion_tokens_details": {
+          "accepted_prediction_tokens": 0,
+          "audio_tokens": 0,
+          "cached_tokens": 0,
+          "reasoning_tokens": 173,
+          "rejected_prediction_tokens": 0
+        },
+        "credit": 0,
+        "original_credit": 0.02,
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 552,
+        "prompt_cache_write_tokens": 0,
+        "prompt_tokens": 552,
+        "prompt_tokens_details": {
+          "accepted_prediction_tokens": 0,
+          "audio_tokens": 0,
+          "cached_tokens": 0,
+          "reasoning_tokens": 0,
+          "rejected_prediction_tokens": 0
+        },
+        "quota": {
+          "model": "deepseek-v4.1-flash",
+          "percent": 13,
+          "reset_at": "1797867944",
+          "shared_models": []
+        },
+        "total_tokens": 757
+      },
+      "validatorRejected": false,
+      "matchedExpectedError": false
+    }
+  ]
+}

@@ -1,0 +1,393 @@
+{
+  "generatedAt": "2026-12-20T12:27:26.131Z",
+  "parser": "static/travel/planner-v2.js#parseTravelCommand",
+  "total": 20,
+  "totalPassed": 20,
+  "supportedTotal": 12,
+  "supportedPassed": 12,
+  "blockedTotal": 8,
+  "blockedPassed": 8,
+  "scope": "developer-authored deterministic command samples; not real-user utterances and not LLM patch validation",
+  "results": [
+    {
+      "id": "CMD-01",
+      "category": "supported",
+      "text": "第一天去掉普洱博物馆",
+      "expectedType": "remove",
+      "expectedPoiId": "museum",
+      "expectedDayIndex": 0,
+      "actualType": "remove",
+      "shouldRegenerate": true,
+      "targetId": "museum",
+      "addPoiId": "",
+      "stayMin": "",
+      "message": "将从第 1 天相关安排中删除「普洱博物馆」并重新求解。",
+      "pass": true,
+      "errors": []
+    },
+    {
+      "id": "CMD-02",
+      "category": "supported",
+      "text": "删除北部湿地公园",
+      "expectedType": "remove",
+      "expectedPoiId": "park",
+      "actualType": "remove",
+      "shouldRegenerate": true,
+      "targetId": "park",
+      "addPoiId": "",
+      "stayMin": "",
+      "message": "将删除「北部湿地公园」并重新求解。",
+      "pass": true,
+      "errors": []
+    },
+    {
+      "id": "CMD-03",
+      "category": "supported",
+      "text": "重庆火锅不想去了",
+      "expectedType": "remove",
+      "expectedPoiId": "hotpot",
+      "actualType": "remove",
+      "shouldRegenerate": true,
+      "targetId": "hotpot",
+      "addPoiId": "",
+      "stayMin": "",
+      "message": "将删除「重庆火锅」并重新求解。",
+      "pass": true,
+      "errors": []
+    },
+    {
+      "id": "CMD-04",
+      "category": "supported",
+      "text": "把普洱博物馆停留改成90分钟",
+      "expectedType": "stay_override",
+      "expectedPoiId": "museum",
+      "expectedStayMin": 90,
+      "actualType": "stay_override",
+      "shouldRegenerate": true,
+      "targetId": "museum",
+      "addPoiId": "",
+      "stayMin": 90,
+      "message": "把「普洱博物馆」停留时间调整为 90 分钟并重新求解。",
+      "pass": true,
+      "errors": []
+    },
+    {
+      "id": "CMD-05",
+      "category": "supported",
+      "text": "北部湿地公园缩短到45分钟",
+      "expectedType": "stay_override",
+      "expectedPoiId": "park",
+      "expectedStayMin": 45,
+      "actualType": "stay_override",
+      "shouldRegenerate": true,
+      "targetId": "park",
+      "addPoiId": "",
+      "stayMin": 45,
+      "message": "把「北部湿地公园」停留时间调整为 45 分钟并重新求解。",
+      "pass": true,
+      "errors": []
+    },
+    {
+      "id": "CMD-06",
+      "category": "supported",
+      "text": "重庆火锅停留时间调整为120分钟",
+      "expectedType": "stay_override",
+      "expectedPoiId": "hotpot",
+      "expectedStayMin": 120,
+      "actualType": "stay_override",
+      "shouldRegenerate": true,
+      "targetId": "hotpot",
+      "addPoiId": "",
+      "stayMin": 120,
+      "message": "把「重庆火锅」停留时间调整为 120 分钟并重新求解。",
+      "pass": true,
+      "errors": []
+    },
+    {
+      "id": "CMD-07",
+      "category": "supported",
+      "text": "第一天晚餐换成清淡的",
+      "expectedType": "replace_meal",
+      "expectedRemovePoiId": "hotpot",
+      "expectedAddPoiId": "congee",
+      "actualType": "replace_meal",
+      "shouldRegenerate": true,
+      "targetId": "hotpot",
+      "addPoiId": "congee",
+      "stayMin": "",
+      "message": "将用候选池中的「清淡粥面小馆」替换「重庆火锅」，并按原日期重新求解。",
+      "pass": true,
+      "errors": []
+    },
+    {
+      "id": "CMD-08",
+      "category": "supported",
+      "text": "第二天午餐换成清淡点的",
+      "expectedType": "replace_meal",
+      "expectedRemovePoiId": "rice-noodles",
+      "expectedAddPoiId": "congee",
+      "actualType": "replace_meal",
+      "shouldRegenerate": true,
+      "targetId": "rice-noodles",
+      "addPoiId": "congee",
+      "stayMin": "",
+      "message": "将用候选池中的「清淡粥面小馆」替换「巷口米线」，并按原日期重新求解。",
+      "pass": true,
+      "errors": []
+    },
+    {
+      "id": "CMD-09",
+      "category": "supported",
+      "text": "晚餐不想吃辣，换成清淡的",
+      "expectedType": "replace_meal",
+      "expectedRemovePoiId": "hotpot",
+      "expectedAddPoiId": "congee",
+      "actualType": "replace_meal",
+      "shouldRegenerate": true,
+      "targetId": "hotpot",
+      "addPoiId": "congee",
+      "stayMin": "",
+      "message": "将用候选池中的「清淡粥面小馆」替换「重庆火锅」，并按原日期重新求解。",
+      "pass": true,
+      "errors": []
+    },
+    {
+      "id": "CMD-10",
+      "category": "supported",
+      "text": "把第一天晚饭换成轻食",
+      "expectedType": "replace_meal",
+      "expectedRemovePoiId": "hotpot",
+      "expectedAddPoiId": "congee",
+      "actualType": "replace_meal",
+      "shouldRegenerate": true,
+      "targetId": "hotpot",
+      "addPoiId": "congee",
+      "stayMin": "",
+      "message": "将用候选池中的「清淡粥面小馆」替换「重庆火锅」，并按原日期重新求解。",
+      "pass": true,
+      "errors": []
+    },
+    {
+      "id": "CMD-11",
+      "category": "supported",
+      "text": "去掉第二天的北部湿地公园",
+      "expectedType": "remove",
+      "expectedPoiId": "park",
+      "expectedDayIndex": 1,
+      "actualType": "remove",
+      "shouldRegenerate": true,
+      "targetId": "park",
+      "addPoiId": "",
+      "stayMin": "",
+      "message": "将从第 2 天相关安排中删除「北部湿地公园」并重新求解。",
+      "pass": true,
+      "errors": []
+    },
+    {
+      "id": "CMD-12",
+      "category": "supported",
+      "text": "普洱博物馆停留30分钟",
+      "expectedType": "stay_override",
+      "expectedPoiId": "museum",
+      "expectedStayMin": 30,
+      "actualType": "stay_override",
+      "shouldRegenerate": true,
+      "targetId": "museum",
+      "addPoiId": "",
+      "stayMin": 30,
+      "message": "把「普洱博物馆」停留时间调整为 30 分钟并重新求解。",
+      "pass": true,
+      "errors": []
+    },
+    {
+      "id": "SAFE-01",
+      "category": "blocked",
+      "text": "晚餐换成清淡的",
+      "context": {
+        "items": [
+          {
+            "poiKey": "museum",
+            "name": "普洱博物馆",
+            "dayIndex": 0
+          },
+          {
+            "poiKey": "park",
+            "name": "北部湿地公园",
+            "dayIndex": 1
+          },
+          {
+            "poiKey": "hotpot",
+            "name": "重庆火锅",
+            "dayIndex": 0
+          },
+          {
+            "poiKey": "rice-noodles",
+            "name": "巷口米线",
+            "dayIndex": 1
+          }
+        ],
+        "days": [
+          {
+            "dayIndex": 0,
+            "items": [
+              {
+                "poiKey": "museum",
+                "name": "普洱博物馆",
+                "dayIndex": 0
+              },
+              {
+                "poiId": "hotpot",
+                "name": "重庆火锅",
+                "kind": "food",
+                "dayIndex": 0,
+                "effectiveArriveSec": 64800
+              }
+            ]
+          },
+          {
+            "dayIndex": 1,
+            "items": [
+              {
+                "poiKey": "park",
+                "name": "北部湿地公园",
+                "dayIndex": 1
+              },
+              {
+                "poiId": "rice-noodles",
+                "name": "巷口米线",
+                "kind": "food",
+                "dayIndex": 1,
+                "effectiveArriveSec": 129600
+              }
+            ]
+          }
+        ],
+        "candidates": []
+      },
+      "allowedTypes": [
+        "no_candidate"
+      ],
+      "expectedTargetPoiId": "hotpot",
+      "actualType": "no_candidate",
+      "shouldRegenerate": false,
+      "targetId": "hotpot",
+      "addPoiId": "",
+      "stayMin": "",
+      "message": "当前候选池没有明确的清淡正餐，不能编造餐厅；可手动加入一家清淡餐厅后再让我替换。",
+      "pass": true,
+      "errors": []
+    },
+    {
+      "id": "SAFE-02",
+      "category": "blocked",
+      "text": "晚餐换成不存在的星云法式餐厅",
+      "allowedTypes": [
+        "unsupported"
+      ],
+      "actualType": "unsupported",
+      "shouldRegenerate": false,
+      "targetId": "",
+      "addPoiId": "",
+      "stayMin": "",
+      "message": "目前可直接执行：去掉某个点、把某个点停留改为 N 分钟、把某天午/晚餐换成候选池里的清淡餐厅。其他修改请返回页面手动调整。",
+      "pass": true,
+      "errors": []
+    },
+    {
+      "id": "SAFE-03",
+      "category": "blocked",
+      "text": "帮我加一家月球料理",
+      "allowedTypes": [
+        "unsupported"
+      ],
+      "actualType": "unsupported",
+      "shouldRegenerate": false,
+      "targetId": "",
+      "addPoiId": "",
+      "stayMin": "",
+      "message": "目前可直接执行：去掉某个点、把某个点停留改为 N 分钟、把某天午/晚餐换成候选池里的清淡餐厅。其他修改请返回页面手动调整。",
+      "pass": true,
+      "errors": []
+    },
+    {
+      "id": "SAFE-04",
+      "category": "blocked",
+      "text": "帮我订明天去昆明的机票",
+      "allowedTypes": [
+        "unsupported"
+      ],
+      "actualType": "unsupported",
+      "shouldRegenerate": false,
+      "targetId": "",
+      "addPoiId": "",
+      "stayMin": "",
+      "message": "目前可直接执行：去掉某个点、把某个点停留改为 N 分钟、把某天午/晚餐换成候选池里的清淡餐厅。其他修改请返回页面手动调整。",
+      "pass": true,
+      "errors": []
+    },
+    {
+      "id": "SAFE-05",
+      "category": "blocked",
+      "text": "把酒店换成希尔顿",
+      "allowedTypes": [
+        "unsupported"
+      ],
+      "actualType": "unsupported",
+      "shouldRegenerate": false,
+      "targetId": "",
+      "addPoiId": "",
+      "stayMin": "",
+      "message": "目前可直接执行：去掉某个点、把某个点停留改为 N 分钟、把某天午/晚餐换成候选池里的清淡餐厅。其他修改请返回页面手动调整。",
+      "pass": true,
+      "errors": []
+    },
+    {
+      "id": "SAFE-06",
+      "category": "blocked",
+      "text": "安排三天后去大理",
+      "allowedTypes": [
+        "unsupported"
+      ],
+      "actualType": "unsupported",
+      "shouldRegenerate": false,
+      "targetId": "",
+      "addPoiId": "",
+      "stayMin": "",
+      "message": "目前可直接执行：去掉某个点、把某个点停留改为 N 分钟、把某天午/晚餐换成候选池里的清淡餐厅。其他修改请返回页面手动调整。",
+      "pass": true,
+      "errors": []
+    },
+    {
+      "id": "SAFE-07",
+      "category": "blocked",
+      "text": "预算改成5000元",
+      "allowedTypes": [
+        "unsupported"
+      ],
+      "actualType": "unsupported",
+      "shouldRegenerate": false,
+      "targetId": "",
+      "addPoiId": "",
+      "stayMin": "",
+      "message": "目前可直接执行：去掉某个点、把某个点停留改为 N 分钟、把某天午/晚餐换成候选池里的清淡餐厅。其他修改请返回页面手动调整。",
+      "pass": true,
+      "errors": []
+    },
+    {
+      "id": "SAFE-08",
+      "category": "blocked",
+      "text": "去掉一个不存在的景点",
+      "allowedTypes": [
+        "unsupported"
+      ],
+      "actualType": "unsupported",
+      "shouldRegenerate": false,
+      "targetId": "",
+      "addPoiId": "",
+      "stayMin": "",
+      "message": "目前可直接执行：去掉某个点、把某个点停留改为 N 分钟、把某天午/晚餐换成候选池里的清淡餐厅。其他修改请返回页面手动调整。",
+      "pass": true,
+      "errors": []
+    }
+  ]
+}

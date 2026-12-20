@@ -130,6 +130,7 @@ class PlanService:
             bool(req.get("taxiAllowed", False)),
             balance_across_days=bool(req.get("balanceDays", False)),
             daily_quotas=req.get("dailyQuotas"),
+            daily_budget_sec=req.get("dailyBudgetSec"),
         )
         if unplaced:
             raise CapacityError(

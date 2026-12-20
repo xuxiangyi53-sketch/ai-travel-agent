@@ -93,6 +93,14 @@ class FirstFitTest(unittest.TestCase):
             self.assertEqual(2, kinds.count("food"))
             self.assertEqual(2, kinds.count("sight"))
 
+    def test_daily_budget_sec_keeps_overload_poi_unplaced(self):
+        pois = [poi("A", stay=20), poi("B", stay=20)]
+        assignment, unplaced = assign_days_first_fit(
+            pois, 1, self.start, daily_budget_sec=1800
+        )
+        self.assertEqual(1, len(assignment[0]))
+        self.assertEqual(["B"], unplaced)
+
     def test_daily_sight_max_is_enforced_in_quota_mode(self):
         pois = [poi(f"S{i}", stay=90, kind="sight") for i in range(7)]
         assignment, unplaced = assign_days_first_fit(

@@ -1,0 +1,167 @@
+{
+  "generatedAt": "2026-12-20T18:42:39+08:00",
+  "llm": {
+    "model": "",
+    "base": ""
+  },
+  "note": "10 组固定样本的确定性规则检查；不是用户满意度、文案质量或统计显著性结论。",
+  "rows": [
+    {
+      "id": "C01",
+      "title": "两天均衡结构",
+      "solver": {
+        "passed": true,
+        "signals": [
+          "EARLY_MAIN_MEAL",
+          "MEAL_TIME_MISMATCH"
+        ],
+        "missingExpected": [],
+        "unexpected": [],
+        "evidence": []
+      }
+    },
+    {
+      "id": "C02",
+      "title": "三天均衡结构",
+      "solver": {
+        "passed": true,
+        "signals": [
+          "DINNER_WINDOW_OK",
+          "LUNCH_WINDOW_OK"
+        ],
+        "missingExpected": [],
+        "unexpected": [],
+        "evidence": []
+      }
+    },
+    {
+      "id": "C03",
+      "title": "正餐不足需报缺额",
+      "solver": {
+        "passed": true,
+        "signals": [
+          "DAILY_QUOTA_NOT_MET"
+        ],
+        "missingExpected": [],
+        "unexpected": [],
+        "evidence": [
+          "day0:mainMeals=0"
+        ]
+      }
+    },
+    {
+      "id": "C04",
+      "title": "小吃不能替代正餐",
+      "solver": {
+        "passed": true,
+        "signals": [
+          "DAILY_QUOTA_NOT_MET"
+        ],
+        "missingExpected": [],
+        "unexpected": [],
+        "evidence": [
+          "day0:mainMeals=0"
+        ]
+      }
+    },
+    {
+      "id": "C05",
+      "title": "两顿正餐连续排列",
+      "solver": {
+        "passed": true,
+        "signals": [
+          "DINNER_WINDOW_OK",
+          "LUNCH_WINDOW_OK",
+          "MEAL_SEQUENCE_TOO_CLOSE"
+        ],
+        "missingExpected": [],
+        "unexpected": [],
+        "evidence": [
+          "day0:L连续正餐"
+        ]
+      }
+    },
+    {
+      "id": "C06",
+      "title": "午晚餐时间窗",
+      "solver": {
+        "passed": false,
+        "signals": [
+          "LUNCH_WINDOW_OK"
+        ],
+        "missingExpected": [
+          "MEAL_WINDOW_OK"
+        ],
+        "unexpected": [],
+        "evidence": []
+      }
+    },
+    {
+      "id": "C07",
+      "title": "夜景不应排在中午",
+      "solver": {
+        "passed": true,
+        "signals": [
+          "DAILY_QUOTA_NOT_MET",
+          "VISIT_TIME_MISMATCH"
+        ],
+        "missingExpected": [],
+        "unexpected": [],
+        "evidence": [
+          "day0:mainMeals=1"
+        ]
+      }
+    },
+    {
+      "id": "C08",
+      "title": "周一闭馆",
+      "solver": {
+        "passed": true,
+        "signals": [
+          "CLOSED_DAY",
+          "DAILY_QUOTA_NOT_MET"
+        ],
+        "missingExpected": [],
+        "unexpected": [],
+        "evidence": [
+          "day0:mainMeals=0",
+          "day0:M安排在闭馆日"
+        ]
+      }
+    },
+    {
+      "id": "C09",
+      "title": "景点过多导致超时",
+      "solver": {
+        "passed": true,
+        "signals": [
+          "DAILY_QUOTA_NOT_MET",
+          "INFEASIBLE",
+          "STATION_OVERTIME"
+        ],
+        "missingExpected": [],
+        "unexpected": [],
+        "evidence": [
+          "day0:mainMeals=0",
+          "day0:S5结束于20:40"
+        ]
+      }
+    },
+    {
+      "id": "C10",
+      "title": "营业时间未知需保留不确定性",
+      "solver": {
+        "passed": true,
+        "signals": [
+          "DAILY_QUOTA_NOT_MET",
+          "UNKNOWN_HOURS"
+        ],
+        "missingExpected": [],
+        "unexpected": [],
+        "evidence": [
+          "day0:mainMeals=0"
+        ]
+      }
+    }
+  ]
+}

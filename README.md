@@ -166,9 +166,12 @@ node --check static/travel/planner-v2.js
 
 # 前端纯函数测试
 node --test tests_travel/planner_js.test.js
+
+# 十道难题三臂骨架；默认只跑 solver，--llm 才调用 A/B 大模型臂
+.venv/bin/python eval/v24_hardcase_compare.py --llm --runs 5
 ```
 
-最近一次本地验证：旅行模块 32 项、solver 129 项、前端 JS 23 项通过。V24 产品规则场景见 [V24 评测矩阵](docs/V24_PRODUCT_EVAL_MATRIX.md)。
+2026-12-21 本地实跑：旅行后端 45 项、solver 131 项、前端 JS 28 项通过，合计 204 项。V24 产品规则场景见 [V24 评测矩阵](docs/V24_PRODUCT_EVAL_MATRIX.md)；20 条局部调整命令样本见 [`eval/v24_command_runs/`](eval/v24_command_runs/)；十道难题三臂对照汇总见 [`eval/v24_hardcase_runs/`](eval/v24_hardcase_runs/)。LLM patch 提案需经规则校验，失败回退确定性解析；五重复结果仅来自开发者构造样本，不外推模型能力或成本优劣。
 
 ## 数据来源与限制
 

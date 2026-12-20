@@ -1,0 +1,7 @@
+﻿dataset,arm,prompt,completion,prompt_per_call,completion_per_call,offpeak_cny,peak_cny,offpeak_per_call,peak_per_call
+main,C_solver,0,0,0.0,0.0,0.0,0.0,0.0,0.0
+main,A_pure,43857,59594,877.1,1191.9,0.2822,0.5645,0.00564,0.01129
+main,B_rules,49808,117715,996.2,2354.3,0.5207,1.0413,0.01041,0.02083
+c1_prime,C_solver,0,0,0.0,0.0,0.0,0.0,0.0,0.0
+c1_prime,A_pure,4900,747,980.0,149.4,0.0079,0.0158,0.00158,0.00316
+c1_prime,B_rules,5585,1695,1117.0,339.0,0.0124,0.0247,0.00247,0.00495

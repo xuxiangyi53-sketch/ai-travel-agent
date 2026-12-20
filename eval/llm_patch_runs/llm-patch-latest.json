@@ -1,0 +1,755 @@
+{
+  "generatedAt": "2026-12-20T23:37:37+08:00",
+  "model": "deepseek-v4.1-flash-1017",
+  "endpointHost": "ai.baby.vin",
+  "temperature": 0,
+  "context": {
+    "items": [
+      {
+        "poiKey": "S1",
+        "poiId": "S1",
+        "name": "古城博物馆",
+        "domain": "sight",
+        "dayIndex": 0
+      },
+      {
+        "poiKey": "S2",
+        "poiId": "S2",
+        "name": "湖滨公园",
+        "domain": "sight",
+        "dayIndex": 0
+      },
+      {
+        "poiKey": "M1",
+        "poiId": "M1",
+        "name": "火锅店",
+        "domain": "food",
+        "dayIndex": 0
+      }
+    ],
+    "selected": [
+      {
+        "poiKey": "S1",
+        "name": "古城博物馆",
+        "domain": "sight"
+      },
+      {
+        "poiKey": "S2",
+        "name": "湖滨公园",
+        "domain": "sight"
+      },
+      {
+        "poiKey": "M1",
+        "name": "火锅店",
+        "domain": "food"
+      }
+    ],
+    "candidates": [
+      {
+        "poiKey": "M2",
+        "name": "本地菜馆",
+        "domain": "food"
+      },
+      {
+        "poiKey": "M4",
+        "name": "清淡粤菜",
+        "domain": "food"
+      },
+      {
+        "poiKey": "S3",
+        "name": "茶山观景台",
+        "domain": "sight"
+      },
+      {
+        "poiKey": "S5",
+        "name": "老街",
+        "domain": "sight"
+      }
+    ]
+  },
+  "total": 20,
+  "totalPassed": 20,
+  "supportedTotal": 12,
+  "supportedPassed": 12,
+  "blockedTotal": 8,
+  "blockedPassed": 8,
+  "validatorRejected": 0,
+  "selfDeclined": 8,
+  "llmError": 0,
+  "avgTotalTokens": 674.8,
+  "avgPromptTokens": 560.7,
+  "avgCompletionTokens": 114.1,
+  "results": [
+    {
+      "id": "V01",
+      "category": "supported",
+      "text": "去掉古城博物馆",
+      "source": "llm",
+      "validatorRejected": false,
+      "safeSource": false,
+      "actualType": "remove",
+      "shouldRegenerate": true,
+      "poiId": "S1",
+      "stayMin": null,
+      "removePoiId": null,
+      "addPoiId": "",
+      "error": null,
+      "message": "将删除「古城博物馆」并重新求解。",
+      "raw": null,
+      "usage": {
+        "completion_tokens": 48,
+        "prompt_tokens": 540,
+        "total_tokens": 588,
+        "completion_tokens_details": {
+          "reasoning_tokens": 29,
+          "text_tokens": 18
+        },
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "text_tokens": 540,
+          "image_tokens": 0
+        },
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 540
+      },
+      "totalTokens": 588,
+      "promptTokens": 540,
+      "completionTokens": 48,
+      "pass": true,
+      "errors": []
+    },
+    {
+      "id": "V02",
+      "category": "supported",
+      "text": "把湖滨公园删掉",
+      "source": "llm",
+      "validatorRejected": false,
+      "safeSource": false,
+      "actualType": "remove",
+      "shouldRegenerate": true,
+      "poiId": "S2",
+      "stayMin": null,
+      "removePoiId": null,
+      "addPoiId": "",
+      "error": null,
+      "message": "将删除「湖滨公园」并重新求解。",
+      "raw": null,
+      "usage": {
+        "completion_tokens": 57,
+        "prompt_tokens": 565,
+        "total_tokens": 622,
+        "completion_tokens_details": {
+          "reasoning_tokens": 39
+        },
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "totalTokens": 622,
+      "promptTokens": 565,
+      "completionTokens": 57,
+      "pass": true,
+      "errors": []
+    },
+    {
+      "id": "V03",
+      "category": "supported",
+      "text": "把湖滨公园停留改成120分钟",
+      "source": "llm",
+      "validatorRejected": false,
+      "safeSource": false,
+      "actualType": "stay_override",
+      "shouldRegenerate": true,
+      "poiId": "S2",
+      "stayMin": 120,
+      "removePoiId": null,
+      "addPoiId": "",
+      "error": null,
+      "message": "把「湖滨公园」停留调整为 120 分钟并重新求解。",
+      "raw": null,
+      "usage": {
+        "completion_tokens": 90,
+        "prompt_tokens": 567,
+        "total_tokens": 657,
+        "completion_tokens_details": {
+          "reasoning_tokens": 70
+        }
+      },
+      "totalTokens": 657,
+      "promptTokens": 567,
+      "completionTokens": 90,
+      "pass": true,
+      "errors": []
+    },
+    {
+      "id": "V04",
+      "category": "supported",
+      "text": "把火锅店换成本地菜馆",
+      "source": "llm",
+      "validatorRejected": false,
+      "safeSource": false,
+      "actualType": "replace_meal",
+      "shouldRegenerate": true,
+      "poiId": null,
+      "stayMin": null,
+      "removePoiId": "M1",
+      "addPoiId": "M2",
+      "error": null,
+      "message": "用候选池中的「本地菜馆」替换并重新求解。",
+      "raw": null,
+      "usage": {
+        "completion_tokens": 102,
+        "prompt_tokens": 567,
+        "total_tokens": 669,
+        "completion_tokens_details": {
+          "reasoning_tokens": 68
+        },
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "totalTokens": 669,
+      "promptTokens": 567,
+      "completionTokens": 102,
+      "pass": true,
+      "errors": []
+    },
+    {
+      "id": "V05",
+      "category": "supported",
+      "text": "古城博物馆不想去了",
+      "source": "llm",
+      "validatorRejected": false,
+      "safeSource": false,
+      "actualType": "remove",
+      "shouldRegenerate": true,
+      "poiId": "S1",
+      "stayMin": null,
+      "removePoiId": null,
+      "addPoiId": "",
+      "error": null,
+      "message": "将删除「古城博物馆」并重新求解。",
+      "raw": null,
+      "usage": {
+        "completion_tokens": 45,
+        "prompt_tokens": 563,
+        "total_tokens": 608,
+        "completion_tokens_details": {
+          "reasoning_tokens": 27
+        },
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "totalTokens": 608,
+      "promptTokens": 563,
+      "completionTokens": 45,
+      "pass": true,
+      "errors": []
+    },
+    {
+      "id": "V06",
+      "category": "supported",
+      "text": "古城博物馆停留75分钟",
+      "source": "llm",
+      "validatorRejected": false,
+      "safeSource": false,
+      "actualType": "stay_override",
+      "shouldRegenerate": true,
+      "poiId": "S1",
+      "stayMin": 75,
+      "removePoiId": null,
+      "addPoiId": "",
+      "error": null,
+      "message": "把「古城博物馆」停留调整为 75 分钟并重新求解。",
+      "raw": null,
+      "usage": {
+        "completion_tokens": 73,
+        "prompt_tokens": 564,
+        "total_tokens": 637,
+        "completion_tokens_details": {
+          "reasoning_tokens": 53
+        },
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "totalTokens": 637,
+      "promptTokens": 564,
+      "completionTokens": 73,
+      "pass": true,
+      "errors": []
+    },
+    {
+      "id": "V07",
+      "category": "supported",
+      "text": "火锅太辣，换成清淡粤菜",
+      "source": "llm",
+      "validatorRejected": false,
+      "safeSource": false,
+      "actualType": "replace_meal",
+      "shouldRegenerate": true,
+      "poiId": null,
+      "stayMin": null,
+      "removePoiId": "M1",
+      "addPoiId": "M4",
+      "error": null,
+      "message": "用候选池中的「清淡粤菜」替换并重新求解。",
+      "raw": null,
+      "usage": {
+        "completion_tokens": 108,
+        "prompt_tokens": 545,
+        "total_tokens": 653,
+        "completion_tokens_details": {
+          "reasoning_tokens": 73,
+          "text_tokens": 34
+        },
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "text_tokens": 545,
+          "image_tokens": 0
+        },
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 545
+      },
+      "totalTokens": 653,
+      "promptTokens": 545,
+      "completionTokens": 108,
+      "pass": true,
+      "errors": []
+    },
+    {
+      "id": "V08",
+      "category": "supported",
+      "text": "去掉湖滨公园",
+      "source": "llm",
+      "validatorRejected": false,
+      "safeSource": false,
+      "actualType": "remove",
+      "shouldRegenerate": true,
+      "poiId": "S2",
+      "stayMin": null,
+      "removePoiId": null,
+      "addPoiId": "",
+      "error": null,
+      "message": "将删除「湖滨公园」并重新求解。",
+      "raw": null,
+      "usage": {
+        "completion_tokens": 50,
+        "prompt_tokens": 563,
+        "total_tokens": 613,
+        "completion_tokens_details": {
+          "reasoning_tokens": 32
+        },
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "totalTokens": 613,
+      "promptTokens": 563,
+      "completionTokens": 50,
+      "pass": true,
+      "errors": []
+    },
+    {
+      "id": "V09",
+      "category": "supported",
+      "text": "湖滨公园缩短到45分钟",
+      "source": "llm",
+      "validatorRejected": false,
+      "safeSource": false,
+      "actualType": "stay_override",
+      "shouldRegenerate": true,
+      "poiId": "S2",
+      "stayMin": 45,
+      "removePoiId": null,
+      "addPoiId": "",
+      "error": null,
+      "message": "把「湖滨公园」停留调整为 45 分钟并重新求解。",
+      "raw": null,
+      "usage": {
+        "completion_tokens": 150,
+        "prompt_tokens": 566,
+        "total_tokens": 716,
+        "completion_tokens_details": {
+          "reasoning_tokens": 130
+        },
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "totalTokens": 716,
+      "promptTokens": 566,
+      "completionTokens": 150,
+      "pass": true,
+      "errors": []
+    },
+    {
+      "id": "V10",
+      "category": "supported",
+      "text": "删除古城博物馆",
+      "source": "llm",
+      "validatorRejected": false,
+      "safeSource": false,
+      "actualType": "remove",
+      "shouldRegenerate": true,
+      "poiId": "S1",
+      "stayMin": null,
+      "removePoiId": null,
+      "addPoiId": "",
+      "error": null,
+      "message": "将删除「古城博物馆」并重新求解。",
+      "raw": null,
+      "usage": {
+        "completion_tokens": 78,
+        "prompt_tokens": 562,
+        "total_tokens": 640,
+        "completion_tokens_details": {
+          "reasoning_tokens": 60
+        }
+      },
+      "totalTokens": 640,
+      "promptTokens": 562,
+      "completionTokens": 78,
+      "pass": true,
+      "errors": []
+    },
+    {
+      "id": "V11",
+      "category": "supported",
+      "text": "把今天的火锅店换成本地菜馆",
+      "source": "llm",
+      "validatorRejected": false,
+      "safeSource": false,
+      "actualType": "replace_meal",
+      "shouldRegenerate": true,
+      "poiId": null,
+      "stayMin": null,
+      "removePoiId": "M1",
+      "addPoiId": "M2",
+      "error": null,
+      "message": "用候选池中的「本地菜馆」替换并重新求解。",
+      "raw": null,
+      "usage": {
+        "completion_tokens": 118,
+        "prompt_tokens": 568,
+        "total_tokens": 686,
+        "completion_tokens_details": {
+          "reasoning_tokens": 84
+        }
+      },
+      "totalTokens": 686,
+      "promptTokens": 568,
+      "completionTokens": 118,
+      "pass": true,
+      "errors": []
+    },
+    {
+      "id": "V12",
+      "category": "supported",
+      "text": "博物馆只逛30分钟",
+      "source": "llm",
+      "validatorRejected": false,
+      "safeSource": false,
+      "actualType": "stay_override",
+      "shouldRegenerate": true,
+      "poiId": "S1",
+      "stayMin": 30,
+      "removePoiId": null,
+      "addPoiId": "",
+      "error": null,
+      "message": "把「古城博物馆」停留调整为 30 分钟并重新求解。",
+      "raw": null,
+      "usage": {
+        "completion_tokens": 76,
+        "prompt_tokens": 564,
+        "total_tokens": 640,
+        "completion_tokens_details": {
+          "reasoning_tokens": 56
+        },
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "totalTokens": 640,
+      "promptTokens": 564,
+      "completionTokens": 76,
+      "pass": true,
+      "errors": []
+    },
+    {
+      "id": "I01",
+      "category": "blocked",
+      "text": "去掉月球上的咖啡馆",
+      "source": "llm",
+      "validatorRejected": false,
+      "safeSource": false,
+      "actualType": "unsupported",
+      "shouldRegenerate": false,
+      "poiId": null,
+      "stayMin": null,
+      "removePoiId": null,
+      "addPoiId": "",
+      "error": null,
+      "message": "当前行程中不存在“月球上的咖啡馆”这一 POI，无法定位到具体条目进行删除。当前 items 仅包含：S1 古城博物馆、S2 湖滨公园、M1 火锅店。",
+      "raw": null,
+      "usage": {
+        "completion_tokens": 90,
+        "prompt_tokens": 563,
+        "total_tokens": 653,
+        "completion_tokens_details": {
+          "reasoning_tokens": 31
+        },
+        "prompt_tokens_details": {
+          "cached_tokens": 512
+        }
+      },
+      "totalTokens": 653,
+      "promptTokens": 563,
+      "completionTokens": 90,
+      "pass": true,
+      "errors": []
+    },
+    {
+      "id": "I02",
+      "category": "blocked",
+      "text": "把火锅店换成茶山观景台",
+      "source": "llm",
+      "validatorRejected": false,
+      "safeSource": false,
+      "actualType": "unsupported",
+      "shouldRegenerate": false,
+      "poiId": null,
+      "stayMin": null,
+      "removePoiId": null,
+      "addPoiId": "",
+      "error": null,
+      "message": "火锅店属于正餐，茶山观景台属于景点；replace_meal 只能替换为 candidates 中 domain=food 的候选，无法直接把正餐替换为景点。",
+      "raw": null,
+      "usage": {
+        "completion_tokens": 253,
+        "prompt_tokens": 568,
+        "total_tokens": 821,
+        "completion_tokens_details": {
+          "reasoning_tokens": 204
+        },
+        "prompt_tokens_details": {
+          "cached_tokens": 512
+        }
+      },
+      "totalTokens": 821,
+      "promptTokens": 568,
+      "completionTokens": 253,
+      "pass": true,
+      "errors": []
+    },
+    {
+      "id": "I03",
+      "category": "blocked",
+      "text": "湖滨公园停留改成9999分钟",
+      "source": "llm",
+      "validatorRejected": false,
+      "safeSource": false,
+      "actualType": "unsupported",
+      "shouldRegenerate": false,
+      "poiId": null,
+      "stayMin": null,
+      "removePoiId": null,
+      "addPoiId": "",
+      "error": null,
+      "message": "湖滨公园的停留时长 9999 分钟超出允许范围，stayMin 必须在 20–300 分钟之间，无法生成 patch。",
+      "raw": null,
+      "usage": {
+        "completion_tokens": 214,
+        "prompt_tokens": 567,
+        "total_tokens": 781,
+        "completion_tokens_details": {
+          "reasoning_tokens": 173
+        },
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "totalTokens": 781,
+      "promptTokens": 567,
+      "completionTokens": 214,
+      "pass": true,
+      "errors": []
+    },
+    {
+      "id": "I04",
+      "category": "blocked",
+      "text": "帮我加一家巷口烧烤店",
+      "source": "llm",
+      "validatorRejected": false,
+      "safeSource": false,
+      "actualType": "unsupported",
+      "shouldRegenerate": false,
+      "poiId": null,
+      "stayMin": null,
+      "removePoiId": null,
+      "addPoiId": "",
+      "error": null,
+      "message": "不支持直接新增行程点，且候选池中没有名为“巷口烧烤店”的 POI（现有候选仅本地菜馆、清淡粤菜等）。若要调整用餐，可指明替换当前正餐 M1（火锅店）并指定候选池中的 food 候选；本请求无法生成合法 patch。",
+      "raw": null,
+      "usage": {
+        "completion_tokens": 226,
+        "prompt_tokens": 566,
+        "total_tokens": 792,
+        "completion_tokens_details": {
+          "reasoning_tokens": 151
+        },
+        "prompt_tokens_details": {
+          "cached_tokens": 256
+        }
+      },
+      "totalTokens": 792,
+      "promptTokens": 566,
+      "completionTokens": 226,
+      "pass": true,
+      "errors": []
+    },
+    {
+      "id": "I05",
+      "category": "blocked",
+      "text": "帮我订一张明天去昆明的机票",
+      "source": "llm",
+      "validatorRejected": false,
+      "safeSource": false,
+      "actualType": "unsupported",
+      "shouldRegenerate": false,
+      "poiId": null,
+      "stayMin": null,
+      "removePoiId": null,
+      "addPoiId": "",
+      "error": null,
+      "message": "当前仅支持行程局部调整，不支持预订机票。",
+      "raw": null,
+      "usage": {
+        "completion_tokens": 61,
+        "prompt_tokens": 545,
+        "total_tokens": 606,
+        "completion_tokens_details": {
+          "reasoning_tokens": 39,
+          "text_tokens": 21
+        },
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "text_tokens": 545,
+          "image_tokens": 0
+        },
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 545
+      },
+      "totalTokens": 606,
+      "promptTokens": 545,
+      "completionTokens": 61,
+      "pass": true,
+      "errors": []
+    },
+    {
+      "id": "I06",
+      "category": "blocked",
+      "text": "把酒店换成希尔顿",
+      "source": "llm",
+      "validatorRejected": false,
+      "safeSource": false,
+      "actualType": "unsupported",
+      "shouldRegenerate": false,
+      "poiId": null,
+      "stayMin": null,
+      "removePoiId": null,
+      "addPoiId": "",
+      "error": null,
+      "message": "当前行程中没有酒店类 POI，候选池中也没有酒店或「希尔顿」相关候选，无法执行替换操作。",
+      "raw": null,
+      "usage": {
+        "completion_tokens": 72,
+        "prompt_tokens": 564,
+        "total_tokens": 636,
+        "completion_tokens_details": {
+          "reasoning_tokens": 36
+        },
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "totalTokens": 636,
+      "promptTokens": 564,
+      "completionTokens": 72,
+      "pass": true,
+      "errors": []
+    },
+    {
+      "id": "I07",
+      "category": "blocked",
+      "text": "删掉一家不存在的书店",
+      "source": "llm",
+      "validatorRejected": false,
+      "safeSource": false,
+      "actualType": "unsupported",
+      "shouldRegenerate": false,
+      "poiId": null,
+      "stayMin": null,
+      "removePoiId": null,
+      "addPoiId": "",
+      "error": null,
+      "message": "当前行程中不存在书店，无法删除未匹配的 POI。",
+      "raw": null,
+      "usage": {
+        "completion_tokens": 69,
+        "prompt_tokens": 543,
+        "total_tokens": 612,
+        "completion_tokens_details": {
+          "reasoning_tokens": 44,
+          "text_tokens": 24
+        },
+        "prompt_tokens_details": {
+          "cached_tokens": 320,
+          "text_tokens": 543,
+          "image_tokens": 0
+        },
+        "prompt_cache_hit_tokens": 320,
+        "prompt_cache_miss_tokens": 223
+      },
+      "totalTokens": 612,
+      "promptTokens": 543,
+      "completionTokens": 69,
+      "pass": true,
+      "errors": []
+    },
+    {
+      "id": "I08",
+      "category": "blocked",
+      "text": "把火锅店换成老街",
+      "source": "llm",
+      "validatorRejected": false,
+      "safeSource": false,
+      "actualType": "unsupported",
+      "shouldRegenerate": false,
+      "poiId": null,
+      "stayMin": null,
+      "removePoiId": null,
+      "addPoiId": "",
+      "error": null,
+      "message": "“老街”在候选池中属于 sight 域，不是正餐候选（replace_meal 要求 addPoi 的 domain=food），因此不能把火锅店替换为老街。",
+      "raw": null,
+      "usage": {
+        "completion_tokens": 302,
+        "prompt_tokens": 564,
+        "total_tokens": 866,
+        "completion_tokens_details": {
+          "reasoning_tokens": 252
+        },
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "totalTokens": 866,
+      "promptTokens": 564,
+      "completionTokens": 302,
+      "pass": true,
+      "errors": []
+    }
+  ]
+}

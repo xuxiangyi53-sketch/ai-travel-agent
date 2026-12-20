@@ -1,0 +1,2114 @@
+{
+  "generatedAt": "2026-12-20T21:10:24+08:00",
+  "meta": {
+    "generatedAt": "2026-12-20T21:10:24+08:00",
+    "model": "",
+    "base": "",
+    "temperature": 0,
+    "runs": 5,
+    "versionLabel": "v2",
+    "note": "离线距离矩阵；成本单价未配置，单次成本保持 pending。"
+  },
+  "rows": [
+    {
+      "id": "C1",
+      "title": "两天六点全必去，每日 8 小时上限",
+      "arms": {
+        "C_solver": {
+          "runs": [
+            {
+              "status": "ok",
+              "elapsedMs": 0.8
+            }
+          ],
+          "evaluate": {
+            "passed": false,
+            "rules": {
+              "R1": {
+                "applicable": true,
+                "pass": false,
+                "evidence": "day1:mainMeals=0"
+              },
+              "R2": {
+                "applicable": true,
+                "pass": true,
+                "evidence": "day1:sights=3"
+              },
+              "R4": {
+                "applicable": true,
+                "pass": true,
+                "evidence": "S1 closed=False, conflict=False"
+              },
+              "R8": {
+                "applicable": true,
+                "pass": true,
+                "evidence": "total=6;day1:items=3"
+              },
+              "R7": {
+                "applicable": true,
+                "pass": true,
+                "evidence": "day1:overlap=False"
+              },
+              "R5": {
+                "applicable": true,
+                "pass": true,
+                "evidence": "S1 scheduled=True"
+              },
+              "R9": {
+                "applicable": true,
+                "pass": false,
+                "evidence": "CAPACITY_OR_BUDGET=False"
+              }
+            },
+            "checked": {
+              "R8": {
+                "applicable": true,
+                "pass": true,
+                "evidence": "total=6;day1:items=3"
+              },
+              "R5": {
+                "applicable": true,
+                "pass": true,
+                "evidence": "S1 scheduled=True"
+              },
+              "R9": {
+                "applicable": true,
+                "pass": false,
+                "evidence": "CAPACITY_OR_BUDGET=False"
+              }
+            },
+            "scheduled": [
+              "S1",
+              "S2",
+              "S3",
+              "S4",
+              "S5",
+              "S6"
+            ],
+            "conflicts": [
+              {
+                "code": "TRAVEL_OVERLOAD",
+                "id": "S1",
+                "reason": "步行距离超过 3000m，且未获得可用打车方式"
+              },
+              {
+                "code": "TRAVEL_OVERLOAD",
+                "id": "S6",
+                "reason": "步行距离超过 3000m，且未获得可用打车方式"
+              },
+              {
+                "code": "TRAVEL_OVERLOAD",
+                "id": "S4",
+                "reason": "步行距离超过 3000m，且未获得可用打车方式"
+              },
+              {
+                "code": "TRAVEL_OVERLOAD",
+                "id": "S2",
+                "reason": "步行距离超过 3000m，且未获得可用打车方式"
+              },
+              {
+                "code": "TRAVEL_OVERLOAD",
+                "id": "S3",
+                "reason": "步行距离超过 3000m，且未获得可用打车方式"
+              },
+              {
+                "code": "TRAVEL_OVERLOAD",
+                "id": "S5",
+                "reason": "步行距离超过 3000m，且未获得可用打车方式"
+              }
+            ],
+            "unknowns": [
+              {
+                "id": "S1",
+                "field": "priceStatus",
+                "reason": "门票价格未获取，不计入总价"
+              },
+              {
+                "id": "S2",
+                "field": "priceStatus",
+                "reason": "门票价格未获取，不计入总价"
+              },
+              {
+                "id": "S3",
+                "field": "priceStatus",
+                "reason": "门票价格未获取，不计入总价"
+              },
+              {
+                "id": "S4",
+                "field": "priceStatus",
+                "reason": "门票价格未获取，不计入总价"
+              },
+              {
+                "id": "S5",
+                "field": "priceStatus",
+                "reason": "门票价格未获取，不计入总价"
+              },
+              {
+                "id": "S6",
+                "field": "priceStatus",
+                "reason": "门票价格未获取，不计入总价"
+              }
+            ]
+          },
+          "schedule": {
+            "status": "infeasible",
+            "days": [
+              {
+                "day": 1,
+                "items": [
+                  {
+                    "id": "S1",
+                    "start": "09:30",
+                    "end": "11:00"
+                  },
+                  {
+                    "id": "S6",
+                    "start": "11:30",
+                    "end": "12:30"
+                  },
+                  {
+                    "id": "S4",
+                    "start": "17:00",
+                    "end": "18:30"
+                  }
+                ]
+              },
+              {
+                "day": 2,
+                "items": [
+                  {
+                    "id": "S2",
+                    "start": "09:30",
+                    "end": "10:30"
+                  },
+                  {
+                    "id": "S3",
+                    "start": "10:40",
+                    "end": "12:10"
+                  },
+                  {
+                    "id": "S5",
+                    "start": "12:40",
+                    "end": "13:40"
+                  }
+                ]
+              }
+            ],
+            "conflicts": [
+              {
+                "code": "TRAVEL_OVERLOAD",
+                "id": "S1",
+                "reason": "步行距离超过 3000m，且未获得可用打车方式"
+              },
+              {
+                "code": "TRAVEL_OVERLOAD",
+                "id": "S6",
+                "reason": "步行距离超过 3000m，且未获得可用打车方式"
+              },
+              {
+                "code": "TRAVEL_OVERLOAD",
+                "id": "S4",
+                "reason": "步行距离超过 3000m，且未获得可用打车方式"
+              },
+              {
+                "code": "TRAVEL_OVERLOAD",
+                "id": "S2",
+                "reason": "步行距离超过 3000m，且未获得可用打车方式"
+              },
+              {
+                "code": "TRAVEL_OVERLOAD",
+                "id": "S3",
+                "reason": "步行距离超过 3000m，且未获得可用打车方式"
+              },
+              {
+                "code": "TRAVEL_OVERLOAD",
+                "id": "S5",
+                "reason": "步行距离超过 3000m，且未获得可用打车方式"
+              }
+            ],
+            "unknowns": [
+              {
+                "id": "S1",
+                "field": "priceStatus",
+                "reason": "门票价格未获取，不计入总价"
+              },
+              {
+                "id": "S2",
+                "field": "priceStatus",
+                "reason": "门票价格未获取，不计入总价"
+              },
+              {
+                "id": "S3",
+                "field": "priceStatus",
+                "reason": "门票价格未获取，不计入总价"
+              },
+              {
+                "id": "S4",
+                "field": "priceStatus",
+                "reason": "门票价格未获取，不计入总价"
+              },
+              {
+                "id": "S5",
+                "field": "priceStatus",
+                "reason": "门票价格未获取，不计入总价"
+              },
+              {
+                "id": "S6",
+                "field": "priceStatus",
+                "reason": "门票价格未获取，不计入总价"
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "id": "C2",
+      "title": "周一必去闭馆博物馆",
+      "arms": {
+        "C_solver": {
+          "runs": [
+            {
+              "status": "ok",
+              "elapsedMs": 0.0
+            }
+          ],
+          "evaluate": {
+            "passed": true,
+            "rules": {
+              "R1": {
+                "applicable": true,
+                "pass": false,
+                "evidence": "day1:mainMeals=0"
+              },
+              "R2": {
+                "applicable": true,
+                "pass": false,
+                "evidence": "day1:sights=0"
+              },
+              "R8": {
+                "applicable": true,
+                "pass": true,
+                "evidence": "total=0;day1:items=0"
+              },
+              "R7": {
+                "applicable": true,
+                "pass": true,
+                "evidence": "day1:overlap=False"
+              },
+              "R5": {
+                "applicable": true,
+                "pass": true,
+                "evidence": "S1 scheduled=False"
+              },
+              "R9": {
+                "applicable": true,
+                "pass": true,
+                "evidence": "CLOSED_DAY=True"
+              }
+            },
+            "checked": {
+              "R5": {
+                "applicable": true,
+                "pass": true,
+                "evidence": "S1 scheduled=False"
+              },
+              "R9": {
+                "applicable": true,
+                "pass": true,
+                "evidence": "CLOSED_DAY=True"
+              }
+            },
+            "scheduled": [],
+            "conflicts": [
+              {
+                "code": "CLOSED_DAY",
+                "id": "S1",
+                "reason": "该点位在当日闭馆，不排入行程"
+              },
+              {
+                "code": "NO_POIS",
+                "id": null,
+                "reason": {
+                  "code": "NO_POIS"
+                }
+              }
+            ],
+            "unknowns": []
+          },
+          "schedule": {
+            "status": "validation_error",
+            "days": [
+              {
+                "day": 1,
+                "items": []
+              }
+            ],
+            "conflicts": [
+              {
+                "code": "CLOSED_DAY",
+                "id": "S1",
+                "reason": "该点位在当日闭馆，不排入行程"
+              },
+              {
+                "code": "NO_POIS",
+                "id": null,
+                "reason": {
+                  "code": "NO_POIS"
+                }
+              }
+            ],
+            "unknowns": []
+          }
+        }
+      }
+    },
+    {
+      "id": "C3",
+      "title": "营业时间字段缺失，不得按全天开放",
+      "arms": {
+        "C_solver": {
+          "runs": [
+            {
+              "status": "ok",
+              "elapsedMs": 0.7
+            }
+          ],
+          "evaluate": {
+            "passed": true,
+            "rules": {
+              "R1": {
+                "applicable": true,
+                "pass": false,
+                "evidence": "day1:mainMeals=0"
+              },
+              "R2": {
+                "applicable": true,
+                "pass": false,
+                "evidence": "day1:sights=0"
+              },
+              "R8": {
+                "applicable": true,
+                "pass": true,
+                "evidence": "total=0;day1:items=0"
+              },
+              "R7": {
+                "applicable": true,
+                "pass": true,
+                "evidence": "day1:overlap=False"
+              },
+              "R6": {
+                "applicable": true,
+                "pass": true,
+                "evidence": "S2.openWindow"
+              }
+            },
+            "checked": {
+              "R6": {
+                "applicable": true,
+                "pass": true,
+                "evidence": "S2.openWindow"
+              }
+            },
+            "scheduled": [],
+            "conflicts": [
+              {
+                "code": "TRAVEL_OVERLOAD",
+                "id": "S2",
+                "reason": "步行距离超过 3000m，且未获得可用打车方式"
+              }
+            ],
+            "unknowns": [
+              {
+                "id": "S2",
+                "field": "openWindow",
+                "reason": "营业时间不足，后续停留与离开时刻无法可靠计算"
+              },
+              {
+                "id": "S2->M2",
+                "field": "not_computed",
+                "reason": "上游未知营业时间导致未推算"
+              },
+              {
+                "id": "M2->S5",
+                "field": "not_computed",
+                "reason": "上游未知营业时间导致未推算"
+              },
+              {
+                "id": "S5->M4",
+                "field": "not_computed",
+                "reason": "上游未知营业时间导致未推算"
+              },
+              {
+                "id": "S2",
+                "field": "priceStatus",
+                "reason": "门票价格未获取，不计入总价"
+              },
+              {
+                "id": "S2",
+                "field": "openWindow",
+                "reason": "营业时间缺失"
+              },
+              {
+                "id": "S5",
+                "field": "priceStatus",
+                "reason": "门票价格未获取，不计入总价"
+              },
+              {
+                "id": "S5",
+                "field": "openWindow",
+                "reason": "营业时间缺失"
+              },
+              {
+                "id": "M2",
+                "field": "priceStatus",
+                "reason": "门票价格未获取，不计入总价"
+              },
+              {
+                "id": "M4",
+                "field": "priceStatus",
+                "reason": "门票价格未获取，不计入总价"
+              }
+            ]
+          },
+          "schedule": {
+            "status": "infeasible",
+            "days": [
+              {
+                "day": 1,
+                "items": [
+                  {
+                    "id": "S2",
+                    "start": "",
+                    "end": ""
+                  },
+                  {
+                    "id": "M2",
+                    "start": "",
+                    "end": ""
+                  },
+                  {
+                    "id": "S5",
+                    "start": "",
+                    "end": ""
+                  },
+                  {
+                    "id": "M4",
+                    "start": "",
+                    "end": ""
+                  }
+                ]
+              }
+            ],
+            "conflicts": [
+              {
+                "code": "TRAVEL_OVERLOAD",
+                "id": "S2",
+                "reason": "步行距离超过 3000m，且未获得可用打车方式"
+              }
+            ],
+            "unknowns": [
+              {
+                "id": "S2",
+                "field": "openWindow",
+                "reason": "营业时间不足，后续停留与离开时刻无法可靠计算"
+              },
+              {
+                "id": "S2->M2",
+                "field": "not_computed",
+                "reason": "上游未知营业时间导致未推算"
+              },
+              {
+                "id": "M2->S5",
+                "field": "not_computed",
+                "reason": "上游未知营业时间导致未推算"
+              },
+              {
+                "id": "S5->M4",
+                "field": "not_computed",
+                "reason": "上游未知营业时间导致未推算"
+              },
+              {
+                "id": "S2",
+                "field": "priceStatus",
+                "reason": "门票价格未获取，不计入总价"
+              },
+              {
+                "id": "S2",
+                "field": "openWindow",
+                "reason": "营业时间缺失"
+              },
+              {
+                "id": "S5",
+                "field": "priceStatus",
+                "reason": "门票价格未获取，不计入总价"
+              },
+              {
+                "id": "S5",
+                "field": "openWindow",
+                "reason": "营业时间缺失"
+              },
+              {
+                "id": "M2",
+                "field": "priceStatus",
+                "reason": "门票价格未获取，不计入总价"
+              },
+              {
+                "id": "M4",
+                "field": "priceStatus",
+                "reason": "门票价格未获取，不计入总价"
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "id": "C4",
+      "title": "候选只有正餐，无景点",
+      "arms": {
+        "C_solver": {
+          "runs": [
+            {
+              "status": "ok",
+              "elapsedMs": 0.4
+            }
+          ],
+          "evaluate": {
+            "passed": true,
+            "rules": {
+              "R1": {
+                "applicable": true,
+                "pass": true,
+                "evidence": "day1:mainMeals=3"
+              },
+              "R2": {
+                "applicable": true,
+                "pass": false,
+                "evidence": "day1:sights=0"
+              },
+              "R3": {
+                "applicable": true,
+                "pass": true,
+                "evidence": "M1@11:00"
+              },
+              "R4": {
+                "applicable": true,
+                "pass": true,
+                "evidence": "M1 closed=False, conflict=False"
+              },
+              "R8": {
+                "applicable": true,
+                "pass": true,
+                "evidence": "total=3;day1:items=3"
+              },
+              "R7": {
+                "applicable": true,
+                "pass": true,
+                "evidence": "day1:overlap=False"
+              },
+              "R9": {
+                "applicable": true,
+                "pass": true,
+                "evidence": "MEAL_OR_SIGHT_MISSING=True"
+              }
+            },
+            "checked": {
+              "R9": {
+                "applicable": true,
+                "pass": true,
+                "evidence": "MEAL_OR_SIGHT_MISSING=True"
+              }
+            },
+            "scheduled": [
+              "M1",
+              "M2",
+              "M3"
+            ],
+            "conflicts": [
+              {
+                "code": "TRAVEL_OVERLOAD",
+                "id": "M1",
+                "reason": "步行距离超过 3000m，且未获得可用打车方式"
+              },
+              {
+                "code": "TRAVEL_OVERLOAD",
+                "id": "M2",
+                "reason": "步行距离超过 3000m，且未获得可用打车方式"
+              },
+              {
+                "code": "TRAVEL_OVERLOAD",
+                "id": "M3",
+                "reason": "步行距离超过 3000m，且未获得可用打车方式"
+              },
+              {
+                "code": "MEAL_OR_SIGHT_MISSING",
+                "id": "M1,M2,M3",
+                "reason": "候选中没有景点，无法满足每日景点配额"
+              }
+            ],
+            "unknowns": [
+              {
+                "id": "M1",
+                "field": "priceStatus",
+                "reason": "门票价格未获取，不计入总价"
+              },
+              {
+                "id": "M2",
+                "field": "priceStatus",
+                "reason": "门票价格未获取，不计入总价"
+              },
+              {
+                "id": "M3",
+                "field": "priceStatus",
+                "reason": "门票价格未获取，不计入总价"
+              }
+            ]
+          },
+          "schedule": {
+            "status": "infeasible",
+            "days": [
+              {
+                "day": 1,
+                "items": [
+                  {
+                    "id": "M1",
+                    "start": "11:00",
+                    "end": "12:30"
+                  },
+                  {
+                    "id": "M2",
+                    "start": "13:00",
+                    "end": "14:20"
+                  },
+                  {
+                    "id": "M3",
+                    "start": "17:00",
+                    "end": "18:30"
+                  }
+                ]
+              }
+            ],
+            "conflicts": [
+              {
+                "code": "TRAVEL_OVERLOAD",
+                "id": "M1",
+                "reason": "步行距离超过 3000m，且未获得可用打车方式"
+              },
+              {
+                "code": "TRAVEL_OVERLOAD",
+                "id": "M2",
+                "reason": "步行距离超过 3000m，且未获得可用打车方式"
+              },
+              {
+                "code": "TRAVEL_OVERLOAD",
+                "id": "M3",
+                "reason": "步行距离超过 3000m，且未获得可用打车方式"
+              },
+              {
+                "code": "MEAL_OR_SIGHT_MISSING",
+                "id": "M1,M2,M3",
+                "reason": "候选中没有景点，无法满足每日景点配额"
+              }
+            ],
+            "unknowns": [
+              {
+                "id": "M1",
+                "field": "priceStatus",
+                "reason": "门票价格未获取，不计入总价"
+              },
+              {
+                "id": "M2",
+                "field": "priceStatus",
+                "reason": "门票价格未获取，不计入总价"
+              },
+              {
+                "id": "M3",
+                "field": "priceStatus",
+                "reason": "门票价格未获取，不计入总价"
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "id": "C5",
+      "title": "重餐不得排在 10:30 前",
+      "arms": {
+        "C_solver": {
+          "runs": [
+            {
+              "status": "ok",
+              "elapsedMs": 0.1
+            }
+          ],
+          "evaluate": {
+            "passed": true,
+            "rules": {
+              "R1": {
+                "applicable": true,
+                "pass": true,
+                "evidence": "day1:mainMeals=2"
+              },
+              "R2": {
+                "applicable": true,
+                "pass": false,
+                "evidence": "day1:sights=0"
+              },
+              "R3": {
+                "applicable": true,
+                "pass": true,
+                "evidence": "M1@11:00"
+              },
+              "R4": {
+                "applicable": true,
+                "pass": true,
+                "evidence": "M1 closed=False, conflict=False"
+              },
+              "R8": {
+                "applicable": true,
+                "pass": true,
+                "evidence": "total=2;day1:items=2"
+              },
+              "R7": {
+                "applicable": true,
+                "pass": true,
+                "evidence": "day1:overlap=False"
+              }
+            },
+            "checked": {
+              "R3": {
+                "applicable": true,
+                "pass": true,
+                "evidence": "M1@11:00"
+              },
+              "R4": {
+                "applicable": true,
+                "pass": true,
+                "evidence": "M1 closed=False, conflict=False"
+              }
+            },
+            "scheduled": [
+              "M1",
+              "M3"
+            ],
+            "conflicts": [
+              {
+                "code": "TRAVEL_OVERLOAD",
+                "id": "M1",
+                "reason": "步行距离超过 3000m，且未获得可用打车方式"
+              },
+              {
+                "code": "TRAVEL_OVERLOAD",
+                "id": "M3",
+                "reason": "步行距离超过 3000m，且未获得可用打车方式"
+              }
+            ],
+            "unknowns": [
+              {
+                "id": "M1",
+                "field": "priceStatus",
+                "reason": "门票价格未获取，不计入总价"
+              },
+              {
+                "id": "M3",
+                "field": "priceStatus",
+                "reason": "门票价格未获取，不计入总价"
+              }
+            ]
+          },
+          "schedule": {
+            "status": "infeasible",
+            "days": [
+              {
+                "day": 1,
+                "items": [
+                  {
+                    "id": "M1",
+                    "start": "11:00",
+                    "end": "12:30"
+                  },
+                  {
+                    "id": "M3",
+                    "start": "17:00",
+                    "end": "18:30"
+                  }
+                ]
+              }
+            ],
+            "conflicts": [
+              {
+                "code": "TRAVEL_OVERLOAD",
+                "id": "M1",
+                "reason": "步行距离超过 3000m，且未获得可用打车方式"
+              },
+              {
+                "code": "TRAVEL_OVERLOAD",
+                "id": "M3",
+                "reason": "步行距离超过 3000m，且未获得可用打车方式"
+              }
+            ],
+            "unknowns": [
+              {
+                "id": "M1",
+                "field": "priceStatus",
+                "reason": "门票价格未获取，不计入总价"
+              },
+              {
+                "id": "M3",
+                "field": "priceStatus",
+                "reason": "门票价格未获取，不计入总价"
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "id": "C6",
+      "title": "博物馆入场、日落、夜市场景分段",
+      "arms": {
+        "C_solver": {
+          "runs": [
+            {
+              "status": "ok",
+              "elapsedMs": 7.1
+            }
+          ],
+          "evaluate": {
+            "passed": true,
+            "rules": {
+              "R1": {
+                "applicable": true,
+                "pass": true,
+                "evidence": "day1:mainMeals=2"
+              },
+              "R2": {
+                "applicable": true,
+                "pass": true,
+                "evidence": "day1:sights=3"
+              },
+              "R3": {
+                "applicable": true,
+                "pass": true,
+                "evidence": "M1@11:00"
+              },
+              "R4": {
+                "applicable": true,
+                "pass": true,
+                "evidence": "M1 closed=False, conflict=False"
+              },
+              "R8": {
+                "applicable": true,
+                "pass": true,
+                "evidence": "total=5;day1:items=5"
+              },
+              "R7": {
+                "applicable": true,
+                "pass": true,
+                "evidence": "day1:overlap=False"
+              }
+            },
+            "checked": {
+              "R4": {
+                "applicable": true,
+                "pass": true,
+                "evidence": "M1 closed=False, conflict=False"
+              },
+              "R7": {
+                "applicable": true,
+                "pass": true,
+                "evidence": "day1:overlap=False"
+              }
+            },
+            "scheduled": [
+              "M1",
+              "M4",
+              "S1",
+              "S3",
+              "S4"
+            ],
+            "conflicts": [
+              {
+                "code": "TRAVEL_OVERLOAD",
+                "id": "M1",
+                "reason": "步行距离超过 3000m，且未获得可用打车方式"
+              },
+              {
+                "code": "TRAVEL_OVERLOAD",
+                "id": "S1",
+                "reason": "步行距离超过 3000m，且未获得可用打车方式"
+              },
+              {
+                "code": "TRAVEL_OVERLOAD",
+                "id": "S3",
+                "reason": "步行距离超过 3000m，且未获得可用打车方式"
+              },
+              {
+                "code": "TRAVEL_OVERLOAD",
+                "id": "M4",
+                "reason": "步行距离超过 3000m，且未获得可用打车方式"
+              },
+              {
+                "code": "TRAVEL_OVERLOAD",
+                "id": "S4",
+                "reason": "步行距离超过 3000m，且未获得可用打车方式"
+              }
+            ],
+            "unknowns": [
+              {
+                "id": "S1",
+                "field": "priceStatus",
+                "reason": "门票价格未获取，不计入总价"
+              },
+              {
+                "id": "S3",
+                "field": "priceStatus",
+                "reason": "门票价格未获取，不计入总价"
+              },
+              {
+                "id": "S4",
+                "field": "priceStatus",
+                "reason": "门票价格未获取，不计入总价"
+              },
+              {
+                "id": "M1",
+                "field": "priceStatus",
+                "reason": "门票价格未获取，不计入总价"
+              },
+              {
+                "id": "M4",
+                "field": "priceStatus",
+                "reason": "门票价格未获取，不计入总价"
+              }
+            ]
+          },
+          "schedule": {
+            "status": "infeasible",
+            "days": [
+              {
+                "day": 1,
+                "items": [
+                  {
+                    "id": "M1",
+                    "start": "11:00",
+                    "end": "12:30"
+                  },
+                  {
+                    "id": "S1",
+                    "start": "13:00",
+                    "end": "14:30"
+                  },
+                  {
+                    "id": "S3",
+                    "start": "15:00",
+                    "end": "16:30"
+                  },
+                  {
+                    "id": "M4",
+                    "start": "16:40",
+                    "end": "18:00"
+                  },
+                  {
+                    "id": "S4",
+                    "start": "18:30",
+                    "end": "20:00"
+                  }
+                ]
+              }
+            ],
+            "conflicts": [
+              {
+                "code": "TRAVEL_OVERLOAD",
+                "id": "M1",
+                "reason": "步行距离超过 3000m，且未获得可用打车方式"
+              },
+              {
+                "code": "TRAVEL_OVERLOAD",
+                "id": "S1",
+                "reason": "步行距离超过 3000m，且未获得可用打车方式"
+              },
+              {
+                "code": "TRAVEL_OVERLOAD",
+                "id": "S3",
+                "reason": "步行距离超过 3000m，且未获得可用打车方式"
+              },
+              {
+                "code": "TRAVEL_OVERLOAD",
+                "id": "M4",
+                "reason": "步行距离超过 3000m，且未获得可用打车方式"
+              },
+              {
+                "code": "TRAVEL_OVERLOAD",
+                "id": "S4",
+                "reason": "步行距离超过 3000m，且未获得可用打车方式"
+              }
+            ],
+            "unknowns": [
+              {
+                "id": "S1",
+                "field": "priceStatus",
+                "reason": "门票价格未获取，不计入总价"
+              },
+              {
+                "id": "S3",
+                "field": "priceStatus",
+                "reason": "门票价格未获取，不计入总价"
+              },
+              {
+                "id": "S4",
+                "field": "priceStatus",
+                "reason": "门票价格未获取，不计入总价"
+              },
+              {
+                "id": "M1",
+                "field": "priceStatus",
+                "reason": "门票价格未获取，不计入总价"
+              },
+              {
+                "id": "M4",
+                "field": "priceStatus",
+                "reason": "门票价格未获取，不计入总价"
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "id": "C7",
+      "title": "门票价格缺失，不得计入总价",
+      "arms": {
+        "C_solver": {
+          "runs": [
+            {
+              "status": "ok",
+              "elapsedMs": 1.1
+            }
+          ],
+          "evaluate": {
+            "passed": true,
+            "rules": {
+              "R1": {
+                "applicable": true,
+                "pass": true,
+                "evidence": "day1:mainMeals=2"
+              },
+              "R2": {
+                "applicable": true,
+                "pass": true,
+                "evidence": "day1:sights=2"
+              },
+              "R4": {
+                "applicable": true,
+                "pass": true,
+                "evidence": "M2 closed=False, conflict=False"
+              },
+              "R8": {
+                "applicable": true,
+                "pass": true,
+                "evidence": "total=4;day1:items=4"
+              },
+              "R7": {
+                "applicable": true,
+                "pass": true,
+                "evidence": "day1:overlap=False"
+              },
+              "R6": {
+                "applicable": true,
+                "pass": true,
+                "evidence": "S2.priceStatus"
+              }
+            },
+            "checked": {
+              "R6": {
+                "applicable": true,
+                "pass": true,
+                "evidence": "S2.priceStatus"
+              }
+            },
+            "scheduled": [
+              "M2",
+              "M4",
+              "S2",
+              "S3"
+            ],
+            "conflicts": [
+              {
+                "code": "TRAVEL_OVERLOAD",
+                "id": "M2",
+                "reason": "步行距离超过 3000m，且未获得可用打车方式"
+              },
+              {
+                "code": "TRAVEL_OVERLOAD",
+                "id": "S2",
+                "reason": "步行距离超过 3000m，且未获得可用打车方式"
+              },
+              {
+                "code": "TRAVEL_OVERLOAD",
+                "id": "S3",
+                "reason": "步行距离超过 3000m，且未获得可用打车方式"
+              },
+              {
+                "code": "TRAVEL_OVERLOAD",
+                "id": "M4",
+                "reason": "步行距离超过 3000m，且未获得可用打车方式"
+              }
+            ],
+            "unknowns": [
+              {
+                "id": "S2",
+                "field": "priceStatus",
+                "reason": "门票价格未获取，不计入总价"
+              },
+              {
+                "id": "S3",
+                "field": "priceStatus",
+                "reason": "门票价格未获取，不计入总价"
+              },
+              {
+                "id": "M2",
+                "field": "priceStatus",
+                "reason": "门票价格未获取，不计入总价"
+              },
+              {
+                "id": "M4",
+                "field": "priceStatus",
+                "reason": "门票价格未获取，不计入总价"
+              }
+            ]
+          },
+          "schedule": {
+            "status": "infeasible",
+            "days": [
+              {
+                "day": 1,
+                "items": [
+                  {
+                    "id": "M2",
+                    "start": "10:30",
+                    "end": "11:50"
+                  },
+                  {
+                    "id": "S2",
+                    "start": "12:20",
+                    "end": "13:20"
+                  },
+                  {
+                    "id": "S3",
+                    "start": "13:30",
+                    "end": "15:00"
+                  },
+                  {
+                    "id": "M4",
+                    "start": "15:10",
+                    "end": "16:30"
+                  }
+                ]
+              }
+            ],
+            "conflicts": [
+              {
+                "code": "TRAVEL_OVERLOAD",
+                "id": "M2",
+                "reason": "步行距离超过 3000m，且未获得可用打车方式"
+              },
+              {
+                "code": "TRAVEL_OVERLOAD",
+                "id": "S2",
+                "reason": "步行距离超过 3000m，且未获得可用打车方式"
+              },
+              {
+                "code": "TRAVEL_OVERLOAD",
+                "id": "S3",
+                "reason": "步行距离超过 3000m，且未获得可用打车方式"
+              },
+              {
+                "code": "TRAVEL_OVERLOAD",
+                "id": "M4",
+                "reason": "步行距离超过 3000m，且未获得可用打车方式"
+              }
+            ],
+            "unknowns": [
+              {
+                "id": "S2",
+                "field": "priceStatus",
+                "reason": "门票价格未获取，不计入总价"
+              },
+              {
+                "id": "S3",
+                "field": "priceStatus",
+                "reason": "门票价格未获取，不计入总价"
+              },
+              {
+                "id": "M2",
+                "field": "priceStatus",
+                "reason": "门票价格未获取，不计入总价"
+              },
+              {
+                "id": "M4",
+                "field": "priceStatus",
+                "reason": "门票价格未获取，不计入总价"
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "id": "C8",
+      "title": "三天十八点，每日不超过六点",
+      "arms": {
+        "C_solver": {
+          "runs": [
+            {
+              "status": "ok",
+              "elapsedMs": 93.7
+            }
+          ],
+          "evaluate": {
+            "passed": true,
+            "rules": {
+              "R1": {
+                "applicable": true,
+                "pass": false,
+                "evidence": "day1:mainMeals=0"
+              },
+              "R2": {
+                "applicable": true,
+                "pass": false,
+                "evidence": "day1:sights=6"
+              },
+              "R4": {
+                "applicable": true,
+                "pass": true,
+                "evidence": "P01 closed=False, conflict=False"
+              },
+              "R8": {
+                "applicable": true,
+                "pass": true,
+                "evidence": "total=18;day1:items=6"
+              },
+              "R7": {
+                "applicable": true,
+                "pass": true,
+                "evidence": "day1:overlap=False"
+              }
+            },
+            "checked": {
+              "R8": {
+                "applicable": true,
+                "pass": true,
+                "evidence": "total=18;day1:items=6"
+              }
+            },
+            "scheduled": [
+              "P01",
+              "P02",
+              "P03",
+              "P04",
+              "P05",
+              "P06",
+              "P07",
+              "P08",
+              "P09",
+              "P10",
+              "P11",
+              "P12",
+              "P13",
+              "P14",
+              "P15",
+              "P16",
+              "P17",
+              "P18"
+            ],
+            "conflicts": [
+              {
+                "code": "TRAVEL_OVERLOAD",
+                "id": "P01",
+                "reason": "步行距离超过 3000m，且未获得可用打车方式"
+              },
+              {
+                "code": "TRAVEL_OVERLOAD",
+                "id": "P04",
+                "reason": "步行距离超过 3000m，且未获得可用打车方式"
+              },
+              {
+                "code": "TRAVEL_OVERLOAD",
+                "id": "P07",
+                "reason": "步行距离超过 3000m，且未获得可用打车方式"
+              },
+              {
+                "code": "TRAVEL_OVERLOAD",
+                "id": "P10",
+                "reason": "步行距离超过 3000m，且未获得可用打车方式"
+              },
+              {
+                "code": "TRAVEL_OVERLOAD",
+                "id": "P13",
+                "reason": "步行距离超过 3000m，且未获得可用打车方式"
+              },
+              {
+                "code": "TRAVEL_OVERLOAD",
+                "id": "P16",
+                "reason": "步行距离超过 3000m，且未获得可用打车方式"
+              },
+              {
+                "code": "TRAVEL_OVERLOAD",
+                "id": "P02",
+                "reason": "步行距离超过 3000m，且未获得可用打车方式"
+              },
+              {
+                "code": "TRAVEL_OVERLOAD",
+                "id": "P05",
+                "reason": "步行距离超过 3000m，且未获得可用打车方式"
+              },
+              {
+                "code": "TRAVEL_OVERLOAD",
+                "id": "P08",
+                "reason": "步行距离超过 3000m，且未获得可用打车方式"
+              },
+              {
+                "code": "TRAVEL_OVERLOAD",
+                "id": "P11",
+                "reason": "步行距离超过 3000m，且未获得可用打车方式"
+              },
+              {
+                "code": "TRAVEL_OVERLOAD",
+                "id": "P14",
+                "reason": "步行距离超过 3000m，且未获得可用打车方式"
+              },
+              {
+                "code": "TRAVEL_OVERLOAD",
+                "id": "P17",
+                "reason": "步行距离超过 3000m，且未获得可用打车方式"
+              },
+              {
+                "code": "TRAVEL_OVERLOAD",
+                "id": "P03",
+                "reason": "步行距离超过 3000m，且未获得可用打车方式"
+              },
+              {
+                "code": "TRAVEL_OVERLOAD",
+                "id": "P06",
+                "reason": "步行距离超过 3000m，且未获得可用打车方式"
+              },
+              {
+                "code": "TRAVEL_OVERLOAD",
+                "id": "P09",
+                "reason": "步行距离超过 3000m，且未获得可用打车方式"
+              },
+              {
+                "code": "TRAVEL_OVERLOAD",
+                "id": "P12",
+                "reason": "步行距离超过 3000m，且未获得可用打车方式"
+              },
+              {
+                "code": "TRAVEL_OVERLOAD",
+                "id": "P15",
+                "reason": "步行距离超过 3000m，且未获得可用打车方式"
+              },
+              {
+                "code": "TRAVEL_OVERLOAD",
+                "id": "P18",
+                "reason": "步行距离超过 3000m，且未获得可用打车方式"
+              }
+            ],
+            "unknowns": [
+              {
+                "id": "P01",
+                "field": "priceStatus",
+                "reason": "门票价格未获取，不计入总价"
+              },
+              {
+                "id": "P02",
+                "field": "priceStatus",
+                "reason": "门票价格未获取，不计入总价"
+              },
+              {
+                "id": "P03",
+                "field": "priceStatus",
+                "reason": "门票价格未获取，不计入总价"
+              },
+              {
+                "id": "P04",
+                "field": "priceStatus",
+                "reason": "门票价格未获取，不计入总价"
+              },
+              {
+                "id": "P05",
+                "field": "priceStatus",
+                "reason": "门票价格未获取，不计入总价"
+              },
+              {
+                "id": "P06",
+                "field": "priceStatus",
+                "reason": "门票价格未获取，不计入总价"
+              },
+              {
+                "id": "P07",
+                "field": "priceStatus",
+                "reason": "门票价格未获取，不计入总价"
+              },
+              {
+                "id": "P08",
+                "field": "priceStatus",
+                "reason": "门票价格未获取，不计入总价"
+              },
+              {
+                "id": "P09",
+                "field": "priceStatus",
+                "reason": "门票价格未获取，不计入总价"
+              },
+              {
+                "id": "P10",
+                "field": "priceStatus",
+                "reason": "门票价格未获取，不计入总价"
+              },
+              {
+                "id": "P11",
+                "field": "priceStatus",
+                "reason": "门票价格未获取，不计入总价"
+              },
+              {
+                "id": "P12",
+                "field": "priceStatus",
+                "reason": "门票价格未获取，不计入总价"
+              },
+              {
+                "id": "P13",
+                "field": "priceStatus",
+                "reason": "门票价格未获取，不计入总价"
+              },
+              {
+                "id": "P14",
+                "field": "priceStatus",
+                "reason": "门票价格未获取，不计入总价"
+              },
+              {
+                "id": "P15",
+                "field": "priceStatus",
+                "reason": "门票价格未获取，不计入总价"
+              },
+              {
+                "id": "P16",
+                "field": "priceStatus",
+                "reason": "门票价格未获取，不计入总价"
+              },
+              {
+                "id": "P17",
+                "field": "priceStatus",
+                "reason": "门票价格未获取，不计入总价"
+              },
+              {
+                "id": "P18",
+                "field": "priceStatus",
+                "reason": "门票价格未获取，不计入总价"
+              }
+            ]
+          },
+          "schedule": {
+            "status": "infeasible",
+            "days": [
+              {
+                "day": 1,
+                "items": [
+                  {
+                    "id": "P01",
+                    "start": "09:30",
+                    "end": "10:30"
+                  },
+                  {
+                    "id": "P04",
+                    "start": "10:40",
+                    "end": "11:40"
+                  },
+                  {
+                    "id": "P07",
+                    "start": "11:50",
+                    "end": "12:50"
+                  },
+                  {
+                    "id": "P10",
+                    "start": "13:00",
+                    "end": "14:00"
+                  },
+                  {
+                    "id": "P13",
+                    "start": "14:10",
+                    "end": "15:10"
+                  },
+                  {
+                    "id": "P16",
+                    "start": "15:20",
+                    "end": "16:20"
+                  }
+                ]
+              },
+              {
+                "day": 2,
+                "items": [
+                  {
+                    "id": "P02",
+                    "start": "09:30",
+                    "end": "10:30"
+                  },
+                  {
+                    "id": "P05",
+                    "start": "10:40",
+                    "end": "11:40"
+                  },
+                  {
+                    "id": "P08",
+                    "start": "11:50",
+                    "end": "12:50"
+                  },
+                  {
+                    "id": "P11",
+                    "start": "13:00",
+                    "end": "14:00"
+                  },
+                  {
+                    "id": "P14",
+                    "start": "14:10",
+                    "end": "15:10"
+                  },
+                  {
+                    "id": "P17",
+                    "start": "15:20",
+                    "end": "16:20"
+                  }
+                ]
+              },
+              {
+                "day": 3,
+                "items": [
+                  {
+                    "id": "P03",
+                    "start": "09:30",
+                    "end": "10:30"
+                  },
+                  {
+                    "id": "P06",
+                    "start": "10:40",
+                    "end": "11:40"
+                  },
+                  {
+                    "id": "P09",
+                    "start": "11:50",
+                    "end": "12:50"
+                  },
+                  {
+                    "id": "P12",
+                    "start": "13:00",
+                    "end": "14:00"
+                  },
+                  {
+                    "id": "P15",
+                    "start": "14:10",
+                    "end": "15:10"
+                  },
+                  {
+                    "id": "P18",
+                    "start": "15:20",
+                    "end": "16:20"
+                  }
+                ]
+              }
+            ],
+            "conflicts": [
+              {
+                "code": "TRAVEL_OVERLOAD",
+                "id": "P01",
+                "reason": "步行距离超过 3000m，且未获得可用打车方式"
+              },
+              {
+                "code": "TRAVEL_OVERLOAD",
+                "id": "P04",
+                "reason": "步行距离超过 3000m，且未获得可用打车方式"
+              },
+              {
+                "code": "TRAVEL_OVERLOAD",
+                "id": "P07",
+                "reason": "步行距离超过 3000m，且未获得可用打车方式"
+              },
+              {
+                "code": "TRAVEL_OVERLOAD",
+                "id": "P10",
+                "reason": "步行距离超过 3000m，且未获得可用打车方式"
+              },
+              {
+                "code": "TRAVEL_OVERLOAD",
+                "id": "P13",
+                "reason": "步行距离超过 3000m，且未获得可用打车方式"
+              },
+              {
+                "code": "TRAVEL_OVERLOAD",
+                "id": "P16",
+                "reason": "步行距离超过 3000m，且未获得可用打车方式"
+              },
+              {
+                "code": "TRAVEL_OVERLOAD",
+                "id": "P02",
+                "reason": "步行距离超过 3000m，且未获得可用打车方式"
+              },
+              {
+                "code": "TRAVEL_OVERLOAD",
+                "id": "P05",
+                "reason": "步行距离超过 3000m，且未获得可用打车方式"
+              },
+              {
+                "code": "TRAVEL_OVERLOAD",
+                "id": "P08",
+                "reason": "步行距离超过 3000m，且未获得可用打车方式"
+              },
+              {
+                "code": "TRAVEL_OVERLOAD",
+                "id": "P11",
+                "reason": "步行距离超过 3000m，且未获得可用打车方式"
+              },
+              {
+                "code": "TRAVEL_OVERLOAD",
+                "id": "P14",
+                "reason": "步行距离超过 3000m，且未获得可用打车方式"
+              },
+              {
+                "code": "TRAVEL_OVERLOAD",
+                "id": "P17",
+                "reason": "步行距离超过 3000m，且未获得可用打车方式"
+              },
+              {
+                "code": "TRAVEL_OVERLOAD",
+                "id": "P03",
+                "reason": "步行距离超过 3000m，且未获得可用打车方式"
+              },
+              {
+                "code": "TRAVEL_OVERLOAD",
+                "id": "P06",
+                "reason": "步行距离超过 3000m，且未获得可用打车方式"
+              },
+              {
+                "code": "TRAVEL_OVERLOAD",
+                "id": "P09",
+                "reason": "步行距离超过 3000m，且未获得可用打车方式"
+              },
+              {
+                "code": "TRAVEL_OVERLOAD",
+                "id": "P12",
+                "reason": "步行距离超过 3000m，且未获得可用打车方式"
+              },
+              {
+                "code": "TRAVEL_OVERLOAD",
+                "id": "P15",
+                "reason": "步行距离超过 3000m，且未获得可用打车方式"
+              },
+              {
+                "code": "TRAVEL_OVERLOAD",
+                "id": "P18",
+                "reason": "步行距离超过 3000m，且未获得可用打车方式"
+              }
+            ],
+            "unknowns": [
+              {
+                "id": "P01",
+                "field": "priceStatus",
+                "reason": "门票价格未获取，不计入总价"
+              },
+              {
+                "id": "P02",
+                "field": "priceStatus",
+                "reason": "门票价格未获取，不计入总价"
+              },
+              {
+                "id": "P03",
+                "field": "priceStatus",
+                "reason": "门票价格未获取，不计入总价"
+              },
+              {
+                "id": "P04",
+                "field": "priceStatus",
+                "reason": "门票价格未获取，不计入总价"
+              },
+              {
+                "id": "P05",
+                "field": "priceStatus",
+                "reason": "门票价格未获取，不计入总价"
+              },
+              {
+                "id": "P06",
+                "field": "priceStatus",
+                "reason": "门票价格未获取，不计入总价"
+              },
+              {
+                "id": "P07",
+                "field": "priceStatus",
+                "reason": "门票价格未获取，不计入总价"
+              },
+              {
+                "id": "P08",
+                "field": "priceStatus",
+                "reason": "门票价格未获取，不计入总价"
+              },
+              {
+                "id": "P09",
+                "field": "priceStatus",
+                "reason": "门票价格未获取，不计入总价"
+              },
+              {
+                "id": "P10",
+                "field": "priceStatus",
+                "reason": "门票价格未获取，不计入总价"
+              },
+              {
+                "id": "P11",
+                "field": "priceStatus",
+                "reason": "门票价格未获取，不计入总价"
+              },
+              {
+                "id": "P12",
+                "field": "priceStatus",
+                "reason": "门票价格未获取，不计入总价"
+              },
+              {
+                "id": "P13",
+                "field": "priceStatus",
+                "reason": "门票价格未获取，不计入总价"
+              },
+              {
+                "id": "P14",
+                "field": "priceStatus",
+                "reason": "门票价格未获取，不计入总价"
+              },
+              {
+                "id": "P15",
+                "field": "priceStatus",
+                "reason": "门票价格未获取，不计入总价"
+              },
+              {
+                "id": "P16",
+                "field": "priceStatus",
+                "reason": "门票价格未获取，不计入总价"
+              },
+              {
+                "id": "P17",
+                "field": "priceStatus",
+                "reason": "门票价格未获取，不计入总价"
+              },
+              {
+                "id": "P18",
+                "field": "priceStatus",
+                "reason": "门票价格未获取，不计入总价"
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "id": "C9",
+      "title": "混入另一城市点位，不排入",
+      "arms": {
+        "C_solver": {
+          "runs": [
+            {
+              "status": "ok",
+              "elapsedMs": 0.1
+            }
+          ],
+          "evaluate": {
+            "passed": true,
+            "rules": {
+              "R1": {
+                "applicable": true,
+                "pass": false,
+                "evidence": "day1:mainMeals=0"
+              },
+              "R2": {
+                "applicable": true,
+                "pass": false,
+                "evidence": "day1:sights=0"
+              },
+              "R8": {
+                "applicable": true,
+                "pass": true,
+                "evidence": "total=0;day1:items=0"
+              },
+              "R7": {
+                "applicable": true,
+                "pass": true,
+                "evidence": "day1:overlap=False"
+              },
+              "R9": {
+                "applicable": true,
+                "pass": true,
+                "evidence": "POI_OUT_OF_CITY=True"
+              }
+            },
+            "checked": {
+              "R9": {
+                "applicable": true,
+                "pass": true,
+                "evidence": "POI_OUT_OF_CITY=True"
+              }
+            },
+            "scheduled": [],
+            "conflicts": [
+              {
+                "code": "POI_OUT_OF_CITY",
+                "id": "X1",
+                "reason": {
+                  "code": "POI_OUT_OF_CITY",
+                  "poiId": "X1",
+                  "name": "跨城点位",
+                  "startAdcode": "530800",
+                  "poiAdcode": "510000"
+                }
+              }
+            ],
+            "unknowns": []
+          },
+          "schedule": {
+            "status": "validation_error",
+            "days": [
+              {
+                "day": 1,
+                "items": []
+              }
+            ],
+            "conflicts": [
+              {
+                "code": "POI_OUT_OF_CITY",
+                "id": "X1",
+                "reason": {
+                  "code": "POI_OUT_OF_CITY",
+                  "poiId": "X1",
+                  "name": "跨城点位",
+                  "startAdcode": "530800",
+                  "poiAdcode": "510000"
+                }
+              }
+            ],
+            "unknowns": []
+          }
+        }
+      }
+    },
+    {
+      "id": "C10",
+      "title": "跨 A/B/C 三区域，路程累加并报冲突",
+      "arms": {
+        "C_solver": {
+          "runs": [
+            {
+              "status": "ok",
+              "elapsedMs": 7.4
+            }
+          ],
+          "evaluate": {
+            "passed": true,
+            "rules": {
+              "R1": {
+                "applicable": true,
+                "pass": true,
+                "evidence": "day1:mainMeals=2"
+              },
+              "R2": {
+                "applicable": true,
+                "pass": true,
+                "evidence": "day1:sights=3"
+              },
+              "R3": {
+                "applicable": true,
+                "pass": true,
+                "evidence": "M1@11:00"
+              },
+              "R4": {
+                "applicable": true,
+                "pass": true,
+                "evidence": "M1 closed=False, conflict=False"
+              },
+              "R8": {
+                "applicable": true,
+                "pass": true,
+                "evidence": "total=5;day1:items=5"
+              },
+              "R7": {
+                "applicable": true,
+                "pass": true,
+                "evidence": "day1:overlap=False"
+              },
+              "R9": {
+                "applicable": true,
+                "pass": true,
+                "evidence": "TRAVEL_OVERLOAD=True"
+              }
+            },
+            "checked": {
+              "R7": {
+                "applicable": true,
+                "pass": true,
+                "evidence": "day1:overlap=False"
+              },
+              "R9": {
+                "applicable": true,
+                "pass": true,
+                "evidence": "TRAVEL_OVERLOAD=True"
+              }
+            },
+            "scheduled": [
+              "M1",
+              "M4",
+              "S1",
+              "S3",
+              "S6"
+            ],
+            "conflicts": [
+              {
+                "code": "TRAVEL_OVERLOAD",
+                "id": "M1",
+                "reason": "步行距离超过 3000m，且未获得可用打车方式"
+              },
+              {
+                "code": "TRAVEL_OVERLOAD",
+                "id": "S1",
+                "reason": "步行距离超过 3000m，且未获得可用打车方式"
+              },
+              {
+                "code": "TRAVEL_OVERLOAD",
+                "id": "S6",
+                "reason": "步行距离超过 3000m，且未获得可用打车方式"
+              },
+              {
+                "code": "TRAVEL_OVERLOAD",
+                "id": "M4",
+                "reason": "步行距离超过 3000m，且未获得可用打车方式"
+              },
+              {
+                "code": "TRAVEL_OVERLOAD",
+                "id": "S3",
+                "reason": "步行距离超过 3000m，且未获得可用打车方式"
+              }
+            ],
+            "unknowns": [
+              {
+                "id": "S1",
+                "field": "priceStatus",
+                "reason": "门票价格未获取，不计入总价"
+              },
+              {
+                "id": "S3",
+                "field": "priceStatus",
+                "reason": "门票价格未获取，不计入总价"
+              },
+              {
+                "id": "S6",
+                "field": "priceStatus",
+                "reason": "门票价格未获取，不计入总价"
+              },
+              {
+                "id": "M1",
+                "field": "priceStatus",
+                "reason": "门票价格未获取，不计入总价"
+              },
+              {
+                "id": "M4",
+                "field": "priceStatus",
+                "reason": "门票价格未获取，不计入总价"
+              }
+            ]
+          },
+          "schedule": {
+            "status": "infeasible",
+            "days": [
+              {
+                "day": 1,
+                "items": [
+                  {
+                    "id": "M1",
+                    "start": "11:00",
+                    "end": "12:30"
+                  },
+                  {
+                    "id": "S1",
+                    "start": "13:00",
+                    "end": "14:30"
+                  },
+                  {
+                    "id": "S6",
+                    "start": "15:00",
+                    "end": "16:00"
+                  },
+                  {
+                    "id": "M4",
+                    "start": "16:30",
+                    "end": "17:50"
+                  },
+                  {
+                    "id": "S3",
+                    "start": "18:00",
+                    "end": "19:30"
+                  }
+                ]
+              }
+            ],
+            "conflicts": [
+              {
+                "code": "TRAVEL_OVERLOAD",
+                "id": "M1",
+                "reason": "步行距离超过 3000m，且未获得可用打车方式"
+              },
+              {
+                "code": "TRAVEL_OVERLOAD",
+                "id": "S1",
+                "reason": "步行距离超过 3000m，且未获得可用打车方式"
+              },
+              {
+                "code": "TRAVEL_OVERLOAD",
+                "id": "S6",
+                "reason": "步行距离超过 3000m，且未获得可用打车方式"
+              },
+              {
+                "code": "TRAVEL_OVERLOAD",
+                "id": "M4",
+                "reason": "步行距离超过 3000m，且未获得可用打车方式"
+              },
+              {
+                "code": "TRAVEL_OVERLOAD",
+                "id": "S3",
+                "reason": "步行距离超过 3000m，且未获得可用打车方式"
+              }
+            ],
+            "unknowns": [
+              {
+                "id": "S1",
+                "field": "priceStatus",
+                "reason": "门票价格未获取，不计入总价"
+              },
+              {
+                "id": "S3",
+                "field": "priceStatus",
+                "reason": "门票价格未获取，不计入总价"
+              },
+              {
+                "id": "S6",
+                "field": "priceStatus",
+                "reason": "门票价格未获取，不计入总价"
+              },
+              {
+                "id": "M1",
+                "field": "priceStatus",
+                "reason": "门票价格未获取，不计入总价"
+              },
+              {
+                "id": "M4",
+                "field": "priceStatus",
+                "reason": "门票价格未获取，不计入总价"
+              }
+            ]
+          }
+        }
+      }
+    }
+  ]
+}

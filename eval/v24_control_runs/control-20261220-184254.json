@@ -1,0 +1,25 @@
+{
+  "generatedAt": "2026-12-20T18:42:54+08:00",
+  "llm": {
+    "model": "",
+    "base": ""
+  },
+  "note": "10 组固定样本的确定性规则检查；不是用户满意度、文案质量或统计显著性结论。",
+  "rows": [
+    {
+      "id": "C06",
+      "title": "午晚餐时间窗",
+      "solver": {
+        "passed": true,
+        "signals": [
+          "DINNER_WINDOW_OK",
+          "LUNCH_WINDOW_OK",
+          "MEAL_WINDOW_OK"
+        ],
+        "missingExpected": [],
+        "unexpected": [],
+        "evidence": []
+      }
+    }
+  ]
+}

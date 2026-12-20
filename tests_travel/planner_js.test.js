@@ -312,6 +312,74 @@ test('missing plan POIs preserve must-go selections separately', () => {
   assert.deepEqual(missing.optional.map(i => i.poiKey), []);
 });
 
+test('command parser removes a day-scoped POI by name', () => {
+  const context = {
+    items: [
+      { poiKey: 'museum-1', name: '博物馆', dayIndex: 0 },
+      { poiKey: 'park-2', name: '湿地公园', dayIndex: 1 },
+    ],
+    days: [],
+    candidates: [],
+  };
+  const action = X.parseTravelCommand('第一天去掉博物馆', context);
+  assert.equal(action.type, 'remove');
+  assert.equal(action.poiId, 'museum-1');
+  assert.equal(action.dayIndex, 0);
+  assert.equal(action.shouldRegenerate, true);
+});
+
+test('command parser changes stay duration', () => {
+  const context = {
+    items: [{ poiKey: 'park-1', name: '北部湿地公园' }],
+    days: [],
+    candidates: [],
+  };
+  const action = X.parseTravelCommand('把北部湿地公园停留改成90分钟', context);
+  assert.equal(action.type, 'stay_override');
+  assert.equal(action.poiId, 'park-1');
+  assert.equal(action.stayMin, 90);
+});
+
+test('command parser replaces dinner only with an existing light candidate', () => {
+  const context = {
+    items: [{ poiKey: 'hotpot', name: '重庆火锅', domain: 'food' }],
+    days: [{
+      dayIndex: 0,
+      items: [{
+        poiId: 'hotpot', name: '重庆火锅', kind: 'food', effectiveArriveSec: 18 * 3600,
+      }],
+    }],
+    candidates: [{ poiKey: 'congee', name: '清淡粥面小馆', domain: 'food' }],
+  };
+  const action = X.parseTravelCommand('第一天晚餐换成清淡的', context);
+  assert.equal(action.type, 'replace_meal');
+  assert.equal(action.removePoiId, 'hotpot');
+  assert.equal(action.addPoi.poiKey, 'congee');
+});
+
+test('command parser does not invent a light restaurant when none exists', () => {
+  const context = {
+    items: [{ poiKey: 'hotpot', name: '重庆火锅', domain: 'food' }],
+    days: [{
+      dayIndex: 0,
+      items: [{
+        poiId: 'hotpot', name: '重庆火锅', kind: 'food', effectiveArriveSec: 18 * 3600,
+      }],
+    }],
+    candidates: [{ poiKey: 'bbq', name: '烧烤店', domain: 'food' }],
+  };
+  const action = X.parseTravelCommand('晚餐换成清淡的', context);
+  assert.equal(action.type, 'no_candidate');
+  assert.equal(action.shouldRegenerate, false);
+});
+
+test('network failure wording distinguishes offline from normal request error', () => {
+  assert.match(X.describePlanNetworkError(null, false), /网络不可用/);
+  assert.equal(X.describePlanNetworkError(new Error('boom'), true), 'boom');
+  assert.match(X.describePlanNetworkError({}, true), /请求失败/);
+  assert.match(X.describePlanNetworkError(new TypeError('Failed to fetch'), true), /本地服务或网络不可用/);
+});
+
 test('transport tracks normalize rail and flight groups in outbound order', () => {
   const q1 = { label: '去程', origin: '昆明', destination: '重庆', date: '2026-12-19' };
   const q2 = { label: '返程', origin: '重庆', destination: '昆明', date: '2026-12-20' };

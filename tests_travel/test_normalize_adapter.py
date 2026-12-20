@@ -297,6 +297,27 @@ class AdapterTest(unittest.TestCase):
         req = build_solver_request(self.payload(dayCount=1))
         self.assertEqual(req["dayAnchors"], [])
 
+    def test_unknown_open_window_is_not_dropped(self):
+        item = dict(self.payload()["items"][0])
+        item["openWindow"] = {
+            "kind": "unknown",
+            "confidence": "low",
+            "unknownReason": "missing_hours",
+        }
+        req = build_solver_request(self.payload(items=[item], selections={}))
+        self.assertEqual(req["pois"][0]["openWindow"]["kind"], "unknown")
+
+    def test_all_day_open_window_is_not_dropped(self):
+        item = dict(self.payload()["items"][0])
+        item["openWindow"] = {
+            "kind": "all_day",
+            "segments": [],
+            "weekCoverageComplete": True,
+            "confidence": "high",
+        }
+        req = build_solver_request(self.payload(items=[item], selections={}))
+        self.assertEqual(req["pois"][0]["openWindow"]["kind"], "all_day")
+
 
 if __name__ == "__main__":
     unittest.main()

@@ -54,6 +54,19 @@ def complete_edges(ids, duration_sec=600, distance_m=800):
     return {(a, b): cell for a in nodes for b in nodes if a != b}
 
 
+def long_walk_edges(ids, distance_m=4000, duration_sec=3000):
+    nodes = [START_ID, *ids]
+    cell = {
+        "walk": {
+            "status": "ok",
+            "distanceM": distance_m,
+            "durationSec": duration_sec,
+        },
+        "drive": None,
+    }
+    return {(a, b): cell for a in nodes for b in nodes if a != b}
+
+
 class V24DailyQuotaEval(unittest.TestCase):
     def test_v24_01_two_days_balance_lunch_dinner_and_two_sights(self):
         """V24-01：两天候选充足时，正餐和景点应均衡到每天。"""
@@ -224,6 +237,27 @@ class V24VisitAndHoursEval(unittest.TestCase):
         )
         self.assertEqual("infeasible", closed_day["planningStatus"])
         self.assertIn("CLOSED_DAY", [v["code"] for v in closed_day["violations"]])
+
+
+class V24TravelOverloadEval(unittest.TestCase):
+    def test_long_walk_without_drive_is_surfaced_as_travel_overload(self):
+        """超长步行且无打车方式时，应进入结构化路程过载冲突，而不是静默步行。"""
+        poi_item = poi("FAR", "远郊景点", "sight", 60)
+        day = solve_day(
+            day_index=0,
+            date_str=DATE,
+            start=START,
+            pois=[poi_item],
+            edges=long_walk_edges(["FAR"]),
+            taxi_allowed=False,
+            walk_max_m=3000,
+        )
+        self.assertEqual("infeasible", day["planningStatus"])
+        codes = [v["code"] for v in day["violations"]]
+        self.assertIn("TRAVEL_OVERLOAD", codes)
+        overload = next(v for v in day["violations"] if v["code"] == "TRAVEL_OVERLOAD")
+        self.assertEqual("FAR", overload["poiId"])
+        self.assertEqual(4000, overload["distanceM"])
 
 
 class V24MustGoLodgingAdapterEval(unittest.TestCase):

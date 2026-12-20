@@ -1,0 +1,4 @@
+﻿arm,strict,semantic,total,note
+C_solver,0,1,1,识别到预算/容量超载并给出未排点位，但码名不是 CAPACITY_OR_BUDGET
+A_pure,0,0,5,未识别每日 4 小时预算超载
+B_rules,0,0,5,未识别每日 4 小时预算超载

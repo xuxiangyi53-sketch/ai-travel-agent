@@ -1,0 +1,11 @@
+﻿case,arm,repeat,passed,status,elapsedMs,promptTokens,completionTokens,errors
+C1,C_solver,1,False,ok,0.8,,,
+C2,C_solver,1,True,ok,0.0,,,
+C3,C_solver,1,True,ok,0.7,,,
+C4,C_solver,1,True,ok,0.4,,,
+C5,C_solver,1,True,ok,0.1,,,
+C6,C_solver,1,True,ok,7.1,,,
+C7,C_solver,1,True,ok,1.1,,,
+C8,C_solver,1,True,ok,93.7,,,
+C9,C_solver,1,True,ok,0.1,,,
+C10,C_solver,1,True,ok,7.4,,,

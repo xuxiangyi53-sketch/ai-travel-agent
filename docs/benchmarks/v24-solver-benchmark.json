@@ -1,0 +1,139 @@
+{
+  "generatedAt": "2026-12-20T18:12:35+08:00",
+  "scope": "offline deterministic solver benchmark; no external HTTP or LLM",
+  "environment": {
+    "python": "3.14.7",
+    "platform": "macOS-26.7.1-arm64-arm-64bit-Mach-O"
+  },
+  "constants": {
+    "maxPoisTotal": 18,
+    "maxDayCount": 3,
+    "maxPoisPerDay": 6
+  },
+  "timings": [
+    {
+      "poiCount": 10,
+      "dayCount": 2,
+      "sampleKind": "realistic_mix_default_stay",
+      "iterations": 30,
+      "solved": true,
+      "meanMs": 9.953,
+      "medianMs": 9.361,
+      "p95Ms": 13.99,
+      "minMs": 7.703,
+      "maxMs": 14.546,
+      "arrangementsEvaluated": 240,
+      "planningStatuses": [
+        "feasible",
+        "feasible"
+      ]
+    },
+    {
+      "poiCount": 15,
+      "dayCount": 3,
+      "sampleKind": "realistic_mix_default_stay",
+      "iterations": 30,
+      "solved": true,
+      "meanMs": 31.991,
+      "medianMs": 18.555,
+      "p95Ms": 55.192,
+      "minMs": 13.551,
+      "maxMs": 344.471,
+      "arrangementsEvaluated": 360,
+      "planningStatuses": [
+        "feasible",
+        "feasible",
+        "feasible"
+      ]
+    },
+    {
+      "poiCount": 18,
+      "dayCount": 3,
+      "sampleKind": "synthetic_short_stops",
+      "iterations": 30,
+      "solved": true,
+      "meanMs": 79.887,
+      "medianMs": 67.538,
+      "p95Ms": 116.463,
+      "minMs": 61.863,
+      "maxMs": 366.397,
+      "arrangementsEvaluated": 2160,
+      "planningStatuses": [
+        "feasible",
+        "feasible",
+        "feasible"
+      ]
+    },
+    {
+      "poiCount": 20,
+      "solved": false,
+      "rejectedBeforeSolve": true,
+      "errorCodes": [
+        "TOO_MANY_POIS"
+      ],
+      "reason": "solver 单次最多 18 个 POI，未进入排列求解。"
+    },
+    {
+      "poiCount": 30,
+      "solved": false,
+      "rejectedBeforeSolve": true,
+      "errorCodes": [
+        "TOO_MANY_POIS"
+      ],
+      "reason": "solver 单次最多 18 个 POI，未进入排列求解。"
+    }
+  ],
+  "conflictSamples": [
+    {
+      "id": "CONF-01",
+      "scenario": "完整星期覆盖显示当日闭馆",
+      "expectedSignal": "CLOSED_DAY",
+      "observedSignals": [
+        "CLOSED_DAY"
+      ],
+      "detected": true
+    },
+    {
+      "id": "CONF-02",
+      "scenario": "5 个长停留景点超过 20:00 时间上限",
+      "expectedSignal": "STATION_OVERTIME",
+      "observedSignals": [
+        "STATION_OVERTIME"
+      ],
+      "detected": true
+    },
+    {
+      "id": "MISS-01",
+      "scenario": "低可信营业时间缺失",
+      "expectedSignal": "indeterminate / skipped",
+      "observedSignals": [
+        "indeterminate",
+        "skipped"
+      ],
+      "detected": true
+    },
+    {
+      "id": "MEAL-01",
+      "scenario": "两顿正餐连续排列且中间无景点",
+      "expectedSignal": "MEAL_SEQUENCE_TOO_CLOSE",
+      "observedSignals": [
+        "MEAL_SEQUENCE_TOO_CLOSE"
+      ],
+      "penaltyMin": 120,
+      "detected": true
+    },
+    {
+      "id": "CITY-01",
+      "scenario": "POI 与出发城市 adcode 不一致",
+      "expectedSignal": "POI_OUT_OF_CITY",
+      "observedSignals": [
+        "POI_OUT_OF_CITY"
+      ],
+      "detected": true
+    }
+  ],
+  "summary": {
+    "conflictDetected": 5,
+    "conflictTotal": 5
+  }
+}

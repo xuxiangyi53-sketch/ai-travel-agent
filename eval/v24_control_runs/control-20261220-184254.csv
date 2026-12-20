@@ -1,0 +1,2 @@
+﻿id,title,solver_pass,llm_pass,llm_status,solver_signals,llm_signals,error
+C06,午晚餐时间窗,True,,not_run,DINNER_WINDOW_OK|LUNCH_WINDOW_OK|MEAL_WINDOW_OK,,

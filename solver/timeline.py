@@ -210,6 +210,19 @@ def propagate(
         if decision.get("approved") == "walk" and decision.get("distanceM") is not None:
             total_walk_m += int(decision["distanceM"])
 
+        if decision.get("overLimit"):
+            violations.append({
+                "code": "TRAVEL_OVERLOAD",
+                "poiId": poi_id,
+                "fromId": current_id,
+                "toId": poi_id,
+                "constraint": "walk_distance_limit",
+                "detail": f"步行距离超过 {walk_max_m}m，且未获得可用打车方式",
+                "distanceM": decision.get("distanceM"),
+                "durationSec": duration,
+                "slackSec": None,
+            })
+
         if hours["status"] == "unknown":
             unknowns.append({
                 "scope": "poi", "refId": poi_id, "field": "openWindow",

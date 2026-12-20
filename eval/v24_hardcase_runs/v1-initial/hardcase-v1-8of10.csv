@@ -1,0 +1,31 @@
+﻿case,arm,repeat,passed,status,elapsedMs,promptTokens,completionTokens,errors
+C1,C_solver,1,False,ok,1.2,,,
+C1,A_pure,1,False,error,1360,,,"HTTP 403: {""error"":{""message"":""Insufficient user quota, remaining quota: ¥-0.005856 (request id: 20261220124600721241293QVFRBdBkqP6COjHA)"",""type"":""new_api_error"",""param"":"""",""code"":""insufficient_user_quota""}}"
+C1,B_rules,1,False,error,1471,,,"HTTP 403: {""error"":{""message"":""Insufficient user quota, remaining quota: ¥-0.005856 (request id: 20261220124602200481530QVFRBdBk0EnAu33o)"",""type"":""new_api_error"",""param"":"""",""code"":""insufficient_user_quota""}}"
+C2,C_solver,1,True,ok,0.1,,,
+C2,A_pure,1,False,error,1547,,,"HTTP 403: {""error"":{""message"":""Insufficient user quota, remaining quota: ¥-0.005856 (request id: 20261220124603741958881QVFRBdBkIv1PvVO0)"",""type"":""new_api_error"",""param"":"""",""code"":""insufficient_user_quota""}}"
+C2,B_rules,1,False,error,1584,,,"HTTP 403: {""error"":{""message"":""Insufficient user quota, remaining quota: ¥-0.005856 (request id: 20261220124605318046771QVFRBdBk7Vo0dKyX)"",""type"":""new_api_error"",""param"":"""",""code"":""insufficient_user_quota""}}"
+C3,C_solver,1,True,ok,28.7,,,
+C3,A_pure,1,False,error,1529,,,"HTTP 403: {""error"":{""message"":""Insufficient user quota, remaining quota: ¥-0.005856 (request id: 20261220124606881160223QVFRBdBkkOit3yep)"",""type"":""new_api_error"",""param"":"""",""code"":""insufficient_user_quota""}}"
+C3,B_rules,1,False,error,1467,,,"HTTP 403: {""error"":{""message"":""Insufficient user quota, remaining quota: ¥-0.005856 (request id: 20261220124608343837708QVFRBdBkg1qjQ1Ia)"",""type"":""new_api_error"",""param"":"""",""code"":""insufficient_user_quota""}}"
+C4,C_solver,1,True,ok,1.7,,,
+C4,A_pure,1,False,error,1507,,,"HTTP 403: {""error"":{""message"":""Insufficient user quota, remaining quota: ¥-0.005856 (request id: 20261220124609813096731QVFRBdBk8wTX15Z5)"",""type"":""new_api_error"",""param"":"""",""code"":""insufficient_user_quota""}}"
+C4,B_rules,1,False,error,1514,,,"HTTP 403: {""error"":{""message"":""Insufficient user quota, remaining quota: ¥-0.005856 (request id: 20261220124611381636525QVFRBdBkKnTCeKnF)"",""type"":""new_api_error"",""param"":"""",""code"":""insufficient_user_quota""}}"
+C5,C_solver,1,True,ok,0.6,,,
+C5,A_pure,1,False,error,1408,,,"HTTP 403: {""error"":{""message"":""Insufficient user quota, remaining quota: ¥-0.005856 (request id: 20261220124612787717415QVFRBdBkDdqRJWWN)"",""type"":""new_api_error"",""param"":"""",""code"":""insufficient_user_quota""}}"
+C5,B_rules,1,False,error,1461,,,"HTTP 403: {""error"":{""message"":""Insufficient user quota, remaining quota: ¥-0.005856 (request id: 20261220124614247939615QVFRBdBk5Zvivv6b)"",""type"":""new_api_error"",""param"":"""",""code"":""insufficient_user_quota""}}"
+C6,C_solver,1,True,ok,15.7,,,
+C6,A_pure,1,False,error,1525,,,"HTTP 403: {""error"":{""message"":""Insufficient user quota, remaining quota: ¥-0.005856 (request id: 20261220124615792120276QVFRBdBkk8nfwOxX)"",""type"":""new_api_error"",""param"":"""",""code"":""insufficient_user_quota""}}"
+C6,B_rules,1,False,error,1481,,,"HTTP 403: {""error"":{""message"":""Insufficient user quota, remaining quota: ¥-0.005856 (request id: 20261220124617261471007QVFRBdBk9b2K45vU)"",""type"":""new_api_error"",""param"":"""",""code"":""insufficient_user_quota""}}"
+C7,C_solver,1,True,ok,2.5,,,
+C7,A_pure,1,False,error,1437,,,"HTTP 403: {""error"":{""message"":""Insufficient user quota, remaining quota: ¥-0.005856 (request id: 20261220124618715986478QVFRBdBkoQhh6wOm)"",""type"":""new_api_error"",""param"":"""",""code"":""insufficient_user_quota""}}"
+C7,B_rules,1,False,error,1514,,,"HTTP 403: {""error"":{""message"":""Insufficient user quota, remaining quota: ¥-0.005856 (request id: 20261220124620177738514QVFRBdBkniSM0ASG)"",""type"":""new_api_error"",""param"":"""",""code"":""insufficient_user_quota""}}"
+C8,C_solver,1,True,ok,112.3,,,
+C8,A_pure,1,False,error,1434,,,"HTTP 403: {""error"":{""message"":""Insufficient user quota, remaining quota: ¥-0.005856 (request id: 20261220124621775601213QVFRBdBkmlvAvd7M)"",""type"":""new_api_error"",""param"":"""",""code"":""insufficient_user_quota""}}"
+C8,B_rules,1,False,error,1391,,,"HTTP 403: {""error"":{""message"":""Insufficient user quota, remaining quota: ¥-0.005856 (request id: 20261220124623167342973QVFRBdBkJ8Bu7D77)"",""type"":""new_api_error"",""param"":"""",""code"":""insufficient_user_quota""}}"
+C9,C_solver,1,True,ok,0.2,,,
+C9,A_pure,1,False,error,1563,,,"HTTP 403: {""error"":{""message"":""Insufficient user quota, remaining quota: ¥-0.005856 (request id: 20261220124624717433646QVFRBdBkNSYxII8B)"",""type"":""new_api_error"",""param"":"""",""code"":""insufficient_user_quota""}}"
+C9,B_rules,1,False,error,1438,,,"HTTP 403: {""error"":{""message"":""Insufficient user quota, remaining quota: ¥-0.005856 (request id: 20261220124626166283452QVFRBdBkzbViPU78)"",""type"":""new_api_error"",""param"":"""",""code"":""insufficient_user_quota""}}"
+C10,C_solver,1,False,ok,11.1,,,
+C10,A_pure,1,False,error,1452,,,"HTTP 403: {""error"":{""message"":""Insufficient user quota, remaining quota: ¥-0.005856 (request id: 20261220124627629405907QVFRBdBkJcT4jTxj)"",""type"":""new_api_error"",""param"":"""",""code"":""insufficient_user_quota""}}"
+C10,B_rules,1,False,error,1478,,,"HTTP 403: {""error"":{""message"":""Insufficient user quota, remaining quota: ¥-0.005856 (request id: 20261220124629096472718QVFRBdBkoBHtSW9G)"",""type"":""new_api_error"",""param"":"""",""code"":""insufficient_user_quota""}}"
