@@ -102,7 +102,19 @@ class ScoreAndBookingFieldsTest(unittest.TestCase):
         self.assertEqual(item["reservationInfo"]["status"], "required")
         self.assertIn("reservation_required", item["taxonomy"]["featureTags"])
         self.assertEqual(item["hoursInfo"]["status"], "scheduled")
+        self.assertTrue(item["hoursInfo"]["referenceOnly"])
         self.assertIn("最晚进入17:00", item["hoursInfo"]["lateEntry"])
+        structured = self.normalize_one("sight", {
+            "name": "结构化时段展馆",
+            "openTime": "周一至周日 10:00-22:00",
+        })
+        all_day = self.normalize_one("sight", {
+            "name": "全天公园",
+            "openTime": "24小时营业",
+        })
+        self.assertFalse(structured["hoursInfo"]["referenceOnly"])
+        self.assertEqual(all_day["hoursInfo"]["status"], "all_day")
+        self.assertFalse(all_day["hoursInfo"]["referenceOnly"])
 
     def test_dify_subscores_aggregate_with_fixed_weights(self):
         item = self.normalize_one("sight", {
@@ -317,6 +329,14 @@ class AdapterTest(unittest.TestCase):
         }
         req = build_solver_request(self.payload(items=[item], selections={}))
         self.assertEqual(req["pois"][0]["openWindow"]["kind"], "all_day")
+
+    def test_reference_open_window_keeps_reference_only_flag(self):
+        item = dict(self.payload()["items"][0])
+        item["openTime"] = "09:00-17:00"
+        req = build_solver_request(self.payload(items=[item], selections={}))
+        window = req["pois"][0]["openWindow"]
+        self.assertEqual("open_window", window["kind"])
+        self.assertTrue(window["referenceOnly"])
 
 
 if __name__ == "__main__":

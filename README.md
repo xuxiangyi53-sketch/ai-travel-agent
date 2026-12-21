@@ -171,7 +171,7 @@ node --test tests_travel/planner_js.test.js
 .venv/bin/python eval/v24_hardcase_compare.py --llm --runs 5
 ```
 
-2026-12-21 本地实跑：旅行后端 45 项、solver 131 项、前端 JS 28 项通过，合计 204 项。V24 产品规则场景见 [V24 评测矩阵](docs/V24_PRODUCT_EVAL_MATRIX.md)；20 条局部调整命令样本见 [`eval/v24_command_runs/`](eval/v24_command_runs/)；十道难题三臂对照汇总见 [`eval/v24_hardcase_runs/`](eval/v24_hardcase_runs/)。LLM patch 提案需经规则校验，失败回退确定性解析；五重复结果仅来自开发者构造样本，不外推模型能力或成本优劣。
+2026-12-21 本地实跑：旅行后端 46 项、solver 134 项、前端 JS 30 项通过，合计 210 项。policyVersion=9 起，单段参考营业时间作为软时间窗参与排轴，状态标“参考可行”，不产出确定开放/闭馆判定；旧 V24 三臂对照按旧口径留存，未重跑。V24 产品规则场景见 [V24 评测矩阵](docs/V24_PRODUCT_EVAL_MATRIX.md)；20 条局部调整命令样本见 [`eval/v24_command_runs/`](eval/v24_command_runs/)；十道难题三臂对照汇总见 [`eval/v24_hardcase_runs/`](eval/v24_hardcase_runs/)。LLM patch 提案需经规则校验，失败回退确定性解析；五重复结果仅来自开发者构造样本，不外推模型能力或成本优劣。
 
 ## 数据来源与限制
 

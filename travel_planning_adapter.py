@@ -92,7 +92,7 @@ def _open_window(item: dict[str, Any], start_date: str) -> dict[str, Any] | None
     raw = item.get("openTime") or item.get("businessHours") or item.get("opentime")
     window = parse_reference_hours(raw, source="travel_card") if raw else None
     if window and window.get("kind") == "open_window":
-        # 第三方时间未覆盖完整星期；solver 会按 referenceOnly/低可信处理。
+        # 第三方时间未覆盖完整星期；solver 作为参考软时间窗，不产出确定开放/闭馆判定。
         window["weekdays"] = []
         window["startDate"] = start_date
     return window

@@ -2,7 +2,7 @@
 from __future__ import annotations
 
 TZ = "Asia/Shanghai"
-POLICY_VERSION = 8
+POLICY_VERSION = 9
 
 DAY_START_SEC = 9 * 3600
 DAY_END_SEC = 20 * 3600

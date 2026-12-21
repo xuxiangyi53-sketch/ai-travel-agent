@@ -61,6 +61,26 @@ class EvaluateHoursTest(unittest.TestCase):
         self.assertEqual("unknown", result["status"])
         self.assertEqual("week_coverage_incomplete", result["reason"])
 
+    def test_reference_hours_use_soft_window_without_hard_open_verdict(self):
+        w = parse_reference_hours("09:00-17:00")
+
+        result = evaluate_hours(w, DATE, NINE, 60)
+
+        self.assertEqual("open_reference", result["status"])
+        self.assertTrue(result["referenceOnly"])
+        self.assertIsNone(result["reason"])
+        self.assertEqual(10 * 3600, result["leaveAtSec"])
+        self.assertIsNotNone(result["slackSec"])
+
+    def test_reference_close_risk_is_not_deterministic_violation(self):
+        w = parse_reference_hours("09:00-17:00")
+
+        result = evaluate_hours(w, DATE, 16 * 3600, 120)
+
+        self.assertEqual("open_reference", result["status"])
+        self.assertEqual("reference_close_risk", result["reason"])
+        self.assertLess(result["slackSec"], 0)
+
     def test_parse_simple_reference_hours_and_keep_week_schedule_unconfirmed(self):
         parsed = parse_reference_hours("08:30-17:30")
         self.assertEqual("open_window", parsed["kind"])

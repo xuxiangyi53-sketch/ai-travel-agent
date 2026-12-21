@@ -1,0 +1,44 @@
+{
+  "sampleSources": [
+    {
+      "city": "重庆",
+      "tripDates": "2026-12-15 至 2026-12-18",
+      "cityBasis": "坐标与地名推断，JSON 未显式填写城市",
+      "path": "samples/cards_json.json",
+      "count": 60
+    },
+    {
+      "city": "成都",
+      "tripDates": "2026-12-12 至 2026-12-14",
+      "cityBasis": "坐标与地名推断，JSON 未显式填写城市",
+      "path": "static/journey/demo_cards.json",
+      "count": 60
+    }
+  ],
+  "total": 120,
+  "buckets": {
+    "complete_all_day": 28,
+    "complete_structured": 4,
+    "reference": 55,
+    "unknown_missing": 3,
+    "unknown_unparsed": 30
+  },
+  "deckBuckets": {
+    "complete": 32,
+    "reference": 55,
+    "unknown": 33
+  },
+  "softUsable": 83,
+  "softUnknown": 37,
+  "percent": {
+    "complete": 26.7,
+    "reference": 45.8,
+    "unknown": 27.5
+  },
+  "softPercent": {
+    "usable": 69.2,
+    "unknown": 30.8
+  },
+  "solverHardCompleteWindowCount": 0,
+  "solverHardCompletePercent": 0.0
+}

@@ -342,6 +342,17 @@
     return compact.length > 18 ? `${compact.slice(0, 18)}…` : compact;
   }
 
+  function planItemTime(it) {
+    // 只有 solver 基于营业时间/路段推算出的时间才展示；
+    // 原始到达估算在营业时间未知时不能伪装成确定行程。参考时间需在卡片上再次标注。
+    const leave = num(it.leaveAtSec);
+    const effectiveArrive = num(it.effectiveArriveSec);
+    const reference = it.hoursReferenceOnly === true;
+    if (leave !== null) return { label: reference ? "参考出发" : "出发", text: hhmm(leave) };
+    if (effectiveArrive !== null) return { label: reference ? "参考到达" : "到达", text: hhmm(effectiveArrive) };
+    return null;
+  }
+
   function transportKind(mode, number) {
     const no = String(number || "").toUpperCase();
     if (mode === "飞机") {
@@ -489,6 +500,7 @@
     ).trim();
     const allDay = structuredHours.status === "all_day"
       || /24\s*小时|全天开放|全天候|全天营业/i.test(openTime);
+    const hoursReferenceOnly = structuredHours.referenceOnly === true && !allDay;
     const lateMatch = openTime.match(/((?:最晚|最迟|停止|截止)[^，,；;。)]{0,30}(?:入园|入场|进入|检票|接待)?)/);
     const feeLabel = {
       free: "免费",
@@ -515,6 +527,7 @@
         : (structuredHours.status === "scheduled" && openTime)
           ? "scheduled"
           : (!openTime ? "unknown" : "scheduled"),
+      hoursReferenceOnly,
       lateEntry: lateMatch?.[1] || structuredHours.lateEntry || "",
       bookingHints: Array.isArray(remote.bookingHints) ? remote.bookingHints.slice(0, 8) : [],
       ticketSourceUrl: item.ticketSourceUrl || item.feeInfo?.sourceUrl || "",
@@ -1219,6 +1232,7 @@
     autoFillPlan, isLunchDinnerCandidate, itemCoord, mealCoverage, dayGapHint, findMissingPlanPois, makeCostLine, summarizeCost, transitSummary, transitFare,
     formatDistance, formatDuration, legMetricText, connectorMetric, haversineM, routeMapUrl,
     compactFlowHours: compactHoursText,
+    planItemTime,
     parseTravelCommand,
     describePlanNetworkError,
   };
@@ -1653,13 +1667,7 @@
     function transitKey(di, i) { return `${di}:${i}`; }
 
     function flowTime(it) {
-      // 只有 solver 基于完整营业时间/路段推算出的时间才展示；
-      // 原始到达估算在营业时间未知时不能伪装成确定行程。
-      const leave = X.num(it.leaveAtSec);
-      const effectiveArrive = X.num(it.effectiveArriveSec);
-      if (leave !== null) return { label: "出发", text: X.hhmm(leave) };
-      if (effectiveArrive !== null) return { label: "到达", text: X.hhmm(effectiveArrive) };
-      return null;
+      return planItemTime(it);
     }
 
     function flowHoursHtml(info, facts) {
@@ -1667,7 +1675,8 @@
       if (domain !== "sight") return "";
       if (facts.hoursStatus === "scheduled" && facts.openTime) {
         const text = compactHoursText(facts.openTime);
-        return `<em class="xwy-flow-hours" title="${X.esc(facts.openTime)}">${X.esc(text)}</em>`;
+        const refBadge = facts.hoursReferenceOnly ? `<b class="xwy-hours-ref">时间参考</b>` : "";
+        return `<em class="xwy-flow-hours${facts.hoursReferenceOnly ? " is-reference" : ""}" title="${X.esc(facts.hoursReferenceOnly ? `${facts.openTime}；仅参考，需以官方信息确认` : facts.openTime)}">${X.esc(text)}${refBadge}</em>`;
       }
       if (facts.hoursStatus === "unknown") {
         return `<em class="xwy-flow-hours is-unknown" title="当前数据源未返回可靠开放时间，出发前请通过官方渠道确认。">时间待确认</em>`;
@@ -2186,10 +2195,11 @@
           <i class="${facts.reservationStatus}">${facts.reservationLabel}</i>
         </div>` : "";
       const hoursHtml = item.domain === "sight" ? `
-        <section class="xwy-poi-hours ${facts.hoursStatus}">
-          <h4>${facts.hoursStatus === "all_day" ? "全天开放" : facts.hoursStatus === "scheduled" ? "开放时间" : "开放时间待确认"}</h4>
+        <section class="xwy-poi-hours ${facts.hoursStatus}${facts.hoursReferenceOnly ? " is-reference" : ""}">
+          <h4>${facts.hoursStatus === "all_day" ? "全天开放" : facts.hoursStatus === "scheduled" ? "开放时间" : "开放时间待确认"}${facts.hoursReferenceOnly ? "（参考）" : ""}</h4>
           ${facts.openTime ? `<p>${X.esc(facts.openTime)}</p>` : "<p>当前数据源未返回可靠开放时间，出发前请通过官方渠道确认。</p>"}
           ${facts.lateEntry ? `<b class="xwy-late-entry">${X.esc(facts.lateEntry)}</b>` : ""}
+          ${facts.hoursReferenceOnly ? `<b class="xwy-hours-ref">时间参考，需官方确认</b>` : ""}
         </section>` : "";
 
       const city = item.cityName || item.city || selection.trip().city || "";

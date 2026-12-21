@@ -102,6 +102,27 @@ test('POI facts preserve unknown ticket and highlight timed entry', () => {
   assert.match(facts.lateEntry, /最晚进入17:00/);
 });
 
+test('POI facts flag reference-only hours and suppress it for all-day entries', () => {
+  const reference = X.poiFacts({
+    domain: 'sight',
+    openTime: '09:00-18:00',
+    hoursInfo: { status: 'scheduled', referenceOnly: true },
+  });
+  const allDay = X.poiFacts({
+    domain: 'sight',
+    openTime: '24小时营业',
+    hoursInfo: { status: 'all_day', referenceOnly: true },
+  });
+  assert.equal(reference.hoursReferenceOnly, true);
+  assert.equal(allDay.hoursReferenceOnly, false);
+});
+
+test('plan item time marks reference departure and arrival', () => {
+  assert.equal(X.planItemTime({ leaveAtSec: 10 * 3600, hoursReferenceOnly: true }).label, '参考出发');
+  assert.equal(X.planItemTime({ effectiveArriveSec: 9 * 3600, hoursReferenceOnly: true }).label, '参考到达');
+  assert.equal(X.planItemTime({ leaveAtSec: 10 * 3600 }).label, '出发');
+});
+
 test('booking verification links include map, ticket and web search', () => {
   const links = X.bookingLinks({ name: '下浩里', poiKey: 'sight:amap:B0FFHS7UNC' }, '重庆');
   assert.equal(links.length, 4);

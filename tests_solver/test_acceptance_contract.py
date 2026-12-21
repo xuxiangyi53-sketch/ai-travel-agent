@@ -5,7 +5,7 @@ from pathlib import Path
 
 from solver.conflicts import build_day_conflicts
 from solver.enumerate import solve_day
-from solver.hours import evaluate_hours
+from solver.hours import evaluate_hours, parse_reference_hours
 from solver.service import PlanService
 from solver.shorten import reduce_min_for_open, shrink_stay_min
 from solver.timeline import START_ID, propagate
@@ -114,6 +114,28 @@ class HoursAndShrinkContractTest(unittest.TestCase):
         self.assertEqual("open_violation", result["status"])
         self.assertEqual(1, result["selectedSegmentIndex"])
         self.assertEqual(-1800, result["slackSec"])
+
+    def test_reference_window_keeps_timeline_running_without_unknown_terminal(self):
+        ref = parse_reference_hours("09:00-17:00")
+        pois = [poi("A", ref), poi("B", ref)]
+        edges = {
+            (START_ID, "A"): ok_edge(600),
+            ("A", "B"): ok_edge(600),
+            (START_ID, "B"): ok_edge(600),
+            ("B", "A"): ok_edge(600),
+        }
+
+        day = solve_day(
+            day_index=0, date_str=DATE, start=START, pois=pois, edges=edges
+        )
+
+        self.assertEqual("feasible", day["planningStatus"])
+        self.assertEqual([], day["unknowns"])
+        self.assertEqual([], day["violations"])
+        self.assertEqual(2, len(day["items"]))
+        for item in day["items"]:
+            self.assertTrue(item["hoursReferenceOnly"])
+            self.assertIsNotNone(item["leaveAtSec"])
 
     def test_open_shrink_rounds_up_and_respects_five_minute_floor(self):
         self.assertEqual(1, reduce_min_for_open(-29))

@@ -84,8 +84,9 @@ def evaluate_hours(
         coverage_complete = window.get(
             "weekCoverageComplete", week_coverage_complete(segments)
         )
-        if not coverage_complete and not window.get("declaredByUser"):
-            # 未经完整星期覆盖校验的第三方时段只能作为参考，不能产生确定违规。
+        is_reference = bool(window.get("referenceOnly"))
+        if not coverage_complete and not window.get("declaredByUser") and not is_reference:
+            # 未经完整星期覆盖校验、也没有显式参考标记的第三方时段只能保守降级。
             return unknown_result("week_coverage_incomplete")
 
         todays = _segments_for_weekday(window, weekday)
@@ -118,11 +119,27 @@ def evaluate_hours(
                 "slack": slack,
             })
 
+        def _reference_result(c: dict, reason: str | None) -> dict:
+            return {
+                "status": "open_reference",
+                "reason": reason,
+                "referenceOnly": True,
+                "selectedSegmentIndex": c["idx"],
+                "effectiveArriveSec": c["effective"],
+                "leaveAtSec": c["leave"],
+                "waitSec": c["effective"] - arrive_sec,
+                "slackSec": c["slack"],
+                "openTimeSec": c["open"],
+                "closeTimeSec": c["close"],
+            }
+
         if forced_segment_index is not None:
             forced = next((c for c in candidates if c["idx"] == forced_segment_index), None)
             if forced is None:
                 return unknown_result("invalid_segment_override")
             if forced["slack"] >= 0:
+                if is_reference:
+                    return _reference_result(forced, None)
                 return {
                     "status": "open", "reason": None,
                     "selectedSegmentIndex": forced["idx"],
@@ -132,6 +149,8 @@ def evaluate_hours(
                     "slackSec": forced["slack"],
                     "openTimeSec": forced["open"], "closeTimeSec": forced["close"],
                 }
+            if is_reference:
+                return _reference_result(forced, "reference_close_risk")
             return {
                 "status": "open_violation", "reason": "OPEN_HOURS_VIOLATION",
                 "selectedSegmentIndex": forced["idx"],
@@ -145,6 +164,8 @@ def evaluate_hours(
         feasible = [c for c in candidates if c["slack"] >= 0]
         if feasible:
             chosen = min(feasible, key=lambda c: (c["effective"], c["close"], c["idx"]))
+            if is_reference:
+                return _reference_result(chosen, None)
             return {
                 "status": "open",
                 "reason": None,
@@ -157,8 +178,10 @@ def evaluate_hours(
                 "closeTimeSec": chosen["close"],
             }
 
-        # 无可行段：slack 最大（最接近 0），平局原始顺序。
+        # 无可行段：参考值只提示关门风险，不产出确定性违规。
         chosen = max(candidates, key=lambda c: (c["slack"], -c["idx"]))
+        if is_reference:
+            return _reference_result(chosen, "reference_close_risk")
         return {
             "status": "open_violation",
             "reason": "OPEN_HOURS_VIOLATION",

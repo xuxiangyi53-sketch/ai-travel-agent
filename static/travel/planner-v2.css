@@ -105,6 +105,8 @@ body.xwy-poi-open{overflow:hidden}
 .xwy-poi-hours.all_day h4{color:#bff5d8!important}
 .xwy-poi-hours.unknown{border-color:rgba(255,255,255,.13);background:rgba(255,255,255,.05)}
 .xwy-poi-hours.unknown h4{color:rgba(245,239,226,.78)!important}
+.xwy-poi-hours.is-reference{border-color:rgba(255,196,120,.38)}
+.xwy-hours-ref{display:inline-block;margin-left:4px;color:#ffc879;font-size:12px;font-weight:700}
 .xwy-late-entry{color:#ffb36b;font-size:12.5px}
 .xwy-booking-verify{padding:14px 15px;border-radius:16px;border:1px solid rgba(126,203,255,.18);background:rgba(126,203,255,.07);display:grid;gap:10px}
 .xwy-booking-verify h4{color:#cfeeff!important}
@@ -308,6 +310,7 @@ body.xwy-v2.xwy-map-active .dp-plan > #dpMapSection{display:block!important;marg
 .xwy-flow-info h5{margin:5px 0 0;font-size:13px;line-height:1.38;color:#fff;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .xwy-flow-hours{display:block;margin-top:4px;font-style:normal;font-size:9.5px;line-height:1.3;color:rgba(197,246,227,.82);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .xwy-flow-hours.is-unknown{color:rgba(245,239,226,.46)}
+.xwy-flow-hours.is-reference{color:#ffd18a}
 .xwy-flow-warn{display:inline-flex;margin-top:5px;padding:2px 6px;border-radius:999px;background:rgba(255,196,112,.13);border:1px solid rgba(255,196,112,.24);color:#ffd18a;font-size:9.5px;font-style:normal;font-weight:700;white-space:nowrap}
 .xwy-flow-link{flex:0 0 112px;width:112px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;padding:0 7px;text-align:center}
 .xwy-flow-arrow{font-size:23px;line-height:1;color:#d9c6ff;text-shadow:0 0 18px rgba(201,174,245,.45)}

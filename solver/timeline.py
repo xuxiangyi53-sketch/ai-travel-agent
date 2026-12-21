@@ -190,6 +190,8 @@ def propagate(
             planned_arrive = earliest_meal
 
         hours = evaluate_hours(window, date_str, planned_arrive, stay_min, forced_idx)
+        reference_hours = hours["status"] == "open_reference"
+        reference_close_risk = reference_hours and hours.get("reason") == "reference_close_risk"
 
         leg = {
             "fromId": current_id, "toId": poi_id,
@@ -347,6 +349,9 @@ def propagate(
             "waitSec": wait_sec,
             "stayMin": stay_min,
             "selectedSegmentIndex": hours.get("selectedSegmentIndex"),
+            "hoursStatus": hours["status"],
+            "hoursReferenceOnly": reference_hours,
+            "hoursReferenceCloseRisk": reference_close_risk,
             "hypotheticalAfterViolation": item_hypothetical,
             "notComputed": None,
             "mealWarning": meal_warning,

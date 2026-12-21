@@ -11,6 +11,8 @@ import re
 from pathlib import Path
 from typing import Any
 
+from solver.hours import parse_reference_hours
+
 TAXONOMY_VERSION = "travel-taxonomy-v1"
 SCHEMA_VERSION = "3.0"
 DOMAINS = ("sight", "food", "hotel")
@@ -334,16 +336,22 @@ def _hours_info(item: dict[str, Any]) -> dict[str, Any]:
     raw = item.get("openTime") or item.get("businessHours") or item.get("openingHours") or item.get("opentime")
     text = re.sub(r"\s+", " ", _clean_text(raw)).strip()
     if not text:
-        return {"status": "unknown", "text": "", "lateEntry": ""}
-    if re.search(r"24\s*小时|全天开放|全天候|全天营业", text, re.I):
-        status = "all_day"
-    else:
-        status = "scheduled"
+        return {"status": "unknown", "text": "", "lateEntry": "", "referenceOnly": False}
+    all_day = bool(re.search(r"24\s*小时|全天开放|全天候|全天营业", text, re.I))
+    status = "all_day" if all_day else "scheduled"
+    parsed = parse_reference_hours(text, source="travel_card")
+    reference_only = bool(
+        not all_day
+        and parsed
+        and parsed.get("kind") == "open_window"
+        and parsed.get("referenceOnly") is True
+    )
     late_match = re.search(r"((?:最晚|最迟|停止|截止)[^，,；;。)]{0,30}(?:入园|入场|进入|检票|接待)?)", text)
     return {
         "status": status,
         "text": text[:500],
         "lateEntry": late_match.group(1).strip() if late_match else "",
+        "referenceOnly": reference_only,
     }
 
 
