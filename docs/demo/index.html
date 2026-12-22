@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>巷味旅行 · 智能体应用大赛演示入口</title>
+  <style>
+    :root {
+      --bg: #f6f8fb;
+      --paper: #ffffff;
+      --ink: #17202a;
+      --muted: #5f6b78;
+      --line: #dce4ec;
+      --blue: #235a9a;
+      --blue-soft: #e9f1fb;
+      --warn: #8a5a00;
+      --warn-soft: #fff6e5;
+      --red: #9d3530;
+      --shadow: 0 18px 48px rgba(31, 53, 77, .10);
+      --radius: 20px;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font: 15px/1.7 -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB",
+        "Microsoft YaHei", "Noto Sans SC", sans-serif;
+    }
+    header {
+      background: linear-gradient(135deg, #17395d, #235a9a);
+      color: #fff;
+      padding: 42px 22px 34px;
+    }
+    .wrap { max-width: 1120px; margin: 0 auto; }
+    .kicker { margin: 0 0 10px; color: #cfe0f3; font-size: 13px; letter-spacing: .08em; }
+    h1 { margin: 0 0 10px; font-size: 32px; line-height: 1.2; }
+    .lead { max-width: 760px; margin: 0; color: #e7eef7; }
+    main { max-width: 1120px; margin: -22px auto 60px; padding: 0 22px; }
+    .notice {
+      background: var(--warn-soft);
+      border: 1px solid #f0d79c;
+      color: var(--warn);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 18px 20px;
+      margin-bottom: 22px;
+    }
+    .notice strong { display: block; margin-bottom: 4px; }
+    .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+    .card {
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 20px;
+    }
+    h2 { font-size: 21px; margin: 26px 0 14px; }
+    h3 { margin: 0 0 8px; font-size: 16px; }
+    p { margin: 7px 0; }
+    .muted { color: var(--muted); }
+    .flow { display: grid; grid-template-columns: repeat(5, 1fr); gap: 10px; margin-top: 12px; }
+    .flow div {
+      background: var(--blue-soft);
+      border: 1px solid #cfe0f2;
+      color: var(--blue);
+      border-radius: 14px;
+      padding: 12px;
+      text-align: center;
+      font-weight: 700;
+    }
+    .shots { display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px; }
+    figure { margin: 0; background: var(--paper); border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; box-shadow: var(--shadow); }
+    figure img { width: 100%; display: block; background: #eef2f6; }
+    figcaption { padding: 14px 16px; font-size: 13px; color: var(--muted); border-top: 1px solid var(--line); }
+    .stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
+    .stat { background: var(--paper); border: 1px solid var(--line); border-radius: 16px; padding: 16px; }
+    .stat b { display: block; font-size: 22px; color: var(--blue); }
+    ul { margin: 8px 0; padding-left: 18px; }
+    li { margin: 6px 0; }
+    .repo { display: inline-flex; margin-top: 10px; padding: 10px 14px; background: var(--blue); color: #fff; border-radius: 12px; text-decoration: none; font-weight: 700; }
+    footer { color: var(--muted); font-size: 12px; margin-top: 28px; }
+    @media (max-width: 900px) {
+      .grid, .stats, .shots { grid-template-columns: 1fr; }
+      .flow { grid-template-columns: 1fr 1fr; }
+      h1 { font-size: 26px; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap">
+      <p class="kicker">AI AGENT CHALLENGE · OC-SS-1190</p>
+      <h1>巷味旅行 · 城市行程智能规划 Demo</h1>
+      <p class="lead">输入城市、日期、候选兴趣点与偏好，由规则求解器结合营业时段、步行/打车约束、餐段和时间冲突，生成可解释的每日行程安排。</p>
+    </div>
+  </header>
+
+  <main>
+    <section class="notice">
+      <strong>页面性质说明</strong>
+      本入口当前为<strong>静态演示回放页</strong>，用于展示产品流程、界面状态与工程证据；页面不连接实时规划后端，不代表已完成外部用户试用或独立评审。可运行原型、实时接口配置与常驻部署将在复赛入围前按要求补齐。
+    </section>
+
+    <section class="grid">
+      <div class="card">
+        <h3>候选点收集</h3>
+        <p class="muted">支持输入每日起点、景点/餐饮候选、必去点、停留时长与交通方式偏好。</p>
+      </div>
+      <div class="card">
+        <h3>约束求解</h3>
+        <p class="muted">规则求解器在有限候选排列内检查营业段、步行预算、餐段、停留时长和同日容量。</p>
+      </div>
+      <div class="card">
+        <h3>冲突与未知标注</h3>
+        <p class="muted">闭馆、时间不足、路线数据失败等情况会保留为可见冲突，未知营业信息不会被误判为闭馆。</p>
+      </div>
+      <div class="card">
+        <h3>局部调整重算</h3>
+        <p class="muted">删除候选、替换点、改为打车或压缩当日安排后，按后端规则重新校验并返回可执行结果。</p>
+      </div>
+      <div class="card">
+        <h3>外部接口降级</h3>
+        <p class="muted">路线、地点检索或天气服务不可用时，页面保留失败原因、重试入口和兜底状态，不伪造完整行程。</p>
+      </div>
+      <div class="card">
+        <h3>工程可复跑</h3>
+        <p class="muted">规则单测、后端契约测试与前端测试随仓库保留；评测台账和样本边界可在仓库中追溯。</p>
+      </div>
+    </section>
+
+    <h2>规划流程</h2>
+    <section class="card">
+      <div class="flow">
+        <div>行程参数</div>
+        <div>候选 POI</div>
+        <div>营业/交通约束</div>
+        <div>规则求解</div>
+        <div>冲突与重算</div>
+      </div>
+    </section>
+
+    <h2>界面状态与真实求解证据</h2>
+    <section class="shots">
+      <figure>
+        <img src="https://raw.githubusercontent.com/xuxiangyi53-sketch/ai-travel-agent/adc0df5c65cb6d2c44f4700a575eba4f4bcd1fca/docs/screenshots/v25/01-daily-route-command.png" alt="两日候选点求解后的旅行工作台" />
+        <figcaption>旅行工作台：8 个缓存候选 POI 完成两日求解，页面同时保留“一句话调整”入口；截图不代表已完成某条自然语言修改。</figcaption>
+      </figure>
+      <figure>
+        <img src="https://raw.githubusercontent.com/xuxiangyi53-sketch/ai-travel-agent/adc0df5c65cb6d2c44f4700a575eba4f4bcd1fca/docs/screenshots/v25/02-hours-unknown.png" alt="营业时间未知状态截图" />
+        <figcaption>求解工作台：构造样本中的营业时间为 unknown/missing_hours，返回 HOURS_UNKNOWN、partially_checked，并展示“补充当天营业时间”操作；未把未知时间误判为闭馆。</figcaption>
+      </figure>
+      <figure>
+        <img src="https://raw.githubusercontent.com/xuxiangyi53-sketch/ai-travel-agent/adc0df5c65cb6d2c44f4700a575eba4f4bcd1fca/docs/screenshots/v25/03-closed-day-conflict.png" alt="闭馆冲突状态截图" />
+        <figcaption>闭馆冲突：固定日期 2026-12-21 为周一，样本完整营业星期覆盖中不含周一，返回 CLOSED_DAY，并展示删除或确认开放后的重算操作。</figcaption>
+      </figure>
+      <figure>
+        <img src="https://raw.githubusercontent.com/xuxiangyi53-sketch/ai-travel-agent/adc0df5c65cb6d2c44f4700a575eba4f4bcd1fca/docs/screenshots/v25/04-feasible-offline-two-day.png" alt="离线单位矩阵生成的两日可行样本" />
+        <figcaption>离线 mock 预览：本地 PlanService 生成两日 feasible 样本，complete、executed；使用离线单位距离/时间矩阵，不是真实高德网络或商业授权样本。</figcaption>
+      </figure>
+    </section>
+
+    <h2>已记录的工程评测口径</h2>
+    <section class="stats">
+      <div class="stat"><b>210</b><span>测试总数：规则单测 134、后端契约 46、前端 JS 30</span></div>
+      <div class="stat"><b>9/10</b><span>主样本 solver 通过轮次；纯模型 A 为 28/45，规则提示词 B 为 26/45</span></div>
+      <div class="stat"><b>0</b><span>solver 规则求解自身模型 Token；离线性能不含网络、LLM、Dify 与前端渲染</span></div>
+      <div class="stat"><b>30 天</b><span>天气预报窗口；远期出行日期的天气与营业状态需以官方页面二次确认</span></div>
+    </section>
+
+    <h2>当前限制与部署前提</h2>
+    <section class="card">
+      <ul>
+        <li>实时地点检索、地理编码和路线矩阵需要高德 Web 服务 Key；浏览器地图组件需要高德 JS Key 与安全密钥配置。</li>
+        <li>完整旧站依赖 Dify Cloud 工作流、天气服务与模型服务；当前仓库不包含任何真实密钥。</li>
+        <li>公开样本中的 POI 来自工作流缓存；商户营业状态以来源页面为准，不代表商业授权数据。</li>
+        <li>以下数据均为开发者自测与构造样本，不能外推为外部用户满意度、付费意愿或转化率：通过率、一致率、冲突发现率、成本分布。</li>
+      </ul>
+      <a class="repo" href="https://github.com/xuxiangyi53-sketch/ai-travel-agent" target="_blank" rel="noopener noreferrer">查看 GitHub 仓库</a>
+    </section>
+
+    <footer>
+      参赛编号 OC-SS-1190 · 巷味旅行 · 本静态页仅作参赛材料补充演示；初赛提交的演示视频与计划书另行提交。
+    </footer>
+  </main>
+</body>
+</html>
