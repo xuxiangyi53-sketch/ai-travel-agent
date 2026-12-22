@@ -1706,6 +1706,18 @@ def weather_day_tips(day):
     return tips
 
 
+def _cards_weather(cards):
+    """从 v2 cards 信封的 weather 分组里取天气块；没有则返回 None。"""
+    if not isinstance(cards, dict):
+        return None
+    for block in cards.get("cards") or []:
+        if isinstance(block, dict) and block.get("type") == "weather":
+            data = block.get("data")
+            if isinstance(data, dict):
+                return data
+    return None
+
+
 def compact_weather(weather):
     """Trim the weather block to short, scannable advice."""
     if not isinstance(weather, dict) or not weather.get("available"):
@@ -1858,6 +1870,10 @@ def build_display_plan(outputs, plan, origin="", destination="", start_date="", 
     data["foods"] = [_dp_enrich(f, index) for f in data.get("foods", []) if f.get("name")]
     attach_similar_photos(data, outputs)
     weather = parse_jsonish(outputs.get("weather_json"))
+    if not (isinstance(weather, dict) and weather.get("available")):
+        cards_weather = _cards_weather(outputs.get("cards"))
+        if isinstance(cards_weather, dict):
+            weather = cards_weather
     if isinstance(weather, dict) and weather.get("available"):
         if isinstance(plan, dict) and plan.get("weather_advice"):
             weather["llm_advice"] = str(plan.get("weather_advice"))[:800]
@@ -2140,6 +2156,8 @@ def _run_travel_plan(origin, destination, start_date, form, progress=None):
         travel_days=str(form.get("travel_days", "")).strip(),
         companions=str(form.get("companions", "")).strip(),
     )
+    # 顶层镜像结构化天气块，便于接口与页面直接读取。
+    outputs["weather"] = (outputs["display_plan"] or {}).get("weather")
     # 把本次拿到的酒店写入本地索引，供 /hotel/<id> 详情页读取
     if isinstance(cards, dict) and isinstance(cards.get("cards"), list):
         _index_hotels(cards)
@@ -2281,7 +2299,8 @@ def travel_plan_last():
         plan = outputs.get("display_plan") or {}
         days = plan.get("days") if isinstance(plan, dict) else None
         total_stops = sum(len((d or {}).get("stops") or []) for d in (days or []))
-        if not days or total_stops < len(days):
+        weather_ready = isinstance(plan.get("weather"), dict) and plan["weather"].get("available")
+        if not days or total_stops < len(days) or not weather_ready:
             summary = (plan.get("trip_summary") or {}) if isinstance(plan, dict) else {}
             try:
                 rebuilt = build_display_plan(
@@ -2296,7 +2315,11 @@ def travel_plan_last():
                 if summary.get("date_range"):
                     rebuilt.setdefault("trip_summary", {})["date_range"] = summary.get("date_range")
                 outputs["display_plan"] = rebuilt
+                outputs["weather"] = rebuilt.get("weather")
                 cache_write(name[:-5], data)
+        else:
+            # 已有日程但缺结构化天气时，直接从 cards 信封补齐并镜像到顶层。
+            outputs["weather"] = (plan.get("weather") or _cards_weather(outputs.get("cards")))
         return jsonify({"result": data, "cached_at": int(os.path.getmtime(path))})
     return jsonify({"error": "还没有可恢复的行程"}), 404
 

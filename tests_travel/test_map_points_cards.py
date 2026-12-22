@@ -64,6 +64,21 @@ class MapPointsCardsEnvelopeTest(unittest.TestCase):
         self.assertTrue(sight["planned"])
         self.assertEqual(sight["photos"], [{"url": "http://store.example/a.jpg"}])
 
+    def test_cards_weather_fallback(self):
+        cards = {"cards": [
+            {"type": "weather", "data": {
+                "available": True,
+                "advice": ["实时：阴，8℃，湿度70%"],
+                "days": [{"date": "2026-12-27", "temp_min": 5, "temp_max": 11}],
+            }},
+            {"type": "sights", "items": [{"name": "A"}]},
+        ]}
+        w = app._cards_weather(cards)
+        self.assertIsNotNone(w)
+        self.assertTrue(w["available"])
+        self.assertIn("湿度70%", w["advice"][0])
+        self.assertIsNone(app._cards_weather(None))
+
     def test_missing_location_does_not_crash(self):
         outputs = {"cards": {"cards": [
             {"type": "sights", "items": [{"name": "无坐标点"}]}
