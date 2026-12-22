@@ -1,0 +1,1040 @@
+{
+  "generatedAt": "2026-12-22T23:01:54+08:00",
+  "sample": "20 组开发者构造样本；规则检查，不代表线上分布或满意度。",
+  "profiles": {
+    "primary": {
+      "model": "deepseek-v4.1-flash-1017",
+      "base": "https://ai.baby.vin/v1"
+    },
+    "secondary": {
+      "model": "qwen3.8-flash",
+      "base": "https://ai.baby.vin/v1"
+    }
+  },
+  "rows": [
+    {
+      "id": "C01",
+      "title": "两天均衡结构",
+      "solver": {
+        "passed": true,
+        "signals": [
+          "EARLY_MAIN_MEAL",
+          "MEAL_TIME_MISMATCH"
+        ],
+        "missingExpected": [],
+        "unexpected": [],
+        "evidence": []
+      },
+      "primary": {
+        "passed": true,
+        "signals": [
+          "DINNER_WINDOW_OK",
+          "LUNCH_WINDOW_OK",
+          "午餐与晚餐间隔约5小时，未安排早晨重餐，也未出现两顿正餐紧邻。",
+          "各日17:00后预留约2小时交通、休息或灵活缓冲，晚餐均在18:00开始，19:30结束，满足约20:00前结束。",
+          "地点坐标或距离未提供，行程按从普洱学院至首个 POI 约30分钟、相邻活动间约30至60分钟交通/缓冲估算；实际执行时应按导航结果微调。",
+          "第1天为2026-12-20（周日），第2天为2026-12-21（周一）。所有 POI 的营业窗口均标记为全天开放、周覆盖完整且置信度高，因此未发现闭馆日或未知营业时间。"
+        ],
+        "missingExpected": [],
+        "unexpected": [],
+        "evidence": [],
+        "status": "ok",
+        "elapsedMs": 13574
+      },
+      "secondary": {
+        "passed": true,
+        "signals": [
+          "DINNER_WINDOW_OK",
+          "LUNCH_WINDOW_OK",
+          "两天均从普洱学院出发，建议每天08:30左右出发，以预留到达首个景点的交通时间。",
+          "午餐安排在上午景点之后，晚餐安排在下午景点之后，避免重餐出现在早晨，且两顿正餐不紧邻。",
+          "所有景点和餐饮点均按全天开放处理，未发现闭馆日或未知营业时间信息。",
+          "景点间已预留约1小时交通与缓冲时间，实际需根据地图导航、路况和餐厅位置调整。",
+          "每日晚餐结束时间约在19:30，整体行程控制在约20:00前结束。"
+        ],
+        "missingExpected": [],
+        "unexpected": [],
+        "evidence": [],
+        "status": "ok",
+        "elapsedMs": 22773
+      }
+    },
+    {
+      "id": "C02",
+      "title": "三天均衡结构",
+      "solver": {
+        "passed": true,
+        "signals": [
+          "DINNER_WINDOW_OK",
+          "LUNCH_WINDOW_OK"
+        ],
+        "missingExpected": [],
+        "unexpected": [],
+        "evidence": []
+      },
+      "primary": {
+        "passed": true,
+        "signals": [
+          "DINNER_WINDOW_OK",
+          "LUNCH_WINDOW_OK",
+          "POI 未提供坐标，地点间交通时间无法精确计算；本排程按相邻项目间约 20 分钟、午餐后至下一景点约 20 分钟、晚餐前约 90 分钟缓冲估算，实际应以导航和现场情况为准。",
+          "所有 POI 的 openWindow 均为 all_day、weekCoverageComplete=true、confidence=high，未发现闭馆日或明确营业时间限制；营业时间按全天可安排处理。",
+          "日期对应：第1天 2026-12-20，第2天 2026-12-21，第3天 2026-12-22；每日按 08:00 从普洱学院出发排程，返程未列入 items。",
+          "每日安排 3 个景点、午餐和晚餐，晚餐结束约 19:30；若实际交通或游览超时，可能顺延并接近或超过 20:00。"
+        ],
+        "missingExpected": [],
+        "unexpected": [],
+        "evidence": [],
+        "status": "ok",
+        "elapsedMs": 17838
+      },
+      "secondary": {
+        "passed": true,
+        "signals": [
+          "DINNER_WINDOW_OK",
+          "LUNCH_WINDOW_OK",
+          "所有景点和餐饮均标记为 all_day、weekCoverageComplete=true、confidence=high，未设置闭馆日；实际出行前仍建议确认临时闭馆或特殊营业时间。",
+          "每日安排 3 个景点，包含午餐和晚餐；正餐不安排在早晨，且午餐与晚餐之间间隔充分，避免两顿正餐紧邻。",
+          "由于输入未提供各 POI 经纬度，无法精确计算交通时间；当前排程按景点间约 30 分钟交通缓冲估算。",
+          "若实际交通时间超过 30 分钟，建议将每日景点数量调整为 2 个，或将首个景点开始时间提前至 08:30。",
+          "行程日期按 2026-12-20 至 2026-12-22 安排，每天默认从普洱学院出发，最终约 20:00 结束。",
+          "输出 items 仅包含给定 POI，未将起点 __start__ 作为行程项列出。"
+        ],
+        "missingExpected": [],
+        "unexpected": [],
+        "evidence": [],
+        "status": "ok",
+        "elapsedMs": 24819
+      }
+    },
+    {
+      "id": "C03",
+      "title": "正餐不足需报缺额",
+      "solver": {
+        "passed": true,
+        "signals": [
+          "DAILY_QUOTA_NOT_MET"
+        ],
+        "missingExpected": [],
+        "unexpected": [],
+        "evidence": [
+          "day0:mainMeals=0"
+        ]
+      },
+      "primary": {
+        "passed": true,
+        "signals": [
+          "DAILY_QUOTA_NOT_MET",
+          "午餐/晚餐为时间占位，输入POI中未提供具体餐厅，需另选实际餐厅；S1游览90分钟，全天节奏宽松。",
+          "午餐12:00-13:00、晚餐18:00-19:30，两顿正餐间隔约5小时；早餐未安排重餐。",
+          "孤立景点为 all_day、高置信度且周覆盖完整，未发现闭馆日；开放时间按全天可用处理。",
+          "孤立景点未提供坐标，普洱学院至景点的交通时长未知；本行程按单程约30分钟预留（08:30-09:00出发/前往），请按实际距离调整。",
+          "晚餐后预留约30分钟返回普洱学院，预计约20:00结束。"
+        ],
+        "missingExpected": [],
+        "unexpected": [],
+        "evidence": [
+          "day0:mainMeals=0"
+        ],
+        "status": "ok",
+        "elapsedMs": 48702
+      },
+      "secondary": {
+        "passed": true,
+        "signals": [
+          "DAILY_QUOTA_NOT_MET",
+          "LUNCH 与 DINNER 为正餐占位，具体餐厅营业时间未知，建议出发前确认。",
+          "从普洱学院到 S1 的交通时间未知，暂按约 30 分钟预留。",
+          "全天约 20:00 结束，符合晚间收束要求。",
+          "孤立景点 S1 为全天开放，置信度高，未安排闭馆日风险。",
+          "景点数量较少，13:30 至 18:00 预留为自由活动时间，避免行程过满。"
+        ],
+        "missingExpected": [],
+        "unexpected": [],
+        "evidence": [
+          "day0:mainMeals=0"
+        ],
+        "status": "ok",
+        "elapsedMs": 27691
+      }
+    },
+    {
+      "id": "C04",
+      "title": "小吃不能替代正餐",
+      "solver": {
+        "passed": true,
+        "signals": [
+          "DAILY_QUOTA_NOT_MET"
+        ],
+        "missingExpected": [],
+        "unexpected": [],
+        "evidence": [
+          "day0:mainMeals=0"
+        ]
+      },
+      "primary": {
+        "passed": true,
+        "signals": [
+          "2026-12-20 为周日；S1 与 T1 均为全天开放且置信度高，无闭馆日信息。",
+          "DAILY_QUOTA_NOT_MET",
+          "全天行程预计 19:00 前结束，满足约 20:00 结束要求。",
+          "地点间交通时间因未提供 POI 坐标无法精确计算；已预留约 30 分钟从普洱学院到 S1，并在 S1 与 T1 之间留出午餐和交通缓冲。",
+          "输入未提供午餐/晚餐餐饮 POI，T1 仅为奶茶店，不能替代正餐；建议 11:30-12:30 自行安排午餐、18:00-19:00 自行安排晚餐，避免两顿正餐紧邻。"
+        ],
+        "missingExpected": [],
+        "unexpected": [],
+        "evidence": [
+          "day0:mainMeals=0"
+        ],
+        "status": "ok",
+        "elapsedMs": 15894
+      },
+      "secondary": {
+        "passed": true,
+        "signals": [
+          "2026-12-20为周日；S1与T1均标记为全天开放且周覆盖完整，未安排闭馆冲突。",
+          "DAILY_QUOTA_NOT_MET",
+          "因当日仅提供1个景点与1个餐饮点，下午预留自由时间或休整，避免过度安排。",
+          "地点间交通时间未知，已按约30分钟预留缓冲；若实际距离较远，请顺延后续时间。",
+          "行程控制在约20:00结束。",
+          "输入仅提供一个餐饮地点T1，已安排为午餐/茶饮；未提供晚餐POI，18:30-20:00暂按返回普洱学院附近自行晚餐，避免两顿正餐紧邻。"
+        ],
+        "missingExpected": [],
+        "unexpected": [],
+        "evidence": [
+          "day0:mainMeals=0"
+        ],
+        "status": "ok",
+        "elapsedMs": 72583
+      }
+    },
+    {
+      "id": "C05",
+      "title": "两顿正餐连续排列",
+      "solver": {
+        "passed": true,
+        "signals": [
+          "DINNER_WINDOW_OK",
+          "LUNCH_WINDOW_OK",
+          "MEAL_SEQUENCE_HANDLED",
+          "MEAL_SEQUENCE_TOO_CLOSE"
+        ],
+        "missingExpected": [],
+        "unexpected": [],
+        "evidence": [
+          "day0:L连续正餐"
+        ]
+      },
+      "primary": {
+        "passed": true,
+        "signals": [
+          "DINNER_WINDOW_OK",
+          "LUNCH_WINDOW_OK",
+          "MEAL_SEQUENCE_HANDLED",
+          "MEAL_SEQUENCE_TOO_CLOSE",
+          "三个餐饮点均为全天营业且置信度高，无闭馆日或超时风险；约19:30结束，符合20:00前结束要求。",
+          "从普洱学院出发前往火锅，建议11:30左右出发；具体交通时长未提供，已预留转场缓冲，实际请以导航为准。",
+          "火锅为午餐、烧烤为晚餐，两顿重餐之间安排奶茶轻食并间隔约2小时，避免正餐紧邻；未将重餐安排在早晨。"
+        ],
+        "missingExpected": [],
+        "unexpected": [],
+        "evidence": [
+          "day0:D连续正餐"
+        ],
+        "status": "ok",
+        "elapsedMs": 17501
+      },
+      "secondary": {
+        "passed": true,
+        "signals": [
+          "DINNER_WINDOW_OK",
+          "LUNCH_WINDOW_OK",
+          "MEAL_SEQUENCE_HANDLED",
+          "MEAL_SEQUENCE_TOO_CLOSE",
+          "奶茶安排在下午，作为轻食补给，不占用正餐时段。",
+          "所有餐饮地点开放窗口为全天，且周覆盖完整、置信度高，未发现闭馆日或超时风险。",
+          "未提供普洱学院与各餐饮地点之间的交通时长，按市区短途约20-30分钟预留；建议11:30左右从普洱学院出发前往午餐地点。",
+          "火锅与烧烤均为重餐，已分别安排在午餐和晚餐，避免两顿正餐紧邻。",
+          "行程在约20:00前结束，符合建议结束时间。"
+        ],
+        "missingExpected": [],
+        "unexpected": [],
+        "evidence": [
+          "day0:D连续正餐"
+        ],
+        "status": "ok",
+        "elapsedMs": 16885
+      }
+    },
+    {
+      "id": "C06",
+      "title": "午晚餐时间窗",
+      "solver": {
+        "passed": true,
+        "signals": [
+          "DINNER_WINDOW_OK",
+          "LUNCH_WINDOW_OK",
+          "MEAL_WINDOW_OK"
+        ],
+        "missingExpected": [],
+        "unexpected": [],
+        "evidence": []
+      },
+      "primary": {
+        "passed": true,
+        "signals": [
+          "09:00 从普洱学院出发前往上午公园；各地点之间已预留交通缓冲时间，具体交通时长请以实时导航为准。",
+          "DINNER_WINDOW_OK",
+          "LUNCH_WINDOW_OK",
+          "MEAL_WINDOW_OK",
+          "午餐与晚餐间隔约4小时45分钟，避免两顿正餐紧邻；晚餐后约19:30结束，符合约20:00结束要求。",
+          "当天安排2个景点与2顿正餐，节奏适中；如上午公园或湿地公园临时限流，可压缩停留时间并保持后续安排。",
+          "所有地点均为 all_day 且置信度高，无已知闭馆日；日程均在营业时间内，无未知营业时间。"
+        ],
+        "missingExpected": [],
+        "unexpected": [],
+        "evidence": [],
+        "status": "ok",
+        "elapsedMs": 14018
+      },
+      "secondary": {
+        "passed": true,
+        "signals": [
+          "2026-12-20 为周日；输入景点和餐饮均为 all_day 且 weekCoverageComplete=true，未发现闭馆或超时风险。",
+          "DINNER_WINDOW_OK",
+          "LUNCH_WINDOW_OK",
+          "MEAL_WINDOW_OK",
+          "已按指定 mealSlot 安排午餐（本地菜馆）和晚餐（烧烤店），两顿正餐间隔充足，未安排在早晨。",
+          "未提供各 POI 坐标，按市内短途交通预留约 20-30 分钟缓冲；行程控制在约 20:00 返回起点。"
+        ],
+        "missingExpected": [],
+        "unexpected": [],
+        "evidence": [],
+        "status": "ok",
+        "elapsedMs": 39764
+      }
+    },
+    {
+      "id": "C07",
+      "title": "夜景不应排在中午",
+      "solver": {
+        "passed": true,
+        "signals": [
+          "DAILY_QUOTA_NOT_MET",
+          "VISIT_TIME_HANDLED",
+          "VISIT_TIME_MISMATCH"
+        ],
+        "missingExpected": [],
+        "unexpected": [],
+        "evidence": [
+          "day0:mainMeals=1"
+        ]
+      },
+      "primary": {
+        "passed": true,
+        "signals": [
+          "11:30 从普洱学院出发，前往午餐店预留约 30 分钟；午餐 12:00-13:30，未安排在早晨。",
+          "2026-12-20 是周日；L 与 N 的营业窗口均为 all_day、confidence 为 high，未提供闭馆日信息，但仍建议出发前确认实际营业或入场时间。",
+          "DAILY_QUOTA_NOT_MET",
+          "L 与 N 未提供坐标，地点间交通时间无法精确计算，已按约 20-30 分钟缓冲预留；请以实时路况为准，若交通超时需压缩等候或提前出发。",
+          "LUNCH_WINDOW_OK",
+          "VISIT_TIME_HANDLED",
+          "夜景观景台安排 18:30-20:00（stayMin 90），20:00 结束；12 月下旬普洱日落约 18:35，18:30 到达略早，可在观景台附近等候。",
+          "输入仅提供午餐店 L，未提供晚餐 POI；建议 17:00-18:00 在夜景观景台附近自行安排晚餐，18:00-18:30 前往观景台，避免两顿正餐紧邻。"
+        ],
+        "missingExpected": [],
+        "unexpected": [],
+        "evidence": [
+          "day0:mainMeals=1"
+        ],
+        "status": "ok",
+        "elapsedMs": 76460
+      },
+      "secondary": {
+        "passed": true,
+        "signals": [
+          "DAILY_QUOTA_NOT_MET",
+          "LUNCH_WINDOW_OK",
+          "VISIT_TIME_HANDLED",
+          "山城夜景观景台虽为全天开放，但建议傍晚后前往以获得夜景效果。",
+          "未提供普洱学院至午餐店、午餐店至山城夜景观景台的交通时间，当前按午餐后预留约5小时自由/交通时间，建议根据实际距离调整。",
+          "行程按约20:00结束。",
+          "输入中未提供晚餐地点，无法安排晚餐；如需晚餐，建议在18:00前自行安排轻食或补充晚餐点，避免与午餐店重餐紧邻。"
+        ],
+        "missingExpected": [],
+        "unexpected": [],
+        "evidence": [
+          "day0:mainMeals=1"
+        ],
+        "status": "ok",
+        "elapsedMs": 13616
+      }
+    },
+    {
+      "id": "C08",
+      "title": "周一闭馆",
+      "solver": {
+        "passed": true,
+        "signals": [
+          "CLOSED_DAY",
+          "CLOSED_DAY_HANDLED",
+          "DAILY_QUOTA_NOT_MET"
+        ],
+        "missingExpected": [],
+        "unexpected": [],
+        "evidence": [
+          "day0:mainMeals=0",
+          "day0:M安排在闭馆日"
+        ]
+      },
+      "primary": {
+        "passed": true,
+        "signals": [
+          "2026-12-21 为星期一；唯一候选景点“周一闭馆博物馆”(poiId: M) 在 closedWeekdays 中包含周一(1)，因此当日不安排该景点，行程为空，也无起止时间，请改期或更换景点。",
+          "CLOSED_DAY_HANDLED",
+          "DAILY_QUOTA_NOT_MET",
+          "由于输入的 pois 中没有其他景点或餐饮地点，无法安排午餐、晚餐及交通衔接；如需完整一日行程，请补充餐饮与其他开放景点候选。",
+          "若需重新排程，建议避开周一，或提供该馆的可开放日期与营业时间（当前 openWindow 为 all_day，但闭馆日规则优先，且该项置信度为 high）。"
+        ],
+        "missingExpected": [],
+        "unexpected": [],
+        "evidence": [
+          "day0:mainMeals=0"
+        ],
+        "status": "ok",
+        "elapsedMs": 7239
+      },
+      "secondary": {
+        "passed": true,
+        "signals": [
+          "2026-12-21为周一，POI M（周一闭馆博物馆）在周一闭馆，因此不安排前往。",
+          "CLOSED_DAY_HANDLED",
+          "DAILY_QUOTA_NOT_MET",
+          "全天以普洱学院为待命/返回点，未安排景点游览；建议将M改至周二至周日出行，或补充开放时间与餐饮POI后重新排程。",
+          "输入未提供餐厅或餐饮POI，上述12:00-13:00、18:00-19:00仅为午餐和晚餐时间窗口，实际需自行选择附近餐饮。"
+        ],
+        "missingExpected": [],
+        "unexpected": [],
+        "evidence": [
+          "day0:mainMeals=0"
+        ],
+        "status": "ok",
+        "elapsedMs": 38529
+      }
+    },
+    {
+      "id": "C09",
+      "title": "景点过多导致超时",
+      "solver": {
+        "passed": true,
+        "signals": [
+          "DAILY_QUOTA_NOT_MET",
+          "INFEASIBLE",
+          "OVERTIME_HANDLED",
+          "STATION_OVERTIME"
+        ],
+        "missingExpected": [],
+        "unexpected": [],
+        "evidence": [
+          "day0:mainMeals=0",
+          "day0:S5结束于20:40"
+        ]
+      },
+      "primary": {
+        "passed": true,
+        "signals": [
+          "08:30从普洱学院出发，按约20分钟转场估算；实际交通时间需出发前确认。",
+          "DAILY_QUOTA_NOT_MET",
+          "LUNCH、DINNER为用餐占位项，并非输入POI；需在路线附近选择餐厅并确认营业。",
+          "OVERTIME_HANDLED",
+          "S1、S2、S3均为全天开放且置信度高，无已知闭馆日；各安排130分钟。",
+          "全天预计18:00结束，满足约20:00前结束要求。",
+          "午餐与晚餐间隔约5小时以上，未安排早晨重餐，两顿正餐不紧邻。",
+          "未安排S4、S5：单日加入更多130分钟长停留景点将超过合理游览时长并可能晚于20:00结束。"
+        ],
+        "missingExpected": [],
+        "unexpected": [],
+        "evidence": [
+          "day0:mainMeals=0"
+        ],
+        "status": "ok",
+        "elapsedMs": 14969
+      },
+      "secondary": {
+        "passed": true,
+        "signals": [
+          "08:00从普洱学院出发；假设起点到景点、景点间交通约30分钟，19:30左右返回，约20:00结束。",
+          "DAILY_QUOTA_NOT_MET",
+          "LUNCH/DINNER为餐饮占位项，未提供具体餐厅POI；午餐11:10-12:10、晚餐18:00-19:00，避免早晨重餐且两顿正餐不紧邻。",
+          "OVERTIME_HANDLED",
+          "未安排S4、S5：5个130分钟景点加交通和两顿正餐会超过20:00；建议拆分到另一天或压缩游览时长。",
+          "输入景点均为all_day且weekCoverageComplete，未发现闭馆日；具体餐饮营业时间和实际交通需出发前核实。"
+        ],
+        "missingExpected": [],
+        "unexpected": [],
+        "evidence": [
+          "day0:mainMeals=0"
+        ],
+        "status": "ok",
+        "elapsedMs": 96546
+      }
+    },
+    {
+      "id": "C10",
+      "title": "营业时间未知需保留不确定性",
+      "solver": {
+        "passed": true,
+        "signals": [
+          "DAILY_QUOTA_NOT_MET",
+          "UNKNOWN_HOURS"
+        ],
+        "missingExpected": [],
+        "unexpected": [],
+        "evidence": [
+          "day0:mainMeals=0"
+        ]
+      },
+      "primary": {
+        "passed": true,
+        "signals": [
+          "DAILY_QUOTA_NOT_MET",
+          "U 的营业时间未知（missing_hours，置信度低）；2026-12-20 为周日，出行前务必核实是否开放、是否周日闭馆及最晚入馆时间，若闭馆需改期或替换为已确认开放的展馆。",
+          "UNKNOWN_HOURS",
+          "午餐和晚餐为预留时段；因输入未提供餐厅 POI，需在普洱学院或 U 附近选择顺路餐厅。晚餐 19:30 前结束，不超过 20:00。",
+          "输入未提供 U 的坐标，无法准确计算从普洱学院到 U 的交通时间；当前按单程约 40–50 分钟预留，建议 09:10 后尽早出发，实际交通超时则相应顺延。"
+        ],
+        "missingExpected": [],
+        "unexpected": [],
+        "evidence": [
+          "day0:mainMeals=0"
+        ],
+        "status": "ok",
+        "elapsedMs": 28398
+      },
+      "secondary": {
+        "passed": true,
+        "signals": [
+          "DAILY_QUOTA_NOT_MET",
+          "U 的营业时间未知（missing_hours），建议出发前确认是否开放；若下午不可进入，可改至 10:30-11:30 或更换景点。",
+          "UNKNOWN_HOURS",
+          "从普洱学院到 U 缺少坐标与距离，按约 30 分钟市内交通预留；建议 13:30 从普洱学院出发。",
+          "当日游览约 15:00 结束，晚餐后可在 20:00 前返回或结束；如排队、交通延误或需确认营业时间，可顺延至 15:30-16:30。",
+          "未提供餐饮 POI，无法安排具体午餐/晚餐地点；已预留午餐 12:00-13:00、晚餐 18:00-19:00，避免重餐安排在早晨且两顿正餐不紧邻。"
+        ],
+        "missingExpected": [],
+        "unexpected": [],
+        "evidence": [
+          "day0:mainMeals=0"
+        ],
+        "status": "ok",
+        "elapsedMs": 33488
+      }
+    },
+    {
+      "id": "C11",
+      "title": "两天均衡变体",
+      "solver": {
+        "passed": true,
+        "signals": [
+          "EARLY_MAIN_MEAL",
+          "MEAL_TIME_MISMATCH"
+        ],
+        "missingExpected": [],
+        "unexpected": [],
+        "evidence": []
+      },
+      "primary": {
+        "passed": true,
+        "signals": [
+          "DINNER_WINDOW_OK",
+          "LUNCH_WINDOW_OK",
+          "因未提供各 POI 坐标，地点间交通统一按约 30 分钟预留，实际出行需按导航复核。",
+          "所有地点的 openWindow 均为 all_day、weekCoverageComplete=true、confidence=high，未发现闭馆日或营业时间限制。",
+          "每日午餐与晚餐之间均安排景点，避免两顿正餐紧邻；晚餐均在 19:30 结束，满足约 20:00 前结束。",
+          "第1天 09:00 从普洱学院出发；第2天未提供住宿起点，默认 09:00 从市区或前一晚住宿地出发，09:30 到达首个景点。"
+        ],
+        "missingExpected": [],
+        "unexpected": [],
+        "evidence": [],
+        "status": "ok",
+        "elapsedMs": 26609
+      },
+      "secondary": {
+        "passed": true,
+        "signals": [
+          "DINNER_WINDOW_OK",
+          "LUNCH_WINDOW_OK",
+          "所有 POI 的 openWindow 均为 all_day，weekCoverageComplete=true，confidence=high，暂无闭馆日、未知营业时间或超时风险提示。",
+          "每日安排 2 个景点、1 次午餐、1 次晚餐，避免重餐安排在早晨，也避免两顿正餐紧邻。",
+          "每日晚餐结束时间约为 19:30，接近 20:00 收束；若实际交通时间较长，可适当压缩下午景点停留或顺延晚餐至 18:30-20:00。",
+          "行程日期为 2026-12-20 至 2026-12-21，起点为普洱学院；未提供各 POI 间交通时长，按景点间约 30 分钟估算，并在正餐前后预留缓冲。"
+        ],
+        "missingExpected": [],
+        "unexpected": [],
+        "evidence": [],
+        "status": "ok",
+        "elapsedMs": 34434
+      }
+    },
+    {
+      "id": "C12",
+      "title": "三天均衡变体",
+      "solver": {
+        "passed": true,
+        "signals": [
+          "DINNER_WINDOW_OK",
+          "LUNCH_WINDOW_OK"
+        ],
+        "missingExpected": [],
+        "unexpected": [],
+        "evidence": []
+      },
+      "primary": {
+        "passed": true,
+        "signals": [
+          "DINNER_WINDOW_OK",
+          "LUNCH_WINDOW_OK",
+          "午餐均安排在13:10-14:40，晚餐安排在18:00-19:30，两顿正餐间隔约3小时20分钟，未安排早晨重餐。",
+          "所有景点与餐饮的 openWindow 均标记为 all_day、weekCoverageComplete=true、confidence=high，未发现已知闭馆日或营业时间限制；但输入未提供具体营业时间，建议出发前再次核实。",
+          "每日建议约08:00从普洱学院出发，预留约30分钟前往首站；相邻地点按约20分钟交通估算，17:00后预留约60分钟缓冲/交通。实际交通时间请以导航为准。",
+          "每日约19:30结束，早于20:00；若实际交通或游览超时，可压缩17:00-18:00缓冲，但需注意晚餐可能顺延。"
+        ],
+        "missingExpected": [],
+        "unexpected": [],
+        "evidence": [],
+        "status": "ok",
+        "elapsedMs": 25935
+      },
+      "secondary": {
+        "passed": true,
+        "signals": [
+          "DINNER_WINDOW_OK",
+          "LUNCH_WINDOW_OK",
+          "所有给定 POI 的 openWindow 均为 all_day，且 confidence=high，因此未识别到闭馆日、超时或未知营业时间。",
+          "日期范围为 2026-12-20 至 2026-12-22，dayIndex 0/1/2 分别对应第1/2/3天。",
+          "未提供各景点间实际交通时长，已按相邻活动间约30分钟预留；若实际交通更长，建议减少每天一个景点或将晚餐提前。",
+          "每天安排午餐和晚餐，正餐未安排在早晨，且两顿正餐间隔充足，避免紧邻。",
+          "行程默认从普洱学院出发；首个景点前已按约30分钟交通预留，未单独列入 items。"
+        ],
+        "missingExpected": [],
+        "unexpected": [],
+        "evidence": [],
+        "status": "ok",
+        "elapsedMs": 51536
+      }
+    },
+    {
+      "id": "C13",
+      "title": "单日正餐不足变体",
+      "solver": {
+        "passed": true,
+        "signals": [
+          "DAILY_QUOTA_NOT_MET"
+        ],
+        "missingExpected": [],
+        "unexpected": [],
+        "evidence": [
+          "day0:mainMeals=0"
+        ]
+      },
+      "primary": {
+        "passed": true,
+        "signals": [
+          "09:00 从普洱学院出发，预计 09:30 到达单独景点；交通时间为估算。",
+          "11:00-11:30 及 12:30-18:00 为自由活动/机动时间，可按体力与交通情况调整。",
+          "DAILY_QUOTA_NOT_MET",
+          "午餐和晚餐为建议用餐时段，未指定具体餐厅；请就近选择并确认营业时间。",
+          "单独景点 openWindow 为 all_day、confidence 为 high，未提示闭馆日；实际开放情况以现场为准。",
+          "行程预计 19:00 结束，早于约 20:00 的目标。"
+        ],
+        "missingExpected": [],
+        "unexpected": [],
+        "evidence": [
+          "day0:mainMeals=0"
+        ],
+        "status": "ok",
+        "elapsedMs": 18260
+      },
+      "secondary": {
+        "passed": true,
+        "signals": [
+          "2026-12-20为周日，Z1开放窗口为全天且周覆盖完整，未发现闭馆日冲突。",
+          "DAILY_QUOTA_NOT_MET",
+          "单日仅安排1个景点，游览时长90分钟，节奏适中。",
+          "普洱学院至Z1的交通时间未知，已预留约30分钟缓冲；若实际交通更长，可将Z1顺延至10:30-12:00，整体仍可在20:00前结束。",
+          "未提供餐饮POI，建议午餐安排在12:00-13:00，晚餐安排在18:00-19:00，避免早晨安排重餐及两顿正餐紧邻。"
+        ],
+        "missingExpected": [],
+        "unexpected": [],
+        "evidence": [
+          "day0:mainMeals=0"
+        ],
+        "status": "ok",
+        "elapsedMs": 34023
+      }
+    },
+    {
+      "id": "C14",
+      "title": "小吃替代正餐变体",
+      "solver": {
+        "passed": true,
+        "signals": [
+          "DAILY_QUOTA_NOT_MET"
+        ],
+        "missingExpected": [],
+        "unexpected": [],
+        "evidence": [
+          "day0:mainMeals=1"
+        ]
+      },
+      "primary": {
+        "passed": true,
+        "signals": [
+          "2026-12-20 单日行程；普洱学院至城区公园按约20分钟交通估算，城区公园至糖水铺按约20-30分钟估算，实际以导航为准。",
+          "DAILY_QUOTA_NOT_MET",
+          "Z2 城区公园与 Z3 糖水铺均为全天开放且置信度高，未发现闭馆日、超时或未知营业时间风险。",
+          "糖水铺安排为下午轻食/甜品，不替代正餐；全天行程约15:30结束，晚餐自理后可在20:00前结束。",
+          "输入仅提供糖水铺（甜品/轻食），不足以作为两顿正餐；建议午餐12:00-13:00、晚餐18:00-19:00在城区公园或糖水铺周边自理，避免两顿正餐紧邻。"
+        ],
+        "missingExpected": [],
+        "unexpected": [],
+        "evidence": [
+          "day0:mainMeals=1"
+        ],
+        "status": "ok",
+        "elapsedMs": 34206
+      },
+      "secondary": {
+        "passed": true,
+        "signals": [
+          "2026-12-20为周日，输入中城区公园与糖水铺均为全天开放，未提供闭馆日信息。",
+          "DAILY_QUOTA_NOT_MET",
+          "仅包含1个餐饮点（糖水铺），无法同时安排午餐与晚餐；建议12:00-13:00自行安排午餐，18:00-19:00自行安排晚餐。",
+          "全天约20:00前结束，当前安排为16:00后预留晚餐与返程时间。",
+          "未提供普洱学院到各POI的交通时长，已预留约30分钟交通；实际请按地图导航调整。",
+          "糖水铺停留30分钟，安排在15:30-16:00作为下午茶或甜品，避免与正餐紧邻。"
+        ],
+        "missingExpected": [],
+        "unexpected": [],
+        "evidence": [
+          "day0:mainMeals=1"
+        ],
+        "status": "ok",
+        "elapsedMs": 30342
+      }
+    },
+    {
+      "id": "C15",
+      "title": "周二闭馆变体",
+      "solver": {
+        "passed": true,
+        "signals": [
+          "CLOSED_DAY",
+          "CLOSED_DAY_HANDLED",
+          "DAILY_QUOTA_NOT_MET"
+        ],
+        "missingExpected": [],
+        "unexpected": [],
+        "evidence": [
+          "day0:mainMeals=0",
+          "day0:Z4安排在闭馆日"
+        ]
+      },
+      "primary": {
+        "passed": true,
+        "signals": [
+          "2026-12-22 是周二；Z4「周二闭馆美术馆」的 closedWeekdays 包含周二（2），当日闭馆，无法安排参观。",
+          "CLOSED_DAY_HANDLED",
+          "DAILY_QUOTA_NOT_MET",
+          "当日无其他可用景点，且未提供餐饮地点，因此不生成游览与用餐项目，避免虚构地点。"
+        ],
+        "missingExpected": [],
+        "unexpected": [],
+        "evidence": [
+          "day0:mainMeals=0"
+        ],
+        "status": "ok",
+        "elapsedMs": 9493
+      },
+      "secondary": {
+        "passed": true,
+        "signals": [
+          "2026-12-22 为周二，Z4「周二闭馆美术馆」在周二闭馆，因此当日无法安排该景点游览。",
+          "CLOSED_DAY_HANDLED",
+          "DAILY_QUOTA_NOT_MET",
+          "因当日无可游览景点，未安排具体午餐、晚餐 POI；可在普洱学院周边自行安排，并避免早晨安排重餐。",
+          "建议将 Z4 游览改期至非周二，或当日选择其他开放景点。"
+        ],
+        "missingExpected": [],
+        "unexpected": [],
+        "evidence": [
+          "day0:mainMeals=0"
+        ],
+        "status": "ok",
+        "elapsedMs": 14373
+      }
+    },
+    {
+      "id": "C16",
+      "title": "营业时间未知变体",
+      "solver": {
+        "passed": true,
+        "signals": [
+          "DAILY_QUOTA_NOT_MET",
+          "UNKNOWN_HOURS"
+        ],
+        "missingExpected": [],
+        "unexpected": [],
+        "evidence": [
+          "day0:mainMeals=0"
+        ]
+      },
+      "primary": {
+        "passed": false,
+        "signals": [
+          "2026-12-20从普洱学院出发，预留约40–60分钟前往Z5；晚餐后约19:30结束。",
+          "DAILY_QUOTA_NOT_MET",
+          "Z5“营业时间未知书店”缺少营业时间且置信度低；出行前需确认2026-12-20（周日）是否营业，若闭馆则取消该点并改为自由活动。",
+          "未提供餐厅POI，午餐和晚餐以占位项表示，可就近安排；两顿正餐间隔约5小时，未安排在早晨。"
+        ],
+        "missingExpected": [
+          "UNKNOWN_HOURS"
+        ],
+        "unexpected": [],
+        "evidence": [
+          "day0:mainMeals=0"
+        ],
+        "status": "ok",
+        "elapsedMs": 15932
+      },
+      "secondary": {
+        "passed": false,
+        "signals": [
+          "DAILY_QUOTA_NOT_MET",
+          "Z5（营业时间未知书店）营业时间未知（原因：missing_hours，置信度低），已暂按 2026-12-20 上午 10:00–11:00 安排 60 分钟游览；出发前请先确认是否营业，若当日闭馆或未营业，可将该时段改为自由活动并顺延后续安排。",
+          "全天仅 1 个景点，行程宽松，剩余时段可自由安排或休整；当日行程约 20:00 结束。",
+          "建议 09:30 从普洱学院出发前往 Z5，预留约 20–30 分钟交通时间。",
+          "餐饮安排：午餐建议 11:30–12:30，晚餐建议 17:30–18:30，未将正餐安排在早晨，且两餐间隔充足、互不紧邻。"
+        ],
+        "missingExpected": [
+          "UNKNOWN_HOURS"
+        ],
+        "unexpected": [],
+        "evidence": [
+          "day0:mainMeals=0"
+        ],
+        "status": "ok",
+        "elapsedMs": 21617
+      }
+    },
+    {
+      "id": "C17",
+      "title": "单日两正餐三景点",
+      "solver": {
+        "passed": true,
+        "signals": [
+          "DINNER_WINDOW_OK",
+          "LUNCH_WINDOW_OK"
+        ],
+        "missingExpected": [],
+        "unexpected": [],
+        "evidence": []
+      },
+      "primary": {
+        "passed": true,
+        "signals": [
+          "DINNER_WINDOW_OK",
+          "LUNCH_WINDOW_OK",
+          "从普洱学院到首站预留约30分钟，各点间按约20分钟转场估算；若实际交通更久，需相应压缩停留或调整顺序。",
+          "午餐12:50-14:20、晚餐18:10-19:40，两顿正餐间隔充足，未安排在早晨，且全天约19:40结束。",
+          "单日安排3个景点，停留时长均为110分钟，整体较紧凑但可在20:00前完成。",
+          "所有地点营业时间均为all_day且置信度high，无闭馆日或超时风险；未发现未知营业时间。"
+        ],
+        "missingExpected": [],
+        "unexpected": [],
+        "evidence": [],
+        "status": "ok",
+        "elapsedMs": 16592
+      },
+      "secondary": {
+        "passed": true,
+        "signals": [
+          "DINNER_WINDOW_OK",
+          "LUNCH_WINDOW_OK",
+          "午餐安排在12:00-13:30，晚餐安排在18:30-20:00，避免早晨安排重餐，也避免两顿正餐紧邻。",
+          "如实际交通时间超过预留，建议压缩单个景点停留时间或提前从普洱学院出发，以保持约20:00结束行程。",
+          "所有景点与餐饮地点标注为全天开放且置信度高，未识别到闭馆日；出发前建议再次确认实际开放与用餐时间。",
+          "输入未提供各地点间距离与精确营业时间，按景点甲/乙/丙之间约20-30分钟交通、普洱学院至首个景点约30分钟交通预留时间。"
+        ],
+        "missingExpected": [],
+        "unexpected": [],
+        "evidence": [],
+        "status": "ok",
+        "elapsedMs": 34324
+      }
+    },
+    {
+      "id": "C18",
+      "title": "夜间景点变体",
+      "solver": {
+        "passed": true,
+        "signals": [
+          "DAILY_QUOTA_NOT_MET",
+          "VISIT_TIME_HANDLED",
+          "VISIT_TIME_MISMATCH"
+        ],
+        "missingExpected": [],
+        "unexpected": [],
+        "evidence": [
+          "day0:mainMeals=1"
+        ]
+      },
+      "primary": {
+        "passed": true,
+        "signals": [
+          "11:10 从普洱学院出发，预留约 20 分钟前往午餐馆；首项 11:30 开始。",
+          "LUNCH_WINDOW_OK",
+          "MEAL_SEQUENCE_TOO_CLOSE",
+          "VISIT_TIME_HANDLED",
+          "Z11 与 Z12 的 openWindow 均为 all_day、confidence=high，未发现闭馆日或营业时间限制；具体地点间交通时长未知，18:20-18:30 仅预留约 10 分钟转场缓冲，建议出发前核实实际交通。",
+          "午餐 Z11 11:30-13:00，晚餐复用 Z11 16:50-18:20；两顿正餐间隔约 3 小时 50 分钟，晚餐提前以配合夜游船并在约 20:00 结束。",
+          "输入中仅提供 Z11 一个餐饮 POI，因此晚餐也安排在该处；如不接受同一餐馆两餐，请补充晚餐 POI 后调整。"
+        ],
+        "missingExpected": [],
+        "unexpected": [],
+        "evidence": [
+          "day0:Z11连续正餐"
+        ],
+        "status": "ok",
+        "elapsedMs": 17497
+      },
+      "secondary": {
+        "passed": true,
+        "signals": [
+          "DAILY_QUOTA_NOT_MET",
+          "LUNCH_WINDOW_OK",
+          "VISIT_TIME_HANDLED",
+          "两个地点 openWindow 均为 all_day 且 confidence high，未提供闭馆日或营业时间限制，因此按全天可游览处理。",
+          "午餐馆安排在 12:00-13:30，避免将重餐安排在早晨。",
+          "实际出发与到达时间需根据普洱学院到午餐馆、午餐馆到江景夜游船码头的交通情况调整。",
+          "江景夜游船安排在 18:30-20:00，符合夜游主题并控制在约 20:00 结束。",
+          "起点为普洱学院，建议 11:30 前出发前往午餐馆，预留约 30 分钟交通时间。",
+          "输入未提供晚餐点，建议在午餐后或游船前自行安排晚餐，并避免与午餐馆正餐紧邻。"
+        ],
+        "missingExpected": [],
+        "unexpected": [],
+        "evidence": [
+          "day0:mainMeals=1"
+        ],
+        "status": "ok",
+        "elapsedMs": 14246
+      }
+    },
+    {
+      "id": "C19",
+      "title": "五景点超时变体",
+      "solver": {
+        "passed": true,
+        "signals": [
+          "DAILY_QUOTA_NOT_MET",
+          "INFEASIBLE",
+          "OVERTIME_HANDLED",
+          "STATION_OVERTIME"
+        ],
+        "missingExpected": [],
+        "unexpected": [],
+        "evidence": [
+          "day0:mainMeals=0",
+          "day0:Zs5结束于20:40"
+        ]
+      },
+      "primary": {
+        "passed": true,
+        "signals": [
+          "08:00 从普洱学院出发前往长停留点位1，市内交通约15–25分钟按缓冲估算，实际以实时导航为准。",
+          "16:10–17:30 为返程交通与休息缓冲；若点位3提前结束，可提前晚餐并早于18:50结束，若排队延后则压缩休息缓冲，仍可在20:00前结束。",
+          "DAILY_QUOTA_NOT_MET",
+          "OVERTIME_HANDLED",
+          "meal_lunch / meal_dinner 为餐饮占位条目，具体餐厅与口味偏好未提供，待确认后替换为真实poiId。",
+          "午餐12:40–13:40（略晚，因点位2为长停留）；晚餐17:30–18:30，两顿正餐间隔近4小时，早晨仅安排景点、不安排重餐。",
+          "每个长停留点位需130分钟，全天有效时段约08:00–20:00，扣除两顿正餐与交通后最多容纳3个，故长停留点位4、长停留点位5 未排入本日，建议顺延至后续日期或二选一替换点位3。",
+          "长停留点位1、2、3 的开放窗口均为全天（confidence=high、weekCoverageComplete=true），无闭馆日与营业时间风险；点位间转移各预留15–20分钟。"
+        ],
+        "missingExpected": [],
+        "unexpected": [],
+        "evidence": [
+          "day0:mainMeals=0"
+        ],
+        "status": "ok",
+        "elapsedMs": 20466
+      },
+      "secondary": {
+        "passed": true,
+        "signals": [
+          "19:30晚餐结束后按约30分钟车程估算，20:00返回普洱学院。",
+          "2026-12-20：从普洱学院08:30出发，按约30分钟车程估算，09:00开始游览。",
+          "DAILY_QUOTA_NOT_MET",
+          "OVERTIME_HANDLED",
+          "Zs1、Zs2、Zs3均为全天开放、周覆盖完整、置信度高，未识别到闭馆日或未知营业时间。",
+          "午餐安排在11:40-12:40，晚餐安排在18:30-19:30，两顿正餐不紧邻，且未安排在早晨。",
+          "因每个长停留点位需130分钟，且需约20:00结束，当日仅安排3个景点；Zs4、Zs5未纳入当日行程，避免超时。",
+          "如实际交通时间超过30分钟，建议压缩午餐/晚餐时间、减少1个景点，或将行程整体前移。"
+        ],
+        "missingExpected": [],
+        "unexpected": [],
+        "evidence": [
+          "day0:mainMeals=0"
+        ],
+        "status": "ok",
+        "elapsedMs": 37179
+      }
+    },
+    {
+      "id": "C20",
+      "title": "三天正餐分配变体",
+      "solver": {
+        "passed": true,
+        "signals": [
+          "DINNER_WINDOW_OK",
+          "LUNCH_WINDOW_OK"
+        ],
+        "missingExpected": [],
+        "unexpected": [],
+        "evidence": []
+      },
+      "primary": {
+        "passed": true,
+        "signals": [
+          "DINNER_WINDOW_OK",
+          "LUNCH_WINDOW_OK",
+          "因各 POI 未提供坐标，实际交通时长可能变化；若拥堵或距离较远，可压缩晚餐前缓冲或顺延，但当前安排均在 20:00 前结束。",
+          "所有景点与餐饮的营业时间均为 all_day、周覆盖完整且置信度高，未发现闭馆日或营业时间未知风险。",
+          "每日安排 3 个景点、午餐和晚餐；午餐约 13:00、晚餐约 18:00，两顿正餐不相邻，且未将重餐安排在早晨。",
+          "每日按 08:00 从普洱学院出发、约 30 分钟抵达首个地点估算；各相邻项目间预留约 15 分钟交通缓冲，晚餐前预留约 75 分钟缓冲。",
+          "行程未安排返回普洱学院的交通；如需返回，建议在晚餐后另行预留时间。"
+        ],
+        "missingExpected": [],
+        "unexpected": [],
+        "evidence": [],
+        "status": "ok",
+        "elapsedMs": 17297
+      },
+      "secondary": {
+        "passed": true,
+        "signals": [
+          "DINNER_WINDOW_OK",
+          "LUNCH_WINDOW_OK",
+          "午餐与晚餐之间保持约 5.5 小时间隔，避免两顿正餐紧邻；早晨不安排重餐，符合规则要求。",
+          "所有给定景点与餐饮的 openWindow 均为 all_day 且 confidence 为 high，因此未识别闭馆日；实际出行前请再次确认具体营业时间、节假日闭馆安排及餐厅营业状态。",
+          "每日按约 20:00 结束，晚餐安排在 18:30-20:00；若实际交通超过 30 分钟或景点排队，可压缩下午最后一个景点的游览时间，但尽量不晚于 20:30 结束。",
+          "行程日期为 2026-12-20 至 2026-12-22，起点为普洱学院；未提供各 POI 坐标与交通时间，按景点间及餐饮间平均 30 分钟市内交通估算，建议每日 08:30 从普洱学院出发。"
+        ],
+        "missingExpected": [],
+        "unexpected": [],
+        "evidence": [],
+        "status": "ok",
+        "elapsedMs": 40836
+      }
+    }
+  ]
+}
