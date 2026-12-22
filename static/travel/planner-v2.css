@@ -369,3 +369,7 @@ body.xwy-v2.xwy-map-active .dp-plan > #dpMapSection{display:block!important;marg
 .xwy-command-row .xwy-mini{flex:0 0 auto;height:38px}
 .xwy-command-msg{margin:9px 0 0;padding:8px 10px;border-radius:10px;background:rgba(255,255,255,.07);color:rgba(245,239,226,.78);font-size:12px;line-height:1.55}
 @media(max-width:680px){.xwy-command-row{flex-direction:column;align-items:stretch}.xwy-command-row .xwy-mini{width:100%}}
+
+/* v2 内天气卡（复用 legacy wx 样式）间距与配色对齐 v2 */
+.xwy-weather{margin-top:18px}
+.xwy-weather .wx-head h2{font-size:clamp(20px,2.6vw,28px)}

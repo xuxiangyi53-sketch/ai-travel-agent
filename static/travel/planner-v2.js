@@ -1287,6 +1287,7 @@
       transitLoading: new Set(),
       error: "",
       originalBootGlobe: null,
+      weather: null,
     };
     function emptyQuery() { return { primary: [], secondary: [], filters: {} }; }
 
@@ -1886,7 +1887,7 @@
       if (state.view === "favorites") body = favoritesHtml();
       if (state.view === "selection") body = selectionHtml();
       if (state.view === "result") body = resultHtml();
-      root.innerHTML = `<div class="xwy-v2-head"><div><p class="xwy-v2-kicker">XIANGWEI TRAVEL PLANNER</p><h2 class="xwy-v2-title">先选地点，再生成路线</h2><p class="xwy-v2-sub">按分类、评分和标签筛选；加入本次规划后，在页面底部生成每日行程。</p></div></div><div class="xwy-v2-nav">${nav}</div>${body}`;
+      root.innerHTML = `<div class="xwy-v2-head"><div><p class="xwy-v2-kicker">XIANGWEI TRAVEL PLANNER</p><h2 class="xwy-v2-title">先选地点，再生成路线</h2><p class="xwy-v2-sub">按分类、评分和标签筛选；加入本次规划后，在页面底部生成每日行程。</p></div></div>${weatherCardHtml()}<div class="xwy-v2-nav">${nav}</div>${body}`;
       document.body.classList.add("xwy-v2");
       const mappable = isMappableResult(state.plan);
       document.body.classList.toggle("xwy-result", state.view === "result" && mappable);
@@ -2840,6 +2841,37 @@
       return { weather, transport };
     }
 
+    function weatherCardHtml() {
+      const w = state.weather;
+      if (!w || !w.available) return "";
+      const verdict = w.trip_verdict || {};
+      const level = verdict.level || "未知";
+      const days = Array.isArray(w.days) ? w.days : [];
+      const advice = (w.advice_compact && w.advice_compact.length)
+        ? w.advice_compact : (w.advice || []);
+      const dayCards = days.map(d => {
+        const cond = [d.text_day, d.text_night && d.text_night !== d.text_day ? d.text_night : ""]
+          .filter(Boolean).join(" / ");
+        const temp = `${d.temp_min || "—"}~${d.temp_max || "—"}`;
+        const sg = d.stargazing && d.stargazing.level
+          ? `<span class="wx-j wx-j-good">观星 ${X.esc(d.stargazing.level)}</span>` : "";
+        const sr = d.sunrise_view && d.sunrise_view.level
+          ? `<span class="wx-j wx-j-mid">日出 ${X.esc(d.sunrise_view.level)}</span>` : "";
+        return `<article class="wx-day dp-skin">
+          <div class="wx-day-top"><span class="wx-date">${X.esc(d.date || "")}</span><span class="wx-week">${X.esc(d.weekday || "")}</span></div>
+          <div class="wx-line"><p class="wx-cond"><span>${X.esc(cond || "—")}</span></p><div class="wx-temp">${X.esc(temp)}<small>℃</small></div></div>
+          <div class="wx-judge">${sg}${sr}</div>
+        </article>`;
+      }).join("");
+      return `<section class="wx-section lg-glass xwy-weather">
+        <div class="wx-head"><div><p class="wx-kicker">WEATHER · ${X.esc(w.location || "")}</p><h2>天气与观星 / 日出条件</h2></div>
+        <span class="wx-verdict-badge wx-level-${X.esc(level)}">${X.esc(level)}</span></div>
+        ${verdict.summary ? `<p class="wx-summary">${X.esc(verdict.summary)}</p>` : ""}
+        ${days.length ? `<div class="wx-days">${dayCards}</div>` : ""}
+        ${advice.length ? `<div class="wx-advice"><h4>出行建议</h4><ul>${advice.map(a => `<li>${X.esc(a)}</li>`).join("")}</ul></div>` : ""}
+      </section>`;
+    }
+
     function renderTripBriefs(outputs) {
       const box = document.getElementById("xwyTripBriefs");
       if (!box) return;
@@ -3132,6 +3164,7 @@
 
     function onTravelData(data) {
       const outputs = data?.outputs || {};
+      state.weather = (outputs.weather && outputs.weather.available) ? outputs.weather : null;
       state.domains = X.extractDomains(outputs.cards);
       // 景点/餐厅候选只保留推荐分 >=70 的前 100 条；收藏和本次已选不在这里删除。
       ["sight", "food"].forEach(domain => {
