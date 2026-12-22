@@ -73,7 +73,7 @@
     figure { margin: 0; background: var(--paper); border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; box-shadow: var(--shadow); }
     figure img { width: 100%; display: block; background: #eef2f6; }
     figcaption { padding: 14px 16px; font-size: 13px; color: var(--muted); border-top: 1px solid var(--line); }
-    .stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
+    .stats { display: grid; grid-template-columns: repeat(5, 1fr); gap: 14px; }
     .stat { background: var(--paper); border: 1px solid var(--line); border-radius: 16px; padding: 16px; }
     .stat b { display: block; font-size: 22px; color: var(--blue); }
     ul { margin: 8px 0; padding-left: 18px; }
@@ -92,7 +92,7 @@
     <div class="wrap">
       <p class="kicker">AI AGENT CHALLENGE · OC-SS-1190</p>
       <h1>巷味旅行 · 城市行程智能规划 Demo</h1>
-      <p class="lead">输入城市、日期、候选兴趣点与偏好，由规则求解器结合营业时段、步行/打车约束、餐段和时间冲突，生成可解释的每日行程安排。</p>
+      <p class="lead">输入城市、日期、候选兴趣点与偏好，由规则求解器结合营业时段、步行与交通约束、餐段和时间冲突，生成可解释的每日行程安排。</p>
     </div>
   </header>
 
@@ -117,7 +117,7 @@
       </div>
       <div class="card">
         <h3>局部调整重算</h3>
-        <p class="muted">删除候选、替换点、改为打车或压缩当日安排后，按后端规则重新校验并返回可执行结果。</p>
+        <p class="muted">删除地点、调整停留时长或替换正餐点后，按后端规则重新校验并返回可执行结果。</p>
       </div>
       <div class="card">
         <h3>外部接口降级</h3>
@@ -163,7 +163,8 @@
     <h2>已记录的工程评测口径</h2>
     <section class="stats">
       <div class="stat"><b>210</b><span>测试总数：规则单测 134、后端契约 46、前端 JS 30</span></div>
-      <div class="stat"><b>9/10</b><span>主样本 solver 通过轮次；纯模型 A 为 28/45，规则提示词 B 为 26/45</span></div>
+      <div class="stat"><b>9/10</b><span>10 题主样本 solver 通过轮次</span></div>
+      <div class="stat"><b>9/9 · 28/45 · 26/45</b><span>排除 C1 后：solver / 纯模型 A / 规则提示词 B</span></div>
       <div class="stat"><b>0</b><span>solver 规则求解自身模型 Token；离线性能不含网络、LLM、Dify 与前端渲染</span></div>
       <div class="stat"><b>30 天</b><span>天气预报窗口；远期出行日期的天气与营业状态需以官方页面二次确认</span></div>
     </section>
