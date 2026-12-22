@@ -2841,34 +2841,97 @@
       return { weather, transport };
     }
 
+    // 天气图标（复用 legacy wx 样式的 SVG 映射，v2 独立副本）
+    const WX_ICONS = {
+      sun: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.6v2.2M12 19.2v2.2M2.6 12h2.2M19.2 12h2.2M5.4 5.4l1.6 1.6M17 17l1.6 1.6M18.6 5.4L17 7M7 17l-1.6 1.6"/></svg>',
+      cloud: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M7 18h9.5a3.5 3.5 0 0 0 .3-7 5 5 0 0 0-9.6-1.2A3.6 3.6 0 0 0 7 18Z"/></svg>',
+      overcast: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M6 15.5h9.5a3.2 3.2 0 0 0 .3-6.4 4.6 4.6 0 0 0-8.8-1A3.3 3.3 0 0 0 6 15.5Z"/><path d="M4.5 19h13"/></svg>',
+      rain: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M7 14.5h9.3a3.3 3.3 0 0 0 .2-6.5 4.8 4.8 0 0 0-9.1-1.1A3.4 3.4 0 0 0 7 14.5Z"/><path d="M9 17.6l-.9 3M13 17.6l-.9 3M17 17.6l-.9 3"/></svg>',
+      shower: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M7 13.8h9.3a3.3 3.3 0 0 0 .2-6.5 4.8 4.8 0 0 0-9.1-1.1A3.4 3.4 0 0 0 7 13.8Z"/><path d="M8.5 17l-1 2.2M12.5 17l-1 2.2M16.5 17l-1 2.2"/></svg>',
+      storm: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M7 13.5h9.3a3.3 3.3 0 0 0 .2-6.5 4.8 4.8 0 0 0-9.1-1.1A3.4 3.4 0 0 0 7 13.5Z"/><path d="M13 15.5l-2.2 3.2h2.6l-1.4 3"/></svg>',
+      snow: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M12 3v18M4.2 7.5l15.6 9M19.8 7.5l-15.6 9"/><path d="M9.4 4.6L12 6.4l2.6-1.8M9.4 19.4L12 17.6l2.6 1.8"/></svg>',
+      fog: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M4 9h11M7 12.5h13M4 16h9M8 19.5h12"/></svg>',
+      wind: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h9.5a2.8 2.8 0 1 0-2.8-2.8"/><path d="M3 12.5h13.5a2.8 2.8 0 1 1-2.8 2.8"/><path d="M3 17h7"/></svg>'
+    };
+    function wxIconKey(text) {
+      const t = String(text || "");
+      if (/雷/.test(t)) return "storm";
+      if (/雪|冰雹/.test(t)) return "snow";
+      if (/暴雨|大雨|中雨/.test(t)) return "rain";
+      if (/阵雨|小雨|雨/.test(t)) return "shower";
+      if (/雾|霾|沙|尘/.test(t)) return "fog";
+      if (/风/.test(t)) return "wind";
+      if (/阴/.test(t)) return "overcast";
+      if (/多云|少云/.test(t)) return "cloud";
+      if (/晴/.test(t)) return "sun";
+      return "cloud";
+    }
+    function wxIcon(text) {
+      const key = wxIconKey(text);
+      return `<span class="wx-icon wx-icon-${key}" aria-hidden="true">${WX_ICONS[key]}</span>`;
+    }
+    function wxLevelClass(level) {
+      if (level === "极佳" || level === "适合" || level === "很好" || level === "较可能") return "wx-j-good";
+      if (level === "一般" || level === "尚可") return "wx-j-mid";
+      if (level === "不适合" || level === "较难") return "wx-j-bad";
+      return "wx-j-na";
+    }
+    function wxBadge(label, item) {
+      if (!item) return "";
+      const lv = item.level || "—";
+      const sc = Number.isFinite(Number(item.score)) && Number(item.score) > 0 ? ` <b>${Number(item.score)}</b>` : "";
+      return `<span class="wx-j ${wxLevelClass(lv)}">${esc(label)} ${esc(lv)}${sc}</span>`;
+    }
+    function wxDayCardHtml(d) {
+      const trips = [wxBadge("观星", d.stargazing), wxBadge("日出", d.sunrise_view)];
+      if (d.snow_mountain && d.snow_mountain.applicable) trips.push(wxBadge("日照金山", d.snow_mountain));
+      const reasons = [].concat((d.stargazing && d.stargazing.reasons) || [], (d.sunrise_view && d.sunrise_view.reasons) || []).slice(0, 3);
+      const detailBits = [
+        d.cloud ? `<span>云量 ${esc(d.cloud)}%</span>` : "",
+        d.pop ? `<span>降水 ${esc(d.pop)}%</span>` : "",
+        d.vis ? `<span>能见度 ${esc(d.vis)}km</span>` : "",
+        d.wind ? `<span>${esc(d.wind)}</span>` : "",
+        d.sunrise ? `<span>日出 ${esc(d.sunrise)}</span>` : "",
+        d.sunset ? `<span>日落 ${esc(d.sunset)}</span>` : "",
+        d.moon_phase ? `<span>月相 ${esc(d.moon_phase)}</span>` : ""
+      ].filter(Boolean).join("");
+      const more = (detailBits || reasons.length)
+        ? `<details class="wx-more"><summary>更多气象详情</summary>`
+          + (detailBits ? `<div class="wx-chips">${detailBits}</div>` : "")
+          + (reasons.length ? `<ul class="wx-reasons">${reasons.map(r => `<li>${esc(r)}</li>`).join("")}</ul>` : "")
+          + `</details>`
+        : "";
+      const cond = [d.text_day, d.text_night && d.text_night !== d.text_day ? d.text_night : ""].filter(Boolean).join(" / ");
+      return `<article class="wx-day dp-skin">
+        <div class="wx-day-top"><span class="wx-date">${esc(d.date || "")}</span><span class="wx-week">${esc(d.weekday || "")}</span></div>
+        <div class="wx-line"><p class="wx-cond">${wxIcon(d.text_day || "")}<span>${esc(cond || "—")}</span></p><div class="wx-temp">${esc(d.temp_min || "—")}~${esc(d.temp_max || "—")}<small>℃</small></div></div>
+        <div class="wx-judge">${trips.join("")}</div>
+        ${(d.tips && d.tips.length) ? `<div class="wx-tips">${d.tips.map(t => `<span>${esc(t)}</span>`).join("")}</div>` : ""}
+        ${more}
+      </article>`;
+    }
+
     function weatherCardHtml() {
       const w = state.weather;
       if (!w || !w.available) return "";
       const verdict = w.trip_verdict || {};
-      const level = verdict.level || "未知";
       const days = Array.isArray(w.days) ? w.days : [];
-      const advice = (w.advice_compact && w.advice_compact.length)
-        ? w.advice_compact : (w.advice || []);
-      const dayCards = days.map(d => {
-        const cond = [d.text_day, d.text_night && d.text_night !== d.text_day ? d.text_night : ""]
-          .filter(Boolean).join(" / ");
-        const temp = `${d.temp_min || "—"}~${d.temp_max || "—"}`;
-        const sg = d.stargazing && d.stargazing.level
-          ? `<span class="wx-j wx-j-good">观星 ${X.esc(d.stargazing.level)}</span>` : "";
-        const sr = d.sunrise_view && d.sunrise_view.level
-          ? `<span class="wx-j wx-j-mid">日出 ${X.esc(d.sunrise_view.level)}</span>` : "";
-        return `<article class="wx-day dp-skin">
-          <div class="wx-day-top"><span class="wx-date">${X.esc(d.date || "")}</span><span class="wx-week">${X.esc(d.weekday || "")}</span></div>
-          <div class="wx-line"><p class="wx-cond"><span>${X.esc(cond || "—")}</span></p><div class="wx-temp">${X.esc(temp)}<small>℃</small></div></div>
-          <div class="wx-judge">${sg}${sr}</div>
-        </article>`;
-      }).join("");
+      const advice = (w.advice_compact && w.advice_compact.length) ? w.advice_compact : (w.advice || []);
+      const rec = w.recommendation || {};
+      const recHtml = (rec.available && Array.isArray(rec.best) && rec.best.length)
+        ? `<div class="wx-rec"><h4>推荐出行日期 · ${esc(rec.window || "")}</h4><div class="wx-rec-list">${rec.best.map(b =>
+            `<span class="wx-rec-item"><b>${esc(b.date)}</b> ${esc(b.weekday || "")} · ${esc(b.text_day || "")} ${esc(b.temp_min || "")}~${esc(b.temp_max || "")}℃ · 观星${esc(b.stargazing || "")} / 日出${esc(b.sunrise_view || "")}</span>`
+          ).join("")}</div></div>`
+        : "";
       return `<section class="wx-section lg-glass xwy-weather">
-        <div class="wx-head"><div><p class="wx-kicker">WEATHER · ${X.esc(w.location || "")}</p><h2>天气与观星 / 日出条件</h2></div>
-        <span class="wx-verdict-badge wx-level-${X.esc(level)}">${X.esc(level)}</span></div>
-        ${verdict.summary ? `<p class="wx-summary">${X.esc(verdict.summary)}</p>` : ""}
-        ${days.length ? `<div class="wx-days">${dayCards}</div>` : ""}
-        ${advice.length ? `<div class="wx-advice"><h4>出行建议</h4><ul>${advice.map(a => `<li>${X.esc(a)}</li>`).join("")}</ul></div>` : ""}
+        <div class="wx-head"><div><p class="wx-kicker">WEATHER · ${esc(w.location || "")}</p><h2>天气与观星 / 日出条件</h2></div>
+        <span class="wx-verdict-badge wx-level-${esc(verdict.level || "未知")}">${esc(verdict.level || "未知")}</span></div>
+        ${verdict.summary ? `<p class="wx-summary">${esc(verdict.summary)}</p>` : ""}
+        ${w.window_only ? `<div class="wx-window-note">行程日期还没进入可查预报范围，下面是当前窗口的天气（作为参考，不代表行程当天）。</div>` : ""}
+        ${days.length ? `<div class="wx-days">${days.map(wxDayCardHtml).join("")}</div>` : ""}
+        ${recHtml}
+        ${advice.length ? `<div class="wx-advice"><h4>出行建议</h4><ul>${advice.map(a => `<li>${esc(a)}</li>`).join("")}</ul></div>` : ""}
+        <p class="wx-summary" style="font-size:11px;opacity:.55;margin-top:12px">天气数据来自和风天气；观星 / 日出评分为按云量、降水概率、能见度、月相计算的参考值。</p>
       </section>`;
     }
 
