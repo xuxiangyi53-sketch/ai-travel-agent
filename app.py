@@ -752,6 +752,48 @@ def build_map_points(outputs, api_key):
                 "source": "高德地图",
             })
 
+    # v2 cards envelope：景点/美食/酒店分组已带经纬度，直接作为地图点位来源。
+    cards_env = outputs.get("cards")
+    if isinstance(cards_env, dict):
+        _type_to_domain = {"sights": "sight", "foods": "food", "hotels": "hotel"}
+        _kind_by_domain = {"sight": "景点", "food": "美食", "hotel": "酒店"}
+        for block in cards_env.get("cards") or []:
+            if not isinstance(block, dict):
+                continue
+            domain = block.get("domain") or block.get("type")
+            domain = _type_to_domain.get(domain, domain)
+            kind = _kind_by_domain.get(domain)
+            if not kind:
+                continue
+            for it in block.get("items", []) or []:
+                if not isinstance(it, dict):
+                    continue
+                name = str(it.get("name") or "").strip()
+                if not name:
+                    continue
+                location = str(it.get("location") or "").strip()
+                if not location and it.get("lng") is not None and it.get("lat") is not None:
+                    location = f"{it['lng']},{it['lat']}"
+                hours = it.get("hoursInfo") or {}
+                opentime = str(hours.get("text") or it.get("openTime") or "")
+                desc_parts = [str(x) for x in (it.get("primaryCategoryName"), it.get("tags")) if x]
+                fee = it.get("feeInfo") or {}
+                price = fee.get("price") if fee.get("price") is not None else it.get("cost")
+                image = it.get("image")
+                add_point({
+                    "name": name,
+                    "kind": kind,
+                    "address": it.get("address") or "",
+                    "location": location,
+                    "rating": it.get("rating") or "",
+                    "price": price if price is not None else "",
+                    "opentime": opentime,
+                    "description": " ".join(desc_parts),
+                    "photos": [{"url": image}] if image else [],
+                    "source": "高德地图",
+                    "planned": bool(it.get("mustVisit")),
+                })
+
     summary = plan.get("trip_summary") or {}
     destination_city = str(summary.get("destination_city") or "").strip()
     origin_city = str(summary.get("origin_city") or "").strip()
