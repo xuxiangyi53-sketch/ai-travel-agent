@@ -57,8 +57,10 @@
 | 出发信息与城际交通 | 火车票席别与参考票价 |
 | --- | --- |
 | ![出发信息 Dock](docs/screenshots/v2/01-trip-dock.png) | ![火车票卡片](docs/screenshots/v2/02-rail-cards.png) |
-
-待补当前版本截图：行程结果页、天气与观星/日出参考与开放时间标注、地图联动（在本地活站点当前版本截取后补入下表）。
+| 天气与观星 / 日出参考（和风天气；评分为确定性代码计算的参考值） | 地图联动与地点清单（选点、两点间路线比较） |
+| ![天气与观星日出参考](docs/screenshots/v2/03-weather.png) | ![地图联动与地点清单](docs/screenshots/v2/05-map-console.png) |
+| 每日活动点候选顺序（营业时间 / 交通数据不全时为 `indeterminate`，尚未排定可行日程；卡片上的营业时间为参考值，需官方确认） |  |
+| ![每日活动点候选顺序](docs/screenshots/v2/04-result-flow.png) |  |
 
 更早的 Dify 长结果页、M1 发现页演示和 44 节点工作流评测记录已归档到：
 
