@@ -47,12 +47,16 @@
 | --- | --- |
 | ![出发信息 Dock](docs/screenshots/v2/01-trip-dock.png) | ![火车票卡片](docs/screenshots/v2/02-rail-cards.png) |
 
+当前版本工作台演示视频（本地屏幕录制，无旁白、无内嵌字幕）：
+
+- [当前版本演示视频](docs/demo/xiangwei-workbench-demo.mp4)
+
 更早的 Dify 长结果页、M1 发现页演示和 44 节点工作流评测记录已归档到：
 
 - [旧版 README 与 Dify 评测记录](docs/archive-v1-dify-eval-readme.md)
-- [M1 演示视频](docs/demo/xiangwei-m1-demo-final.mp4)
+- [M1 演示视频（归档）](docs/demo/xiangwei-m1-demo-final.mp4)
 
-> 注意：旧视频录制于 M1/Dify 长页阶段，不代表当前横向卡片和本地 solver 工作台。当前版本的新演示视频尚待重新录制；在没有真实录屏前，不把旧视频包装成最新版演示。
+> 注意：归档的 M1 视频录制于 Dify 长页阶段，不代表当前横向卡片和本地 solver 工作台；当前版本以上方演示视频为准。
 
 ## 系统架构
 
@@ -220,7 +224,6 @@ ai-travel-agent/
 
 ## 后续待完善
 
-- 重新录制当前版本的操作演示视频并替换旧 M1 视频。
 - 补充更多真实城市、日期和 K/Z/T 卧铺票价样本测试。
 - 支持多家酒店按入住日期分段，而不是单一住宿锚点。
 - 继续完善移动端布局、结果地图弹层和跨天切换体验。
