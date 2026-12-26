@@ -190,14 +190,14 @@ node --test tests_travel/planner_js.test.js
 .venv/bin/python eval/v24_hardcase_compare.py --llm --runs 5
 ```
 
-2026-12-26 本地实跑，commit `01ee7a6`，结果如下：
+2026-12-26 本地实跑，commit `0bbd464`，结果如下：
 
 | 类别 | 数量 |
 | --- | ---: |
 | 旅行后端（`tests_travel/`） | 68 |
 | solver（`tests_solver/`） | 134 |
 | 前端 JS（`tests_travel/planner_js.test.js`） | 30 |
-| 合计 | 232（2026-12-26，commit `01ee7a6`） |
+| 合计 | 232（2026-12-26，commit `0bbd464`） |
 
 另有构造的非法 patch 拒绝用例（越权动作、候选池外替换、停留时长越界、类型与结构非法、正餐类型不符等），用于覆盖后端校验契约，不计入上表合计。
 
